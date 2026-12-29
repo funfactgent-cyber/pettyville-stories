@@ -1,6 +1,6 @@
 # Story Bot
 
-Three times a day it writes an original funny drama or petty-revenge story, voices it, animates it,
+Once a day it writes an original funny drama or petty-revenge story, voices it, animates it,
 and posts it to TikTok, Instagram Reels and YouTube Shorts. It runs on GitHub's computers, so yours can be off.
 
 Cost: $0, using the free plans of GitHub, Google AI Studio and Buffer. No card needed.
@@ -38,14 +38,14 @@ Never put a key in a file. The repository is public; secrets are not.
    Download the video from the bottom of the finished run.
 2. Run it again with "Also post" **on**. This one is public. Check it on all three apps.
 3. Settings > Secrets and variables > Actions > **Variables** > New: `AUTOPOST` = `on`.
-   It now posts three times a day by itself.
+   It now posts once a day by itself.
 
 **To stop:** set `AUTOPOST` to `off`.
 
 ## Changing things
 
 - Tone, channel name, hashtags, length, music: `settings.toml`
-- Posting times: the three `cron` lines (one video each) in `.github/workflows/daily.yml` (in UTC)
+- Posting times: the `cron` lines (one video each) in `.github/workflows/daily.yml` (in UTC)
 - Your own script: copy `samples/story.json`, edit it, run `python bot.py make --story yourfile.json`
 
 ## Built-in checks
