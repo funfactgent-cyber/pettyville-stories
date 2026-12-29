@@ -45,3 +45,18 @@ def upload(video, hashtags):
     put = urllib.request.Request(where, data, {**auth, "Content-Type": "video/mp4"}, method="PUT")
     out = json.loads(_send(put, "YouTube upload")[1])
     return out["id"], out.get("status", {}).get("privacyStatus")
+
+
+def check():
+    """Says whether the sign-in works, without ever printing any part of a key."""
+    t = os.environ["YT_REFRESH_TOKEN"].strip()
+    kind = ("a refresh token, the right kind" if t.startswith("1//") else
+            "an authorization code (4/...), the wrong box" if t.startswith("4/") else
+            "an access token (ya29...), the wrong box" if t.startswith("ya29") else
+            "a client secret, the wrong code" if t.startswith("GOCSPX") else
+            "a client ID, the wrong code" if t.endswith("googleusercontent.com") else "not a code this bot recognises")
+    try:
+        token()
+        return "connected"
+    except (YouTubeError, KeyError, ValueError) as e:
+        return f"NOT CONNECTED. YT_REFRESH_TOKEN looks like {kind}; {len(t)} characters. {' '.join(str(e).split())}"
