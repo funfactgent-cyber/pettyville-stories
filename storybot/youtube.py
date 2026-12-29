@@ -1,5 +1,5 @@
 """Uploads straight to YouTube with your own free Google project (Buffer's free plan can't auto-publish there)."""
-import json, os, urllib.error, urllib.parse, urllib.request
+import json, os, re, urllib.error, urllib.parse, urllib.request
 
 TOKEN = "https://oauth2.googleapis.com/token"
 UPLOAD = "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status"
@@ -24,8 +24,15 @@ def _send(req, what):
         raise YouTubeError(f"{what}: {e!r}")
 
 
+def tidy(refresh):
+    """Drops anything copied along with the token, such as quotes or the text after it."""
+    m = re.search(r"1//[0-9A-Za-z_-]+", refresh)
+    return m.group() if m else refresh
+
+
 def token():
     cid, secret, refresh = (os.environ[k].strip() for k in KEYS)
+    refresh = tidy(refresh)
     body = urllib.parse.urlencode({"client_id": cid, "client_secret": secret, "refresh_token": refresh,
                                    "grant_type": "refresh_token"}).encode()
     return json.loads(_send(urllib.request.Request(TOKEN, body), "YouTube sign-in")[1])["access_token"]
@@ -59,4 +66,4 @@ def check():
         token()
         return "connected"
     except (YouTubeError, KeyError, ValueError) as e:
-        return f"NOT CONNECTED. YT_REFRESH_TOKEN looks like {kind}; {len(t)} characters. {' '.join(str(e).split())}"
+        return f"NOT CONNECTED. YT_REFRESH_TOKEN looks like {kind}; {len(t)} characters, {len(tidy(t))} after tidying. {' '.join(str(e).split())}"
