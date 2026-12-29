@@ -2,10 +2,10 @@ name: Make and post a story
 
 on:
   schedule:
-    # One video a day. For three, remove the "# " in front of the other two cron lines. Times are UTC; Los Angeles winter time is in brackets (one hour later in summer).
-    # - cron: "17 17 * * *"      # 9:17 am
+    # Three videos a day. Delete a cron line to post less often. Times are UTC; Los Angeles winter time is in brackets (one hour later in summer).
+    - cron: "17 17 * * *"      # 9:17 am
     - cron: "17 22 * * *"      # 2:17 pm
-    # - cron: "17 3 * * *"       # 7:17 pm
+    - cron: "17 3 * * *"       # 7:17 pm
   workflow_dispatch:
     inputs:
       post:
