@@ -24,6 +24,8 @@ def make(cfg, story_file, stills):
     history = load(HISTORY)
     story = writer.clean(load(story_file), cfg) if story_file else writer.write_story(cfg, history)
     print("Story:", story["title"])
+    if not story_file:
+        save("state/last_story.json", story)          # kept so any video can be rebuilt
     now = datetime.now(timezone.utc)
     sid = now.strftime("%Y%m%d-%H%M%S")
     seed = zlib.crc32(story["title"].encode())

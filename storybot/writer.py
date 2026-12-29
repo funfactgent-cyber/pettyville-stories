@@ -57,7 +57,7 @@ mood: {O.MOODS}"""
 
 
 SHAPE = """{
- "title": "under 60 characters, specific, no clickbait lies",
+ "title": "under 45 characters, first person, the way you would tell a friend, instantly clear",
  "premise": "one sentence summary",
  "mood": "...",
  "question": "short question for viewers, under 40 characters",
@@ -83,7 +83,9 @@ Already used, do not repeat these premises, settings, jobs, twists or structures
 
 Pitch 6 very different story ideas. Each needs a concrete, unusual specific detail and a payoff
 planted early that the viewer will not see coming. No real people, brands, or retold internet posts.
-Judge them honestly and pick the funniest, least predictable one.
+Everyone scrolling must get the setup in two seconds and instantly pick a side. The payoff must be
+simple enough to explain in one sentence. Reject ideas that need background knowledge.
+Judge them honestly and pick the funniest, most relatable one with a payoff people do not expect.
 Return JSON: {{"ideas":[{{"premise":"...","twist":"...","score":1-10}}],"best":index}}""", models, 1.2)
     best = ideas["ideas"][int(ideas.get("best", 0)) % len(ideas["ideas"])]
 
@@ -94,6 +96,7 @@ Write it as a vertical video script in this JSON shape:
 {_menu()}
 Rules:
 - {cfg['min_words']} to {cfg['max_words']} spoken words in total, 12 to 18 beats, each beat under 22 words.
+- Title and hook must be about people and a grudge, not a place, object, law or date.
 - The first beat is the hook: it states the situation in one or two short sentences.
 - "me" is the narrator and must be in the cast. Use speaker "narrator" for voice-over, "me" when
   that character talks out loud in the scene. 2 to 4 cast members, each looking and sounding different.
