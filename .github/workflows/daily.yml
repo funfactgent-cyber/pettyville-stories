@@ -13,6 +13,10 @@ on:
         description: "Also post it publicly (leave off for a test video)"
         type: boolean
         default: false
+      reuse_last:
+        description: "Use the last story again instead of writing a new one"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -46,9 +50,14 @@ jobs:
           key: kokoro-v1.0-int8
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libegl1 libgl1 libfontconfig1
       - run: pip install -q -r requirements.txt
-      - name: Write the story and make the video
-        run: python bot.py make
+      - name: Check the Buffer connection
+        run: python bot.py channels
         env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      - name: Write the story and make the video
+        run: python bot.py make $REUSE
+        env:
+          REUSE: ${{ inputs.reuse_last == true && '--story state/last_story.json' || '' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GEMJNI_API_KEY }}   # second name: the key was saved with a typo
       - name: Keep a copy to download
         uses: actions/upload-artifact@v7

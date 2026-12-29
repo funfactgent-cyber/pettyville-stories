@@ -63,8 +63,9 @@ def main():
         return make(cfg, a.story, a.stills)
     from storybot import poster
     if a.command == "channels":
-        for ch in poster.channels():
-            print(f"{ch['service']:12} {ch['name']}")
+        found = {ch["service"].lower() for ch in poster.channels()}
+        for p in cfg["platforms"]:
+            print(f"{p}: {'connected' if p in found else 'NOT CONNECTED in Buffer'}")
         return
     if not a.url:
         sys.exit("post needs --url, the public address of the site folder")

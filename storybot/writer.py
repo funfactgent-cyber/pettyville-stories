@@ -101,6 +101,7 @@ Rules:
 - "me" is the narrator and must be in the cast. Use speaker "narrator" for voice-over, "me" when
   that character talks out loud in the scene. 2 to 4 cast members, each looking and sounding different.
 - Tell a third to a half of it through actual dialogue. Short, natural, spoken sentences.
+- Use 3 or more different scenes, and never more than 5 beats in a row in the same one.
 - on_screen has 1 to 3 people. A speaking character must be on screen.
 - Use 1 to 3 inserts, only where reading it is part of the joke. Lines under 40 characters, max 4.
 - impact is true for only the 1 or 2 biggest shocks.
