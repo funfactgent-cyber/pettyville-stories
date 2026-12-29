@@ -1,0 +1,84 @@
+"""python bot.py make              write a new story and make the video
+   python bot.py make --story F    make a video from a story file, no AI key needed
+   python bot.py channels          list the accounts connected in Buffer
+   python bot.py post --url URL    post the latest video"""
+import argparse, json, os, shutil, sys, time, tomllib, zlib
+from datetime import datetime, timezone
+
+HISTORY, POSTED, LATEST = "state/history.json", "state/posted.json", "out/latest.json"
+
+
+def load(p):
+    with open(p, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def save(p, x):
+    with open(p, "w", encoding="utf-8") as f:
+        json.dump(x, f, indent=1, ensure_ascii=False)
+
+
+def make(cfg, story_file, stills):
+    from storybot import sound, video, writer
+    os.makedirs("out", exist_ok=True)
+    history = load(HISTORY)
+    story = writer.clean(load(story_file), cfg) if story_file else writer.write_story(cfg, history)
+    print("Story:", story["title"])
+    now = datetime.now(timezone.utc)
+    sid = now.strftime("%Y%m%d-%H%M%S")
+    seed = zlib.crc32(story["title"].encode())
+    speech, beats = sound.narrate(story, cfg)
+    sound.mix(speech, beats, story["mood"], cfg["music_volume"], seed, "out/audio.wav")
+    frames = int(beats[-1]["end"] * video.FPS)
+    film = video.Film(story, beats, sound.loudness(speech, video.FPS, frames), cfg, seed)
+    print(f"Length: {beats[-1]['end']:.0f} seconds")
+    if stills:
+        for i, b in enumerate(beats):
+            video.still(film, (b["start"] + b["speech_end"]) / 2 if i else 1.0, f"out/still-{i:02}.png")
+        video.still(film, beats[-1]["end"] - .3, "out/still-99.png")
+        return
+    path = f"out/{sid}.mp4"
+    t = time.time()
+    video.render(film, "out/audio.wav", path)
+    print(f"Rendered in {time.time() - t:.0f} seconds: {path}")
+    save(LATEST, {"id": sid, "file": path, "title": story["title"], "seconds": beats[-1]["end"], "caption":
+                  "\n\n".join(x for x in [story["caption"], story["question"], cfg["disclosure"], " ".join(cfg["hashtags"])] if x)})
+    if not story_file:
+        history.append({"date": now.strftime("%Y-%m-%d"), "title": story["title"], "premise": story["premise"]})
+        save(HISTORY, history)
+    shutil.rmtree("site", ignore_errors=True); os.makedirs("site")
+    shutil.copy(path, f"site/{sid}.mp4")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("command", choices=["make", "channels", "post"])
+    ap.add_argument("--story"); ap.add_argument("--stills", action="store_true"); ap.add_argument("--url")
+    a = ap.parse_args()
+    with open("settings.toml", "rb") as f:
+        cfg = tomllib.load(f)
+    if a.command == "make":
+        return make(cfg, a.story, a.stills)
+    from storybot import poster
+    if a.command == "channels":
+        for ch in poster.channels():
+            print(f"{ch['service']:12} {ch['name']}")
+        return
+    if not a.url:
+        sys.exit("post needs --url, the public address of the site folder")
+    latest, posted = load(LATEST), load(POSTED)
+    try:
+        failed = poster.post_all(cfg, latest, a.url.rstrip("/") + f"/{latest['id']}.mp4", posted)
+    finally:
+        save(POSTED, dict(list(posted.items())[-200:]))
+    if failed:
+        sys.exit("Some posts failed:\n" + "\n".join(failed))
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as e:
+        if type(e).__name__ in ("StoryError", "PostError"):
+            sys.exit(str(e))
+        raise

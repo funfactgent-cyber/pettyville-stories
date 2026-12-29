@@ -1,0 +1,81 @@
+name: Make and post a story
+
+on:
+  schedule:
+    # Three videos a day. Times are UTC; Los Angeles winter time is in brackets (one hour later in summer).
+    # Delete a line to post less often.
+    - cron: "17 17 * * *"      # 9:17 am
+    - cron: "17 22 * * *"      # 2:17 pm
+    - cron: "17 3 * * *"       # 7:17 pm
+  workflow_dispatch:
+    inputs:
+      post:
+        description: "Also post it publicly (leave off for a test video)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: story-bot
+  cancel-in-progress: false
+
+env:
+  # Scheduled runs only happen, and only post, once the AUTOPOST variable is set to on.
+  POST: ${{ (github.event_name == 'schedule' && vars.AUTOPOST == 'on') || inputs.post == true }}
+
+jobs:
+  story:
+    if: github.event_name != 'schedule' || vars.AUTOPOST == 'on'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - uses: actions/cache@v6
+        with:
+          path: models
+          key: kokoro-v1.0-int8
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libegl1 libgl1 libfontconfig1
+      - run: pip install -q -r requirements.txt
+      - name: Write the story and make the video
+        run: python bot.py make
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - name: Keep a copy to download
+        uses: actions/upload-artifact@v7
+        with:
+          name: story-video
+          path: |
+            out/*.mp4
+            out/latest.json
+          retention-days: 14
+      - name: Put the video on a public address for Buffer
+        if: env.POST == 'true'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: pages
+        if: env.POST == 'true'
+        uses: actions/deploy-pages@v5
+      - name: Post to TikTok, Instagram and YouTube
+        if: env.POST == 'true'
+        run: python bot.py post --url "$PAGE_URL"
+        env:
+          PAGE_URL: ${{ steps.pages.outputs.page_url }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      - name: Remember this story so it is never repeated
+        if: always()
+        run: |
+          git config user.name "story-bot"
+          git config user.email "story-bot@users.noreply.github.com"
+          git add state
+          git diff --cached --quiet || (git commit -qm "Remember today's story" && git pull -q --rebase && git push -q)

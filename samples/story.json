@@ -1,0 +1,23 @@
+{"title":"I Trained My Own Replacement","premise":"An office manager is told to write down everything she does for the boss's nephew, including the lease that is in her name.","mood":"sneaky","question":"Too far, or not far enough?","caption":"He asked me to write down everything. So I wrote down everything.",
+"cast":[
+{"id":"me","name":"Dana","hair":"bun","hair_color":"auburn","skin":"3","outfit":"sweater","outfit_color":"teal","accessory":"glasses","voice":"warm_woman"},
+{"id":"victor","name":"Victor","hair":"balding","hair_color":"grey","skin":"1","outfit":"suit","outfit_color":"navy","accessory":"mustache","voice":"gruff_man"},
+{"id":"kyle","name":"Kyle","hair":"spiky","hair_color":"blonde","skin":"2","outfit":"hoodie","outfit_color":"orange","accessory":"none","voice":"young_man"}],
+"beats":[
+{"speaker":"narrator","text":"My boss made me train my own replacement. So I trained him perfectly.","scene":"office","time":"day","on_screen":["me"],"emotions":{"me":"smug"}},
+{"speaker":"narrator","text":"Nine years I ran that office. Then Victor walked in with his nephew.","scene":"office","on_screen":["me","victor","kyle"],"emotions":{"me":"suspicious","victor":"happy","kyle":"neutral"}},
+{"speaker":"victor","text":"This is Kyle. He's you now, but cheaper.","scene":"office","on_screen":["me","victor","kyle"],"emotions":{"me":"shocked","victor":"smug","kyle":"happy"}},
+{"speaker":"kyle","text":"Quick question. What's a spreadsheet?","scene":"office","on_screen":["me","kyle"],"emotions":{"me":"suspicious","kyle":"nervous"}},
+{"speaker":"victor","text":"You have two weeks. Write down everything you do. Everything!","scene":"office","on_screen":["me","victor"],"emotions":{"me":"neutral","victor":"angry"}},
+{"speaker":"narrator","text":"So I did. Every password. Every vendor. Every birthday he ever forgot.","scene":"kitchen","time":"night","on_screen":["me"],"emotions":{"me":"smug"}},
+{"speaker":"narrator","text":"Two hundred and twelve pages.","scene":"kitchen","on_screen":["me"],"insert":{"kind":"note","heading":"HOW TO BE DANA","lines":["212 pages","Please start at page 1.","Seriously, Kyle."]}},
+{"speaker":"narrator","text":"On my last day I left it on Kyle's desk, and I took my plant.","scene":"office","time":"evening","on_screen":["me","kyle"],"emotions":{"me":"happy","kyle":"nervous"}},
+{"speaker":"narrator","text":"Monday, nine oh four, my phone woke up.","scene":"bedroom","time":"day","on_screen":["me"],"insert":{"kind":"phone","from":"Victor","lines":["Call me","WHY is the door locked","DANA"]}},
+{"speaker":"victor","text":"Dana! Why are we locked out of our own building?","scene":"street","time":"day","on_screen":["victor","kyle"],"emotions":{"victor":"angry","kyle":"nervous"},"impact":true},
+{"speaker":"me","text":"Did Kyle read page one?","scene":"bedroom","on_screen":["me"],"emotions":{"me":"smug"}},
+{"speaker":"kyle","text":"There's a page one?","scene":"street","on_screen":["victor","kyle"],"emotions":{"victor":"shocked","kyle":"nervous"}},
+{"speaker":"narrator","text":"Page one. Renew the office lease. It's in Dana's name.","scene":"street","on_screen":["me"],"insert":{"kind":"note","heading":"PAGE 1","lines":["Renew the office lease.","It is in Dana's name."]}},
+{"speaker":"narrator","text":"Nine years ago his credit was so bad, I had to sign for it.","scene":"bedroom","on_screen":["me"],"emotions":{"me":"laughing"}},
+{"speaker":"victor","text":"Fine. What do you want?","scene":"street","on_screen":["victor","kyle"],"emotions":{"victor":"sad","kyle":"neutral"}},
+{"speaker":"me","text":"Rent. And I want Kyle to water my plant.","scene":"bedroom","on_screen":["me"],"emotions":{"me":"happy"}}
+]}

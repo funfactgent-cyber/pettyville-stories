@@ -1,0 +1,197 @@
+"""Writes one original story as JSON: pitch ideas, write the best one, then edit it critically."""
+import json, os, re, time, urllib.error, urllib.request
+from difflib import SequenceMatcher
+from . import options as O
+
+API = "https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent"
+
+
+class StoryError(Exception):
+    pass
+
+
+def ask(prompt, models, temperature=1.0):
+    key = os.environ.get("GEMINI_API_KEY")
+    if not key:
+        raise StoryError("GEMINI_API_KEY is missing. Add it as a repository secret (see README).")
+    body = json.dumps({"contents": [{"role": "user", "parts": [{"text": prompt}]}],
+                       "generationConfig": {"temperature": temperature,
+                                            "responseMimeType": "application/json"}}).encode()
+    last = None
+    for model in models:
+        for attempt in range(4):
+            req = urllib.request.Request(API.format(model), body,
+                                         {"Content-Type": "application/json", "x-goog-api-key": key})
+            try:
+                with urllib.request.urlopen(req, timeout=180) as r:
+                    data = json.load(r)
+                parts = data["candidates"][0]["content"]["parts"]
+                text = "".join(p.get("text", "") for p in parts if not p.get("thought"))
+                return json.loads(re.sub(r"^```(json)?|```$", "", text.strip()))
+            except urllib.error.HTTPError as e:
+                last = f"{model}: HTTP {e.code} {e.read()[:200].decode(errors='replace')}"
+                if e.code in (429, 500, 503):
+                    time.sleep(20 * (attempt + 1))
+                    continue
+                break                       # retired model or bad key: try the next model
+            except (KeyError, IndexError, ValueError, OSError) as e:
+                last = f"{model}: {e!r}"
+                time.sleep(5)
+    raise StoryError(f"The story writer could not get an answer. Last problem: {last}")
+
+
+def _menu():
+    return f"""Allowed values:
+scene: {O.SCENES}
+time: {O.TIMES}
+emotion: {O.EMOTIONS}
+hair: {O.HAIR}
+hair_color: {list(O.HAIR_COLORS)}
+skin: {list(O.SKINS)} (1 lightest, 6 darkest)
+outfit: {O.OUTFITS}
+outfit_color: {list(O.OUTFIT_COLORS)}
+accessory: {O.ACCESSORIES}
+voice: {list(O.VOICES)}
+insert kind: {O.INSERTS}
+mood: {O.MOODS}"""
+
+
+SHAPE = """{
+ "title": "under 60 characters, specific, no clickbait lies",
+ "premise": "one sentence summary",
+ "mood": "...",
+ "question": "short question for viewers, under 40 characters",
+ "caption": "one funny sentence for the post, no hashtags",
+ "cast": [{"id":"me","name":"...","hair":"...","hair_color":"...","skin":"...","outfit":"...",
+           "outfit_color":"...","accessory":"...","voice":"..."}],
+ "beats": [{"speaker":"narrator or a cast id","text":"...","scene":"...","time":"...",
+            "on_screen":["me","boss"],"emotions":{"me":"smug","boss":"angry"},
+            "impact":false,
+            "insert":null}]
+}
+insert, when used, is {"kind":"phone","from":"Name","lines":["short text","short text"]}
+or {"kind":"note","heading":"...","lines":["...","..."]}."""
+
+
+def write_story(cfg, history):
+    recent = "\n".join(f"- {h['title']}: {h.get('premise', '')}" for h in history[-150:]) or "(none yet)"
+    models = cfg["gemini_models"]
+    ideas = ask(f"""You are head writer for a short animated comedy-drama channel.
+House style: {cfg['style']}
+Already used, do not repeat these premises, settings, jobs, twists or structures:
+{recent}
+
+Pitch 6 very different story ideas. Each needs a concrete, unusual specific detail and a payoff
+planted early that the viewer will not see coming. No real people, brands, or retold internet posts.
+Judge them honestly and pick the funniest, least predictable one.
+Return JSON: {{"ideas":[{{"premise":"...","twist":"...","score":1-10}}],"best":index}}""", models, 1.2)
+    best = ideas["ideas"][int(ideas.get("best", 0)) % len(ideas["ideas"])]
+
+    base = f"""House style: {cfg['style']}
+Idea: {json.dumps(best)}
+Write it as a vertical video script in this JSON shape:
+{SHAPE}
+{_menu()}
+Rules:
+- {cfg['min_words']} to {cfg['max_words']} spoken words in total, 12 to 18 beats, each beat under 22 words.
+- The first beat is the hook: it states the situation in one or two short sentences.
+- "me" is the narrator and must be in the cast. Use speaker "narrator" for voice-over, "me" when
+  that character talks out loud in the scene. 2 to 4 cast members, each looking and sounding different.
+- Tell a third to a half of it through actual dialogue. Short, natural, spoken sentences.
+- on_screen has 1 to 3 people. A speaking character must be on screen.
+- Use 1 to 3 inserts, only where reading it is part of the joke. Lines under 40 characters, max 4.
+- impact is true for only the 1 or 2 biggest shocks.
+- The last line is the punchline. Never explain it, never add a moral.
+- It is fiction: never claim it really happened. No slurs, sex, self-harm, weapons, violence,
+  medical claims, politics, religion jokes, real people or real companies."""
+    draft = ask("You write sharp, funny short-form scripts.\n" + base, models, 1.0)
+
+    problem = ""
+    for _ in range(3):
+        final = ask(f"""You are a ruthless script editor. Improve this script and return the full corrected
+JSON in the same shape, plus "quality" (1-10, honest) and "unsafe" (true if it breaks a content rule).
+Cut filler, sharpen jokes, make the setup for the twist visible early, fix logic holes.
+{('Must fix: ' + problem) if problem else ''}
+{base}
+SCRIPT: {json.dumps(draft)}""", models, 0.7)
+        try:
+            story = clean(final, cfg, history)
+        except StoryError as e:
+            problem, draft = str(e), final
+            continue
+        if final.get("unsafe") is True:
+            problem, draft = "it breaks a content rule, rewrite the offending part", final
+            continue
+        if float(final.get("quality", 0)) < 7:
+            problem, draft = "the quality score was under 7, make it funnier and less predictable", final
+            continue
+        return story
+    raise StoryError(f"No story was good enough this time, so this video was skipped. Last issue: {problem}")
+
+
+BLOCKED = re.compile(r"\b(suicid\w*|kill(ed|ing)?|murder\w*|rape\w*|gun|shoot\w*|nazi\w*|porn\w*|true story)\b", re.I)
+
+
+def pick(value, allowed, default):
+    value = str(value or "").strip().lower().replace(" ", "_")
+    return value if value in allowed else default
+
+
+def clean(s, cfg, history=()):
+    """Check the script and force every visual choice onto the menu."""
+    if not isinstance(s, dict) or not isinstance(s.get("beats"), list) or not isinstance(s.get("cast"), list):
+        raise StoryError("the script is missing its cast or beats")
+    out = {"title": str(s.get("title", "")).strip()[:90], "premise": str(s.get("premise", ""))[:300],
+           "question": str(s.get("question") or "What would you have done?")[:60],
+           "caption": str(s.get("caption", "")).strip()[:300], "mood": pick(s.get("mood"), O.MOODS, "sneaky")}
+    if not out["title"]:
+        raise StoryError("the title is missing")
+    cast, voices = [], set()
+    for i, c in enumerate(s["cast"][:4]):
+        v = pick(c.get("voice"), O.VOICES, "warm_woman")
+        if v in voices:
+            v = next(x for x in O.VOICES if x not in voices)
+        voices.add(v)
+        cast.append({"id": str(c.get("id") or f"c{i}"), "name": str(c.get("name", ""))[:20], "voice": v,
+                     "hair": pick(c.get("hair"), O.HAIR, "short"),
+                     "hair_color": pick(c.get("hair_color"), O.HAIR_COLORS, "brown"),
+                     "skin": pick(c.get("skin"), O.SKINS, "3"),
+                     "outfit": pick(c.get("outfit"), O.OUTFITS, "shirt"),
+                     "outfit_color": pick(c.get("outfit_color"), O.OUTFIT_COLORS, "blue"),
+                     "accessory": pick(c.get("accessory"), O.ACCESSORIES, "none")})
+    ids = [c["id"] for c in cast]
+    if "me" not in ids:
+        raise StoryError('the cast needs a character with id "me"')
+    beats, scene, when = [], "living_room", "day"
+    for b in s["beats"]:
+        text = re.sub(r"\s+", " ", str(b.get("text", ""))).strip()
+        if not text:
+            continue
+        sp = b.get("speaker") if b.get("speaker") in ids else "narrator"
+        scene, when = pick(b.get("scene"), O.SCENES, scene), pick(b.get("time"), O.TIMES, when)
+        on = [x for x in dict.fromkeys(b.get("on_screen") or []) if x in ids][:3] or ["me"]
+        if sp != "narrator" and sp not in on:
+            on = (on[:2] + [sp])
+        emo = b.get("emotions") if isinstance(b.get("emotions"), dict) else {}
+        ins = b.get("insert")
+        if isinstance(ins, dict) and ins.get("kind") in O.INSERTS and ins.get("lines"):
+            ins = {"kind": ins["kind"], "from": str(ins.get("from", ""))[:20],
+                   "heading": str(ins.get("heading", ""))[:40], "lines": [str(x)[:60] for x in ins["lines"][:4]]}
+        else:
+            ins = None
+        beats.append({"speaker": sp, "text": text, "scene": scene, "time": when, "on_screen": on,
+                      "emotions": {x: pick(emo.get(x), O.EMOTIONS, "neutral") for x in on},
+                      "impact": b.get("impact") is True, "insert": ins})
+    words = sum(len(b["text"].split()) for b in beats)
+    if not cfg["min_words"] * .85 <= words <= cfg["max_words"] * 1.15:
+        raise StoryError(f"it has {words} spoken words; it needs {cfg['min_words']} to {cfg['max_words']}")
+    everything = " ".join([out["title"], out["caption"], out["question"]] + [b["text"] for b in beats] +
+                          [l for b in beats if b["insert"] for l in b["insert"]["lines"] + [b["insert"]["heading"]]])
+    hit = BLOCKED.search(everything)
+    if hit:
+        raise StoryError(f'it uses "{hit.group()}", which is not allowed')
+    for h in history:
+        for k in ("title", "premise"):
+            if SequenceMatcher(None, out[k].lower(), h.get(k, "").lower()).ratio() > .72:
+                raise StoryError(f'it is too close to an earlier story, "{h["title"]}"')
+    return {**out, "cast": cast, "beats": beats}

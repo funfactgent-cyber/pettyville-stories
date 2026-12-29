@@ -1,0 +1,4 @@
+kokoro-onnx==0.7.0
+skia-python==144.1
+soundfile
+numpy

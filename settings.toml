@@ -1,0 +1,25 @@
+# Everything you are likely to change lives here.
+
+channel_name = "Pettyville Stories"   # shown at the end of each video
+platforms = ["tiktok", "instagram", "youtube"]
+
+# What the stories are like. Plain English, edit freely.
+style = """
+Original, fictional, first-person workplace, family, roommate and neighbor drama
+where someone gets a clever, harmless, very satisfying payback. Genuinely funny.
+Dry, deadpan narrator. The payback is legal and never cruel, violent or humiliating
+about someone's looks, health, money troubles or background.
+"""
+
+min_words = 110
+max_words = 175
+voice_speed = 1.12
+music_volume = 0.16      # 0 turns music off
+
+hashtags = ["#storytime", "#pettyrevenge", "#funnystories", "#animation"]
+
+# Added to every caption so nobody is misled.
+disclosure = "Original fictional story, made with AI."
+
+# Tried in order; if Google retires one, the next is used.
+gemini_models = ["gemini-3.8-flash", "gemini-3.5-flash", "gemini-3.1-flash-lite"]
