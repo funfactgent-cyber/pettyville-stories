@@ -1,0 +1,265 @@
+{
+ "title": "My neighbor blocked our shared driveway",
+ "premise": "A neighbor parks his SUV diagonally to guard his doors with motion sensors, so the narrator draws a hopscotch grid right beside it.",
+ "question": "Would you jump on square seven?",
+ "caption": "Enjoy all five hundred security notifications, Trent.",
+ "mood": "sneaky",
+ "cast": [
+  {
+   "id": "me",
+   "name": "Jordan",
+   "voice": "young_man",
+   "hair": "short",
+   "hair_color": "brown",
+   "skin": "3",
+   "outfit": "hoodie",
+   "outfit_color": "navy",
+   "accessory": "none"
+  },
+  {
+   "id": "trent",
+   "name": "Trent",
+   "voice": "gruff_man",
+   "hair": "slick",
+   "hair_color": "black",
+   "skin": "2",
+   "outfit": "shirt",
+   "outfit_color": "teal",
+   "accessory": "mustache"
+  }
+ ],
+ "beats": [
+  {
+   "speaker": "narrator",
+   "text": "My neighbor Trent started parking his giant SUV diagonally across our shared driveway.",
+   "scene": "street",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "trent"
+   ],
+   "emotions": {
+    "me": "angry",
+    "trent": "smug"
+   },
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "trent",
+   "text": "Nobody dings my doors. If anyone gets within two feet, my dashcam pings my phone.",
+   "scene": "street",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "trent"
+   ],
+   "emotions": {
+    "me": "neutral",
+    "trent": "smug"
+   },
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "He smirked and waved his ultra-sensitive security app right in my face.",
+   "scene": "street",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "trent"
+   ],
+   "emotions": {
+    "me": "suspicious",
+    "trent": "smug"
+   },
+   "impact": false,
+   "insert": {
+    "kind": "phone",
+    "from": "CarSentry",
+    "heading": "",
+    "lines": [
+     "Motion detected: driver side",
+     "Sensitivity: Maximum"
+    ]
+   }
+  },
+  {
+   "speaker": "me",
+   "text": "So literally any motion within two feet sends an alert straight to your pocket?",
+   "scene": "street",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "trent"
+   ],
+   "emotions": {
+    "me": "smug",
+    "trent": "smug"
+   },
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "trent",
+   "text": "Twenty-four seven. Maximum sensitivity. Nobody touches my baby.",
+   "scene": "street",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "trent"
+   ],
+   "emotions": {
+    "me": "neutral",
+    "trent": "smug"
+   },
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "That afternoon, I bought a jumbo bucket of neon sidewalk chalk.",
+   "scene": "street",
+   "time": "day",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "happy"
+   },
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "I drew a ten-square hopscotch grid exactly twelve inches from his driver's side door.",
+   "scene": "street",
+   "time": "day",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "smug"
+   },
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "School let out at three. And eight-year-olds physically cannot walk past a hopscotch grid.",
+   "scene": "street",
+   "time": "day",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "laughing"
+   },
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "By three-fifteen, Trent sprinted outside, clutching a phone that was vibrating violently.",
+   "scene": "street",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "trent"
+   ],
+   "emotions": {
+    "me": "smug",
+    "trent": "shocked"
+   },
+   "impact": false,
+   "insert": {
+    "kind": "phone",
+    "from": "CarSentry",
+    "heading": "",
+    "lines": [
+     "Alert #412: Motion detected",
+     "Alert #413: Motion detected"
+    ]
+   }
+  },
+  {
+   "speaker": "trent",
+   "text": "Someone is casing my perimeter! Who is breaching my vehicle?!",
+   "scene": "street",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "trent"
+   ],
+   "emotions": {
+    "me": "neutral",
+    "trent": "angry"
+   },
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "me",
+   "text": "Looks like little Susie just hit square seven on one foot.",
+   "scene": "street",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "trent"
+   ],
+   "emotions": {
+    "me": "smug",
+    "trent": "shocked"
+   },
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "trent",
+   "text": "My phone has buzzed five hundred times in twenty minutes!",
+   "scene": "street",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "trent"
+   ],
+   "emotions": {
+    "me": "happy",
+    "trent": "angry"
+   },
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "me",
+   "text": "Park straight tomorrow. Give the kids more room to hop.",
+   "scene": "street",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "trent"
+   ],
+   "emotions": {
+    "me": "smug",
+    "trent": "shocked"
+   },
+   "impact": true,
+   "insert": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "By morning, his SUV was tucked tight against his own garage wall.",
+   "scene": "street",
+   "time": "day",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "happy"
+   },
+   "impact": false,
+   "insert": null
+  }
+ ]
+}
