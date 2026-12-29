@@ -50,10 +50,13 @@ jobs:
           key: kokoro-v1.0-int8
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libegl1 libgl1 libfontconfig1
       - run: pip install -q -r requirements.txt
-      - name: Check the Buffer connection
+      - name: Check the connections
         run: python bot.py channels
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
       - name: Write the story and make the video
         run: python bot.py make $REUSE
         env:
@@ -81,6 +84,9 @@ jobs:
         env:
           PAGE_URL: ${{ steps.pages.outputs.page_url }}
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
       - name: Remember this story so it is never repeated
         if: always()
         run: |

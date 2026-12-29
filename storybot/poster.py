@@ -1,5 +1,6 @@
 """Posts through Buffer, whose free plan covers three channels."""
 import json, os, time, urllib.error, urllib.request
+from . import youtube
 
 API = "https://api.buffer.com"
 
@@ -42,10 +43,8 @@ CREATE = """mutation($input: CreatePostInput!) { createPost(input: $input) {
 def request(service, channel_id, video, url):
     title = video["title"][:95]
     meta = {"tiktok": {"tiktok": {"isAiGenerated": True}},
-            "instagram": {"instagram": {"type": "reel", "shouldShareToFeed": True, "isAiGenerated": True}},
-            "youtube": {"youtube": {"title": title, "type": "short", "categoryId": "24", "privacy": "public",
-                                    "madeForKids": False, "isAiGenerated": True}}}[service]
-    text = video["caption"] if service == "youtube" else f"{title}\n\n{video['caption']}"
+            "instagram": {"instagram": {"type": "reel", "shouldShareToFeed": True, "isAiGenerated": True}}}[service]
+    text = f"{title}\n\n{video['caption']}"
     return {"channelId": channel_id, "text": text, "schedulingType": "automatic", "mode": "shareNow",
             "assets": [{"video": {"url": url}}], "metadata": meta}
 
@@ -64,14 +63,25 @@ def wait_until_live(url, tries=30):
 
 def post_all(cfg, video, url, posted):
     """posted remembers what went out, so a re-run never posts the same video twice."""
+    done, failed = posted.setdefault(video["title"], {}), []
+    todo = [s for s in cfg["platforms"] if s not in done]
+    if "youtube" in todo:
+        todo.remove("youtube")
+        if not youtube.ready():
+            print("youtube: skipped, its keys are not set up yet")
+        else:
+            try:
+                done["youtube"], privacy = youtube.upload(video, cfg["hashtags"])
+                print(f"Sent to youtube ({privacy}): https://youtube.com/shorts/{done['youtube']}")
+            except (youtube.YouTubeError, KeyError) as e:
+                failed.append(f"youtube: {e!s}")
+    if not todo:
+        return failed
     wait_until_live(url)
     found = {}
     for ch in channels():
         found.setdefault(ch["service"].lower(), ch)
-    done, failed = posted.setdefault(video["id"], {}), []
-    for service in cfg["platforms"]:
-        if service in done:
-            continue
+    for service in todo:
         if service not in found:
             failed.append(f"{service}: not connected in Buffer")
             continue

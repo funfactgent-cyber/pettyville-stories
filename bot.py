@@ -65,6 +65,10 @@ def main():
     if a.command == "channels":
         found = {ch["service"].lower() for ch in poster.channels()}
         for p in cfg["platforms"]:
+            if p == "youtube":
+                from storybot import youtube
+                print("youtube:", "keys saved" if youtube.ready() else "keys not set up yet")
+                continue
             print(f"{p}: {'connected' if p in found else 'NOT CONNECTED in Buffer'}")
         return
     if not a.url:

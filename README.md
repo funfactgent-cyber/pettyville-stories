@@ -21,6 +21,9 @@ Upload everything in this folder, including the hidden `.github` folder. On a Ma
 Cmd+Shift+. in Finder to see it. If it won't upload, use Add file > Create new file, name it
 `.github/workflows/daily.yml` and paste the contents in.
 
+**YouTube** uses its own free Google Cloud project instead of Buffer, whose free plan cannot auto-publish there.
+It needs three more secrets: `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`.
+
 **5. Keys.** Repository Settings > Secrets and variables > Actions > New repository secret:
 - `GEMINI_API_KEY`
 - `BUFFER_API_KEY`
