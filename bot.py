@@ -48,7 +48,7 @@ def make(cfg, story_file, stills):
     if not story_file:
         history.append({"date": now.strftime("%Y-%m-%d"), "title": story["title"], "premise": story["premise"]})
         save(HISTORY, history)
-    shutil.rmtree("site", ignore_errors=True); os.makedirs("site")
+    shutil.rmtree("site", ignore_errors=True); shutil.copytree("web", "site")
     shutil.copy(path, f"site/{sid}.mp4")
 
 
