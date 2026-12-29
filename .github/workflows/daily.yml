@@ -49,7 +49,7 @@ jobs:
       - name: Write the story and make the video
         run: python bot.py make
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GEMJNI_API_KEY }}   # second name: the key was saved with a typo
       - name: Keep a copy to download
         uses: actions/upload-artifact@v7
         with:
