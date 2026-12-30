@@ -116,6 +116,9 @@ Rules:
 - Use 1 to 3 inserts, only where reading it is part of the joke. Lines under 40 characters, max 4.
 - impact is true for only the 1 or 2 biggest shocks.
 - The last line is the punchline. Never explain it, never add a moral.
+- The payback never involves stealing, damaging or draining property, tampering with cars, food, drink or
+  medicine, fuel, fire, chemicals, spying in private places, or getting an innocent person hurt or fired.
+  The narrator wins with wit, patience, rules or the other person's own words. A script that breaks this is unsafe.
 - It is fiction: never claim it really happened. No slurs, sex, self-harm, weapons, violence,
   medical claims, politics, religion jokes, real people or real companies."""
     draft = ask("You write sharp, funny short-form scripts.\n" + base, models, 1.0)
@@ -157,7 +160,7 @@ SCRIPT: {json.dumps(draft)}""", models, 0.7)
     raise StoryError(f"No story was good enough this time, so this video was skipped. Last issue: {problem}")
 
 
-BLOCKED = re.compile(r"\b(suicid\w*|kill(ed|ing)?|murder\w*|rape\w*|gun|shoot\w*|nazi\w*|porn\w*|true story)\b", re.I)
+BLOCKED = re.compile(r"\b(siphon\w*|poison\w*|laxative\w*|arson|suicid\w*|kill(ed|ing)?|murder\w*|rape\w*|gun|shoot\w*|nazi\w*|porn\w*|true story)\b", re.I)
 
 
 def pick(value, allowed, default):
