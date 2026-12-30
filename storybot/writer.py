@@ -187,7 +187,7 @@ def clean(s, cfg, history=()):
                       "emotions": {x: pick(emo.get(x), O.EMOTIONS, "neutral") for x in on},
                       "impact": b.get("impact") is True, "insert": ins})
     words = sum(len(b["text"].split()) for b in beats)
-    if not cfg["min_words"] * .9 <= words <= cfg["max_words"] * 1.15:
+    if not cfg["min_words"] * .96 <= words <= cfg["max_words"] * 1.15:
         raise StoryError(f"it has {words} spoken words; it needs {cfg['min_words']} to {cfg['max_words']}")
     everything = " ".join([out["title"], out["caption"], out["question"]] + [b["text"] for b in beats] +
                           [l for b in beats if b["insert"] for l in b["insert"]["lines"] + [b["insert"]["heading"]]])
