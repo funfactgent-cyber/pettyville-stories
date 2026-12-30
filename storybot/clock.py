@@ -5,7 +5,8 @@ from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 HERE = ZoneInfo("America/Los_Angeles")
-HOURS = (9, 14, 19)
+POSTS = ("09:15", "14:15", "19:15")
+EARLY = timedelta(minutes=55)
 
 
 def target(cron, now):
@@ -14,8 +15,8 @@ def target(cron, now):
     start = now.astimezone(timezone.utc).replace(hour=hour, minute=minute, second=0, microsecond=0)
     if start > now + timedelta(minutes=5):          # GitHub began it after midnight UTC
         start -= timedelta(days=1)
-    post = (start.astimezone(HERE) + timedelta(hours=1)).replace(minute=0, second=0)
-    return post if post.hour in HOURS else None
+    post = (start + EARLY).astimezone(HERE)
+    return post if post.strftime("%H:%M") in POSTS else None
 
 
 if __name__ == "__main__":

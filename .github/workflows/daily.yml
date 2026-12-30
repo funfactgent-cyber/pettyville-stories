@@ -2,14 +2,14 @@ name: Make and post a story
 
 on:
   schedule:
-    # Posts go out at 9 am, 2 pm and 7 pm Los Angeles time, all year. Runs start 55 minutes early
+    # Posts go out at 9:15 am, 2:15 pm and 7:15 pm Los Angeles time, all year. Runs start 55 minutes early
     # to make the video. Each has a winter and a summer line because these times are UTC.
-    - cron: "5 16 * * *"      # 9 am, winter
-    - cron: "5 15 * * *"      # 9 am, summer
-    - cron: "5 21 * * *"      # 2 pm, winter
-    - cron: "5 20 * * *"      # 2 pm, summer
-    - cron: "5 2 * * *"       # 7 pm, winter
-    - cron: "5 1 * * *"       # 7 pm, summer
+    - cron: "20 16 * * *"      # 9:15 am, winter
+    - cron: "20 15 * * *"      # 9:15 am, summer
+    - cron: "20 21 * * *"      # 2:15 pm, winter
+    - cron: "20 20 * * *"      # 2:15 pm, summer
+    - cron: "20 2 * * *"       # 7:15 pm, winter
+    - cron: "20 1 * * *"       # 7:15 pm, summer
   workflow_dispatch:
     inputs:
       post:
