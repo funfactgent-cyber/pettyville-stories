@@ -3,6 +3,7 @@ import json, os, re, time, urllib.error, urllib.request
 from difflib import SequenceMatcher
 from . import options as O
 from .cast import PEOPLE, draw_names
+from .hashtags import TOPICS, topics
 
 API = "https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent"
 
@@ -47,7 +48,8 @@ scene: {O.SCENES}
 time: {O.TIMES}
 emotion: {O.EMOTIONS}
 insert kind: {O.INSERTS}
-mood: {O.MOODS}"""
+mood: {O.MOODS}
+topics: {list(TOPICS)}"""
 
 
 SHAPE = """{
@@ -56,6 +58,7 @@ SHAPE = """{
  "mood": "...",
  "question": "makes viewers pick a side in this exact story, under 40 characters",
  "caption": "one funny sentence for the post, no hashtags",
+ "topics": ["the 1 or 2 that best describe what the story is about"],
  "cast": [{"id":"me","name":"a name from the people list"},{"id":"boss","name":"another name from the list"}],
  "beats": [{"speaker":"narrator or a cast id","text":"...","scene":"...","time":"...",
             "on_screen":["me","boss"],"emotions":{"me":"smug","boss":"angry"},
@@ -233,4 +236,7 @@ def clean(s, cfg, history=()):
         for k in ("title", "premise"):
             if SequenceMatcher(None, out[k].lower(), h.get(k, "").lower()).ratio() > .72:
                 raise StoryError(f'it is too close to an earlier story, "{h["title"]}"')
-    return {**out, "cast": cast, "beats": beats}
+    out.update(cast=cast, beats=beats)
+    wanted = s.get("topics") if isinstance(s.get("topics"), list) else []
+    out["topics"] = topics(out, [str(t).strip().lower() for t in wanted])
+    return out

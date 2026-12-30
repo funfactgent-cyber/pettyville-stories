@@ -28,7 +28,7 @@ min_seconds = 64         # TikTok only pays for videos of a minute or more
 voice_speed = 1.12
 music_volume = 0.16      # 0 turns music off
 
-hashtags = ["#storytime", "#pettyrevenge", "#funnystories", "#animation"]
+# Hashtags are picked per app and per story in storybot/hashtags.py.
 
 # Added to every caption so nobody is misled.
 disclosure = "Original fictional story, made with AI."

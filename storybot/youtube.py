@@ -38,12 +38,12 @@ def token():
     return json.loads(_send(urllib.request.Request(TOKEN, body), "YouTube sign-in")[1])["access_token"]
 
 
-def upload(video, hashtags):
+def upload(video):
     auth = {"Authorization": "Bearer " + token()}
     with open(video["file"], "rb") as f:
         data = f.read()
-    info = {"snippet": {"title": video["title"][:95], "description": video["caption"], "categoryId": "24",
-                        "tags": [h.lstrip("#") for h in hashtags]},
+    info = {"snippet": {"title": video["title"][:95], "description": video["caption"] + "\n\n" + " ".join(video["tags"]["youtube"]), "categoryId": "24",
+                        "tags": [h.lstrip("#") for h in video["tags"]["youtube"]]},
             "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}}
     start = urllib.request.Request(UPLOAD, json.dumps(info).encode(), {
         **auth, "Content-Type": "application/json; charset=UTF-8",

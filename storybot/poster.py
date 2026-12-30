@@ -44,7 +44,7 @@ def request(service, channel_id, video, url):
     title = video["title"][:95]
     meta = {"tiktok": {"tiktok": {"isAiGenerated": True}},
             "instagram": {"instagram": {"type": "reel", "shouldShareToFeed": True, "isAiGenerated": True}}}[service]
-    text = f"{title}\n\n{video['caption']}"
+    text = f"{title}\n\n{video['caption']}\n\n{' '.join(video['tags'][service])}"
     return {"channelId": channel_id, "text": text, "schedulingType": "automatic", "mode": "shareNow",
             "assets": [{"video": {"url": url}}], "metadata": meta}
 
@@ -71,7 +71,7 @@ def post_all(cfg, video, url, posted):
             print("youtube: skipped, its keys are not set up yet")
         else:
             try:
-                done["youtube"], privacy = youtube.upload(video, cfg["hashtags"])
+                done["youtube"], privacy = youtube.upload(video)
                 print(f"Sent to youtube ({privacy}): https://youtube.com/shorts/{done['youtube']}")
             except (youtube.YouTubeError, KeyError) as e:
                 failed.append(f"youtube: {e!s}")

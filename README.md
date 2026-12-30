@@ -46,7 +46,8 @@ Never put a key in a file. The repository is public; secrets are not.
 
 - The 50 characters: `storybot/cast.py`, one line each
 - The "Follow for more" ending and handles: the bottom of `settings.toml`
-- Tone, channel name, hashtags, length, music: `settings.toml`
+- Hashtags: `storybot/hashtags.py`
+- Tone, channel name, length, music: `settings.toml`
 - Posting times: `POSTS` in `storybot/clock.py`. If you move them by more than an hour, move the `cron` hours in `.github/workflows/daily.yml` too
 - Your own script: copy `samples/story.json`, edit it, run `python bot.py make --story yourfile.json`
 

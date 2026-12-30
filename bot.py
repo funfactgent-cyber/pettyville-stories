@@ -34,7 +34,7 @@ def comeback(cfg, history):
 
 
 def make(cfg, story_file, stills):
-    from storybot import sound, video, writer
+    from storybot import hashtags, sound, video, writer
     os.makedirs("out", exist_ok=True)
     history = load(HISTORY)
     story = writer.clean(load(story_file), {**cfg, "min_words": 60, "max_words": 400}) if story_file else writer.write_story(cfg, history, comeback(cfg, history))
@@ -66,7 +66,8 @@ def make(cfg, story_file, stills):
     video.render(film, "out/audio.wav", path)
     print(f"Rendered in {time.time() - t:.0f} seconds: {path}")
     save(LATEST, {"id": sid, "file": path, "title": story["title"], "seconds": beats[-1]["end"], "caption":
-                  "\n\n".join(x for x in [story["caption"], story["question"], cfg["disclosure"], " ".join(cfg["hashtags"])] if x)})
+                  "\n\n".join(x for x in [story["caption"], story["question"], cfg["disclosure"]] if x),
+                  "tags": {app: hashtags.tags(story, app, seed) for app in cfg["platforms"]}})
     if story_file in (None, "state/last_story.json") and story["title"] not in [h["title"] for h in history]:
         history.append({"date": now.strftime("%Y-%m-%d"), "title": story["title"], "premise": story["premise"],
                         "cast": [c["name"] for c in story["cast"]]})
