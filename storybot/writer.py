@@ -2,6 +2,7 @@
 import json, os, re, time, urllib.error, urllib.request
 from difflib import SequenceMatcher
 from . import options as O
+from .cast import PEOPLE, draw_names
 
 API = "https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent"
 
@@ -45,13 +46,6 @@ def _menu():
 scene: {O.SCENES}
 time: {O.TIMES}
 emotion: {O.EMOTIONS}
-hair: {O.HAIR}
-hair_color: {list(O.HAIR_COLORS)}
-skin: {list(O.SKINS)} (1 lightest, 6 darkest)
-outfit: {O.OUTFITS}
-outfit_color: {list(O.OUTFIT_COLORS)}
-accessory: {O.ACCESSORIES}
-voice: {list(O.VOICES)}
 insert kind: {O.INSERTS}
 mood: {O.MOODS}"""
 
@@ -62,8 +56,7 @@ SHAPE = """{
  "mood": "...",
  "question": "short question for viewers, under 40 characters",
  "caption": "one funny sentence for the post, no hashtags",
- "cast": [{"id":"me","name":"...","hair":"...","hair_color":"...","skin":"...","outfit":"...",
-           "outfit_color":"...","accessory":"...","voice":"..."}],
+ "cast": [{"id":"me","name":"a name from the people list"},{"id":"boss","name":"another name from the list"}],
  "beats": [{"speaker":"narrator or a cast id","text":"...","scene":"...","time":"...",
             "on_screen":["me","boss"],"emotions":{"me":"smug","boss":"angry"},
             "impact":false,
@@ -76,12 +69,17 @@ or {"kind":"note","heading":"...","lines":["...","..."]}."""
 def write_story(cfg, history):
     recent = "\n".join(f"- {h['title']}: {h.get('premise', '')}" for h in history[-150:]) or "(none yet)"
     models = cfg["gemini_models"]
+    names = draw_names(history)
+    people = "\n".join(f"- {n}: {PEOPLE[n]['trait']}" + (" (older)" if PEOPLE[n]["age"] == "older" else "") for n in names)
     ideas = ask(f"""You are head writer for a short animated comedy-drama channel.
 House style: {cfg['style']}
 Already used, do not repeat these premises, settings, jobs, twists or structures:
 {recent}
 
-Pitch 6 very different story ideas. Each needs a concrete, unusual specific detail and a payoff
+Tonight's people, picked at random (use only these):
+{people}
+
+Pitch 6 very different story ideas, each starring 2 to 4 of those people. Let their personalities drive the plot. Each needs a concrete, unusual specific detail and a payoff
 planted early that the viewer will not see coming. No real people, brands, or retold internet posts.
 Everyone scrolling must get the setup in two seconds and instantly pick a side. The payoff must be
 simple enough to explain in one sentence. Reject ideas that need background knowledge.
@@ -91,6 +89,9 @@ Return JSON: {{"ideas":[{{"premise":"...","twist":"...","score":1-10}}],"best":i
 
     base = f"""House style: {cfg['style']}
 Idea: {json.dumps(best)}
+People you may cast (use these exact names, 2 to 4 of them, one of them is "me"):
+{people}
+Give each a clear role in the story, such as roommate, boss or neighbor. Never comment on anyone's looks or background.
 Write it as a vertical video script in this JSON shape:
 {SHAPE}
 {_menu()}
@@ -99,7 +100,7 @@ Rules:
 - Title and hook must be about people and a grudge, not a place, object, law or date.
 - The first beat is the hook: it states the situation in one or two short sentences.
 - "me" is the narrator and must be in the cast. Use speaker "narrator" for voice-over, "me" when
-  that character talks out loud in the scene. 2 to 4 cast members, each looking and sounding different.
+  that character talks out loud in the scene. 2 to 4 cast members.
 - Tell a third to a half of it through actual dialogue. Short, natural, spoken sentences.
 - Use 3 or more different scenes, and never more than 5 beats in a row in the same one.
 - on_screen has 1 to 3 people. A speaking character must be on screen.
@@ -118,6 +119,10 @@ Cut filler, sharpen jokes, make the setup for the twist visible early, fix logic
 {('Must fix: ' + problem) if problem else ''}
 {base}
 SCRIPT: {json.dumps(draft)}""", models, 0.7)
+        strangers = [c.get("name") for c in final.get("cast", []) if c.get("name") not in names] if isinstance(final, dict) else []
+        if strangers:
+            problem, draft = f"{strangers} are not on the people list; use only {names}", final
+            continue
         try:
             story = clean(final, cfg, history)
         except StoryError as e:
@@ -151,7 +156,15 @@ def clean(s, cfg, history=()):
     if not out["title"]:
         raise StoryError("the title is missing")
     cast, voices = [], set()
+    known = {n.lower(): p for n, p in PEOPLE.items()}
     for i, c in enumerate(s["cast"][:4]):
+        p = known.get(str(c.get("name", "")).strip().lower())
+        if p and p["name"] in [x["name"] for x in cast]:
+            raise StoryError(f'{p["name"]} is cast twice')
+        if p:
+            cast.append({"id": str(c.get("id") or f"c{i}"), **{k: v for k, v in p.items() if k != "trait"}})
+            voices.add(p["voice"])
+            continue
         v = pick(c.get("voice"), O.VOICES, "warm_woman")
         if v in voices:
             v = next(x for x in O.VOICES if x not in voices)

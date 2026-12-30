@@ -3,6 +3,10 @@
 channel_name = "Pettyville Stories"   # shown at the end of each video
 platforms = ["tiktok", "instagram", "youtube"]
 
+# The ending of every video. Set outro_line = "" to turn it off.
+outro_line = "Follow for more petty stories."
+outro_title = "Follow for more!"
+
 # What the stories are like. Plain English, edit freely.
 style = """
 Original, fictional, first-person workplace, family, roommate and neighbor drama
@@ -27,3 +31,8 @@ disclosure = "Original fictional story, made with AI."
 
 # Tried in order; if Google retires one, the next is used.
 gemini_models = ["gemini-3.8-flash", "gemini-3.5-flash", "gemini-3.1-flash-lite"]
+
+[handles]
+TikTok = "pettyvillestories"
+YouTube = "pettyvillestories12"
+Instagram = "pettyvillestories12__"

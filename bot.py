@@ -22,13 +22,16 @@ def make(cfg, story_file, stills):
     from storybot import sound, video, writer
     os.makedirs("out", exist_ok=True)
     history = load(HISTORY)
-    story = writer.clean(load(story_file), cfg) if story_file else writer.write_story(cfg, history)
+    story = writer.clean(load(story_file), {**cfg, "min_words": 60, "max_words": 400}) if story_file else writer.write_story(cfg, history)
     print("Story:", story["title"])
     if not story_file:
         save("state/last_story.json", story)          # kept so any video can be rebuilt
     now = datetime.now(timezone.utc)
     sid = now.strftime("%Y%m%d-%H%M%S")
     seed = zlib.crc32(story["title"].encode())
+    if cfg.get("outro_line"):
+        story["beats"].append({"speaker": "narrator", "text": cfg["outro_line"], "scene": "outro", "time": "day",
+                               "on_screen": [], "emotions": {}, "impact": False, "insert": None, "outro": True})
     speech, beats = sound.narrate(story, cfg)
     want = cfg.get("min_seconds", 0)
     if beats[-1]["end"] < want and not (story_file and stills):   # a touch slower rather than a few seconds short
@@ -50,7 +53,8 @@ def make(cfg, story_file, stills):
     save(LATEST, {"id": sid, "file": path, "title": story["title"], "seconds": beats[-1]["end"], "caption":
                   "\n\n".join(x for x in [story["caption"], story["question"], cfg["disclosure"], " ".join(cfg["hashtags"])] if x)})
     if not story_file:
-        history.append({"date": now.strftime("%Y-%m-%d"), "title": story["title"], "premise": story["premise"]})
+        history.append({"date": now.strftime("%Y-%m-%d"), "title": story["title"], "premise": story["premise"],
+                        "cast": [c["name"] for c in story["cast"]]})
         save(HISTORY, history)
     shutil.rmtree("site", ignore_errors=True); shutil.copytree("web", "site")
     shutil.copy(path, f"site/{sid}.mp4")

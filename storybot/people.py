@@ -92,7 +92,43 @@ def hair_cap(style):
     return skia.Op(head_path(14), cut, skia.PathOp.kIntersect_PathOp)
 
 
+def capsule(c, x, y1, y2, w, col, n=0):
+    p = skia.Path(); p.moveTo(x, y1); p.lineTo(x, y2)
+    c.drawPath(p, line(INK, w + OUT)); c.drawPath(p, line(col, w - OUT))
+    for k in range(1, n):
+        y = y1 + (y2 - y1) * k / n; c.drawLine(x - w * .3, y - 8, x + w * .3, y + 8, line(INK, 6))
+
+
 def hair_back(c, style, col, sway):
+    if style == "afro":
+        shape(c, oval(sway * .3, -300, 218, 196), col)
+    elif style == "braids":
+        for s in (-1, 1):
+            capsule(c, s * 158 + sway, -230, 150, 54, col, 7)
+            shape(c, oval(s * 158 + sway, 172, 17, 20), 0xFFF7C843)
+    elif style == "locs":
+        for k in range(-4, 5):
+            capsule(c, k * 42 + sway * .6, -330 + abs(k) * 16, 40 - abs(k) * 8, 36, col)
+    elif style == "pigtails":
+        for s in (-1, 1):
+            shape(c, oval(s * 208 + sway * s, -270, 62, 88), col)
+    elif style == "flat_top":
+        p = skia.Path(); p.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(-146, -436, 146, -250), 40, 40)); shape(c, p, col)
+    elif style == "mohawk":
+        p = skia.Path(); p.moveTo(-58, -330)
+        for x, y in [(-74, -440), (-38, -430), (-30, -520), (6, -470), (34, -526), (44, -440), (80, -448), (58, -330)]:
+            p.lineTo(x, y)
+        p.close(); shape(c, p, col)
+    elif style == "wavy":
+        p = oval(0, -270, 180, 145)
+        for k in range(5):
+            for s in (-1, 1):
+                p = skia.Op(p, oval(s * (166 + (12 if k % 2 else 0)) + sway * k / 4, -250 + k * 66, 56, 52), skia.PathOp.kUnion_PathOp)
+        shape(c, p, col)
+    elif style == "headscarf":
+        p = skia.Path(); p.moveTo(0, -416)
+        p.cubicTo(210, -416, 190, -190, 176, -40); p.cubicTo(190, 40, 150, 110, 40, 132); p.lineTo(-60, 120)
+        p.cubicTo(-160, 90, -190, 30, -176, -40); p.cubicTo(-190, -190, -210, -416, 0, -416); p.close(); shape(c, p, col)
     if style == "long":
         p = skia.Path(); p.moveTo(0, -410)
         p.cubicTo(200, -410, 190, -200, 205 + sway, 60); p.quadTo(120, 110, 60, 60); p.lineTo(-60, 60)
@@ -145,7 +181,8 @@ def person(c, who, emotion, mouth, blink, t, look=0.0, seed=0):
     breathe = math.sin(t * 2.4 + seed)
     nod = math.sin(t * 7 + seed) * 5 * mouth + (math.sin(t * 22) * 6 if emotion == "laughing" else 0)
     shiver = math.sin(t * 40) * 2.5 if emotion in ("nervous", "angry") else 0
-    c.save(); c.translate(shiver, breathe * 4)
+    tall, wide = who.get("height", 1.0), {"slim": .9, "broad": 1.13}.get(who.get("build"), 1.0)
+    c.save(); c.translate(shiver, breathe * 4 + (1 - tall) * 900); c.scale(tall, tall)
 
     def head_space():
         c.save(); c.translate(0, nod)
@@ -154,6 +191,7 @@ def person(c, who, emotion, mouth, blink, t, look=0.0, seed=0):
     head_space(); hair_back(c, style, hair, math.sin(t * 2 + seed) * 6); c.restore()
 
     # body
+    c.save(); c.scale(wide, 1)
     neck = skia.Path(); neck.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(-48, -70, 48, 70), 30, 30))
     shape(c, neck, rgb(SKINS[who["skin"]], .88))
     b = skia.Path(); b.moveTo(-62, 18)
@@ -164,8 +202,9 @@ def person(c, who, emotion, mouth, blink, t, look=0.0, seed=0):
     if out == "suit":
         v = skia.Path(); v.moveTo(-66, 10); v.lineTo(0, 330); v.lineTo(66, 10); v.close()
         shape(c, v, rgb("#FFFDF8"))
-        tie = skia.Path(); tie.moveTo(-20, 62); tie.lineTo(20, 62); tie.lineTo(13, 96); tie.lineTo(27, 230)
-        tie.lineTo(0, 275); tie.lineTo(-27, 230); tie.lineTo(-13, 96); tie.close(); shape(c, tie, rgb("#E5484D"))
+        if acc != "bowtie":
+            tie = skia.Path(); tie.moveTo(-20, 62); tie.lineTo(20, 62); tie.lineTo(13, 96); tie.lineTo(27, 230)
+            tie.lineTo(0, 275); tie.lineTo(-27, 230); tie.lineTo(-13, 96); tie.close(); shape(c, tie, rgb("#E5484D"))
         for s in (-1, 1):
             l = skia.Path(); l.moveTo(s * 66, 10); l.lineTo(s * 132, 150); l.lineTo(s * 88, 170); l.lineTo(0, 335); l.close()
             shape(c, l, dark)
@@ -200,9 +239,15 @@ def person(c, who, emotion, mouth, blink, t, look=0.0, seed=0):
         for k in range(-4, 5):
             shape(c, oval(k * 17, 52 - k * k * 2.6 + 28, 11, 11), rgb("#FFF9EC"))
 
+    if acc == "bowtie":
+        for s in (-1, 1):
+            t2 = skia.Path(); t2.moveTo(0, 66); t2.lineTo(s * 62, 34); t2.lineTo(s * 62, 100); t2.close(); shape(c, t2, rgb("#F7C843"))
+        shape(c, oval(0, 67, 14, 16), rgb("#F7C843"))
+    c.restore()
+
     # head
     head_space()
-    for s in (-1, 1):
+    for s in (-1, 1) if style != "headscarf" else ():
         shape(c, oval(s * 148, -195, 26, 34), skin)
         if acc in ("earrings", "pearls"):
             shape(c, oval(s * 154, -146, 12, 12), rgb("#F7C843"))
@@ -211,6 +256,16 @@ def person(c, who, emotion, mouth, blink, t, look=0.0, seed=0):
     blush = fill(rgb("#E5484D")); blush.setAlphaf(.34 if emotion in ("angry", "laughing", "nervous") else .16)
     for s in (-1, 1):
         c.drawPath(oval(s * 92, -128, 34, 22), blush)
+    if acc == "freckles":
+        for s in (-1, 1):
+            for x, y in ((70, -150), (92, -160), (112, -146), (84, -134), (104, -128)):
+                c.drawCircle(s * x, y, 5, fill(rgb(SKINS[who["skin"]], .7)))
+    if who.get("age") == "older":
+        for s in (-1, 1):
+            w = skia.Path(); w.moveTo(s * 30, -158); w.quadTo(s * 58, -146, s * 88, -160); c.drawPath(w, line(rgb(SKINS[who["skin"]], .72), 6))
+            w = skia.Path(); w.moveTo(s * 74, -118); w.quadTo(s * 86, -96, s * 76, -72); c.drawPath(w, line(rgb(SKINS[who["skin"]], .72), 6))
+    if acc == "goatee":
+        shape(c, oval(0, -48, 34, 30), hair)
     if acc == "beard":
         bd = skia.Path(); bd.moveTo(-170, -190); bd.quadTo(-110, -128, -62, -140); bd.quadTo(0, -160, 62, -140)
         bd.quadTo(110, -128, 170, -190); bd.lineTo(170, 20); bd.lineTo(-170, 20); bd.close(); shape(c, bd, hair)
@@ -238,7 +293,7 @@ def person(c, who, emotion, mouth, blink, t, look=0.0, seed=0):
         else:
             c.drawPath(e, line(INK, 8))
         c.save(); c.translate(ex, ey - 66 - lift); c.rotate(-s * tilt)
-        c.drawLine(-32, 0, 32, 0, line(rgb(HAIR_COLORS[who["hair_color"]], .72), 17)); c.restore()
+        c.drawLine(-32, 0, 32, 0, line(rgb(HAIR_COLORS["darkbrown" if style == "headscarf" else who["hair_color"]], .72), 17)); c.restore()
 
     n = skia.Path(); n.moveTo(-4, -178); n.quadTo(24, -150, -6, -146); c.drawPath(n, line(rgb(SKINS[who["skin"]], .62), 9))
 
@@ -263,13 +318,34 @@ def person(c, who, emotion, mouth, blink, t, look=0.0, seed=0):
     else:
         m = skia.Path(); m.moveTo(-40, my - 12 * curve)
         m.quadTo(12 if emotion == "smug" else 0, my + 34 * curve, 40, my - (24 if emotion == "smug" else 12) * curve)
-        c.drawPath(m, line(INK, 10))
+        c.drawPath(m, line(rgb("#F3C9B5") if acc == "beard" else INK, 10))
     if acc == "mustache":
         q = skia.Path(); q.moveTo(0, -136); q.cubicTo(30, -160, 74, -140, 86, -112); q.cubicTo(50, -112, 24, -108, 0, -122)
         q.cubicTo(-24, -108, -50, -112, -86, -112); q.cubicTo(-74, -140, -30, -160, 0, -136); q.close(); shape(c, q, hair)
 
-    if style not in ("bald", "balding"):
-        shape(c, hair_cap(style), hair)
+    if style == "headscarf":
+        shape(c, skia.Op(head_path(16), oval(0, -188, 124, 146), skia.PathOp.kDifference_PathOp), hair)
+    elif style == "mohawk":
+        cut = skia.Path().addRect(skia.Rect.MakeLTRB(-52, -520, 52, -322))
+        shape(c, skia.Op(head_path(6), cut, skia.PathOp.kIntersect_PathOp), hair)
+    elif style not in ("bald", "balding"):
+        shape(c, hair_cap({"pigtails": "long", "wavy": "long", "braids": "slick", "locs": "slick"}.get(style, style)), hair)
+    if acc == "sunglasses":
+        for s in (-1, 1):
+            g = skia.Path(); g.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(s * 60 - 52, -372, s * 60 + 52, -302), 30, 30)); shape(c, g, rgb("#3A3550"))
+            c.drawLine(s * 60 - 22, -352, s * 60 - 4, -330, line(rgb("#8E88B0"), 8))
+        c.drawLine(-10, -342, 10, -342, line(INK, 11))
+    if acc == "headphones":
+        a = skia.Path(); a.moveTo(-160, -205); a.cubicTo(-165, -470, 165, -470, 160, -205)
+        c.drawPath(a, line(INK, 34)); c.drawPath(a, line(rgb("#F7C843"), 18))
+        for s in (-1, 1):
+            shape(c, oval(s * 162, -196, 34, 50), rgb("#F7C843"))
+    if acc == "beanie":
+        cut = skia.Path().addRect(skia.Rect.MakeLTRB(-260, -560, 260, -300))
+        shape(c, skia.Op(head_path(26), cut, skia.PathOp.kIntersect_PathOp), rgb("#F58A3C"))
+        br = skia.Path(); br.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(-168, -330, 168, -276), 24, 24)); shape(c, br, rgb("#D96F22"))
+    if acc == "hearing_aid":
+        h = skia.Path(); h.moveTo(158, -228); h.quadTo(186, -205, 164, -168); c.drawPath(h, line(INK, 18)); c.drawPath(h, line(rgb("#F0687A"), 9))
     if acc == "glasses":
         for s in (-1, 1):
             c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(s * 56 - 50, -262, s * 56 + 50, -164), 28, 28), line(INK, 11))
@@ -294,6 +370,7 @@ def person(c, who, emotion, mouth, blink, t, look=0.0, seed=0):
             shape(c, oval(s * 112, -196 + 8 * math.sin(t * 14 + s), 13, 17), rgb("#8FD3F4"))
     c.restore()
 
+    c.scale(wide, 1)
     sides = ARMS[pose]
     for s, (elbow, hand), ph in ((-1, sides[0], 0), (1, sides[1], 1.4)):
         arm(c, s, elbow, hand, cloth, skin, math.sin(t * (6 if mouth > .1 else 2.2) + ph + seed) * (9 if mouth > .1 else 4))

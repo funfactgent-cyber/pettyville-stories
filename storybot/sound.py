@@ -43,16 +43,20 @@ def narrate(story, cfg):
     kokoro = load_voice()
     voice = {c["id"]: VOICES[c["voice"]] for c in story["cast"]}
     voice["narrator"] = voice["me"]
+    pitch = {c["id"]: c.get("pitch", 1.0) for c in story["cast"]}
+    pitch["narrator"] = pitch["me"]
     parts, t, beats = [], 0.0, []
     for i, b in enumerate(story["beats"]):
-        v = voice[b["speaker"]]
-        a, sr = kokoro.create(b["text"], voice=v, speed=cfg["voice_speed"],
+        v, p = voice[b["speaker"]], pitch[b["speaker"]]
+        a, sr = kokoro.create(b["text"], voice=v, speed=cfg["voice_speed"] / p,
                               lang="en-gb" if v[0] == "b" else "en-us")
         assert sr == SR
         a = trim(np.asarray(a, np.float32))
+        if p != 1:                                                         # people who share a voice still sound different
+            a = np.interp(np.arange(0, len(a) - 1, p), np.arange(len(a)), a).astype(np.float32)
         a *= .12 / (np.sqrt(np.mean(a[np.abs(a) > .01] ** 2)) + 1e-6)     # same loudness for everyone
         nxt = story["beats"][i + 1] if i + 1 < len(story["beats"]) else None
-        pause = 1.9 if nxt is None else .34 if nxt["scene"] != b["scene"] or nxt["impact"] else .17
+        pause = 2.4 if b.get("outro") else 1.9 if nxt is None or nxt.get("outro") else .34 if nxt["scene"] != b["scene"] or nxt["impact"] else .17
         if b["insert"]:
             pause += .35                                                   # time to read it
         dur = len(a) / SR

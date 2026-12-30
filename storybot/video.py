@@ -67,6 +67,7 @@ class Film:
             close = b["speaker"] != "narrator" and n > 1 and prev == (b["scene"], tuple(b["on_screen"])) and rnd.random() < .75
             self.shots.append("insert" if b["insert"] else "close" if close or (b["impact"] and b["speaker"] != "narrator") else "wide")
             prev = (b["scene"], tuple(b["on_screen"]))
+        self.finale = len(beats) - (2 if beats[-1].get("outro") else 1)
         self.accent = rnd.choice(["#F7C843", "#FF7A59", "#5FD3BC", "#FF8FB8"])
 
     def back(self, b):
@@ -77,6 +78,8 @@ class Film:
 
     def draw(self, c, f):
         t = f / FPS
+        if self.beats[-1].get("outro") and t >= self.beats[-1]["start"] - .12:
+            return self.follow(c, t - self.beats[-1]["start"] + .12, f)
         i = next((k for k, b in enumerate(self.beats) if t < b["end"]), len(self.beats) - 1)
         b, shot = self.beats[i], self.shots[i]
         prev = self.beats[i - 1] if i else None
@@ -102,7 +105,7 @@ class Film:
         self.captions(c, b, t)
         if t < 3.0:
             self.title(c, t)
-        if i == len(self.beats) - 1 and t > b["speech_end"] + .25:
+        if i == self.finale and t > b["speech_end"] + .25:
             self.outro(c, t - b["speech_end"] - .25)
 
     def rays(self, c, t, b):
@@ -213,6 +216,36 @@ class Film:
         self.label(c, self.s["question"], 330, max(.01, pop(t / .3)), 70, "#FFFDF8", 2)
         f = skia.Font(BLACK, 40); n = self.cfg["channel_name"]
         c.drawString(n, W / 2 - f.measureText(n) / 2, 205, f, line(INK, 14)); c.drawString(n, W / 2 - f.measureText(n) / 2, 205, f, fill(rgb("#FFFFFF")))
+
+
+    def follow(self, c, t, f):
+        """The ending: Follow for more, with every handle."""
+        c.clear(rgb("#FF7A59")); p = fill(rgb("#FF9377"))
+        c.save(); c.translate(W / 2, 860); c.rotate(t * 8)
+        for k in range(16):
+            c.save(); c.rotate(k * 22.5); r = skia.Path(); r.moveTo(0, 0); r.lineTo(1500, -145); r.lineTo(1500, 145); r.close(); c.drawPath(r, p); c.restore()
+        c.restore()
+        who = [x["id"] for x in self.s["cast"]][:3]; n = len(who)
+        xs, s = {1: ([540], 1.1), 2: ([300, 780], 1.0), 3: ([200, 540, 880], .82)}[n]
+        for j, (w, x) in enumerate(zip(who, xs)):
+            up = (1 - pop((t - .08 * j) / .35)) * 700; sd = sum(map(ord, w)) % 7 + 1
+            m = float(self.mouth[min(f, len(self.mouth) - 1)]) if w == "me" else 0
+            c.save(); c.translate(x, 1590 + up - abs(math.sin(t * 5 + j)) * 14); c.scale(s, s)
+            person(c, self.cast[w], "happy", m, 1.0 if (t + sd * .7) % 3.4 < .1 else 0, t, 0, sd); c.restore()
+        fnt, rows = fit(self.cfg["outro_title"], BLACK, 150, 940, 2); k = pop(t / .3)
+        c.save(); c.translate(W / 2, 330); c.scale(max(k, .01), max(k, .01)); size = fnt.getSize()
+        for j, r in enumerate(rows):
+            x, y = -fnt.measureText(r) / 2, (j - (len(rows) - 1) / 2) * size * 1.05 + size * .36
+            c.drawString(r, x + 8, y + 9, fnt, line(INK, 34)); c.drawString(r, x, y, fnt, line(INK, 34)); c.drawString(r, x, y, fnt, fill(rgb("#FFF8EC")))
+        c.restore()
+        chips = ["#5FD3BC", "#F7C843", "#FF9CC2"]
+        for j, (site, handle) in enumerate(self.cfg["handles"].items()):
+            slide = (1 - pop((t - .2 - .14 * j) / .3)) * W * (1 if j % 2 else -1); y = 590 + j * 142
+            c.save(); c.translate(slide, y)
+            b = skia.Path(); b.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(70, 0, 1010, 116), 34, 34)); shape(c, b, rgb("#FFFDF8"))
+            b = skia.Path(); b.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(70, 0, 312, 116), 34, 34)); shape(c, b, rgb(chips[j % 3]))
+            g = skia.Font(BLACK, 38); c.drawString(site, 191 - g.measureText(site) / 2, 72, g, fill(INK))
+            g, _ = fit("@" + handle, BLACK, 52, 650, 1); c.drawString("@" + handle, 338, 58 + g.getSize() * .36, g, fill(INK)); c.restore()
 
 
 def still(film, seconds, path):
