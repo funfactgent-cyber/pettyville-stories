@@ -67,7 +67,7 @@ def make(cfg, story_file, stills):
     print(f"Rendered in {time.time() - t:.0f} seconds: {path}")
     save(LATEST, {"id": sid, "file": path, "title": story["title"], "seconds": beats[-1]["end"], "caption":
                   "\n\n".join(x for x in [story["caption"], story["question"], cfg["disclosure"], " ".join(cfg["hashtags"])] if x)})
-    if not story_file:
+    if story_file in (None, "state/last_story.json") and story["title"] not in [h["title"] for h in history]:
         history.append({"date": now.strftime("%Y-%m-%d"), "title": story["title"], "premise": story["premise"],
                         "cast": [c["name"] for c in story["cast"]]})
         save(HISTORY, history)
