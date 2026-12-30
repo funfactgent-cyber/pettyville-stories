@@ -2,14 +2,11 @@ name: Make and post a story
 
 on:
   schedule:
-    # Posts go out at 9:15 am, 2:15 pm and 7:15 pm Los Angeles time, all year. Runs start 55 minutes early
-    # to make the video. Each has a winter and a summer line because these times are UTC.
-    - cron: "20 16 * * *"      # 9:15 am, winter
-    - cron: "20 15 * * *"      # 9:15 am, summer
-    - cron: "20 21 * * *"      # 2:15 pm, winter
-    - cron: "20 20 * * *"      # 2:15 pm, summer
-    - cron: "20 2 * * *"       # 7:15 pm, winter
-    - cron: "20 1 * * *"       # 7:15 pm, summer
+    # Several chances to start before each post, because GitHub's timer can be late or skip one.
+    # The posting times themselves are in storybot/clock.py. These hours are UTC.
+    - cron: "7,27,47 15-18 * * *"      # around 9:15 am in Los Angeles, winter and summer
+    - cron: "7,27,47 20-23 * * *"      # around 2:15 pm
+    - cron: "7,27,47 1-4 * * *"        # around 7:15 pm
   workflow_dispatch:
     inputs:
       post:
@@ -22,13 +19,10 @@ on:
         default: false
 
 permissions:
+  actions: read
   contents: write
   pages: write
   id-token: write
-
-concurrency:
-  group: story-bot
-  cancel-in-progress: false
 
 env:
   # Scheduled runs only happen, and only post, once the AUTOPOST variable is set to on.
@@ -40,34 +34,52 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       go: ${{ steps.check.outputs.go }}
-      at: ${{ steps.check.outputs.at }}
+      slot: ${{ steps.check.outputs.slot }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: main
       - id: check
         run: python3 storybot/clock.py check | tee -a "$GITHUB_OUTPUT"
         env:
-          CRON: ${{ github.event.schedule }}
+          EVENT: ${{ github.event_name }}
+          GH_TOKEN: ${{ github.token }}
 
   story:
     needs: clock
     if: needs.clock.outputs.go == 'yes'
     runs-on: ubuntu-latest
-    timeout-minutes: 130
+    timeout-minutes: 150
+    concurrency:
+      group: story-bot
+      cancel-in-progress: false
+    env:
+      SLOT: ${{ needs.clock.outputs.slot }}
     environment:
       name: github-pages
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: Make sure nobody else made this one meanwhile
+        id: still
+        run: python3 storybot/clock.py still | tee -a "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v7
+        if: steps.still.outputs.go == 'yes'
         with:
           python-version: "3.13"
           cache: pip
       - uses: actions/cache@v6
+        if: steps.still.outputs.go == 'yes'
         with:
           path: models
           key: kokoro-v1.0-int8
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libegl1 libgl1 libfontconfig1
+        if: steps.still.outputs.go == 'yes'
       - run: pip install -q -r requirements.txt
+        if: steps.still.outputs.go == 'yes'
       - name: Check the connections
+        if: steps.still.outputs.go == 'yes'
         run: python bot.py channels
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
@@ -75,12 +87,14 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
       - name: Write the story and make the video
+        if: steps.still.outputs.go == 'yes'
         run: python bot.py make $REUSE
         env:
           REUSE: ${{ inputs.reuse_last == true && '--story state/last_story.json' || '' }}
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GEMJNI_API_KEY }}   # second name: the key was saved with a typo
       - name: Keep a copy to download
+        if: steps.still.outputs.go == 'yes'
         uses: actions/upload-artifact@v7
         with:
           name: story-video
@@ -89,25 +103,25 @@ jobs:
             out/latest.json
           retention-days: 14
       - name: Put the video on a public address for Buffer
-        if: env.POST == 'true'
+        if: steps.still.outputs.go == 'yes' && (env.POST == 'true')
         uses: actions/upload-pages-artifact@v5
         with:
           path: site
       - id: pages
-        if: env.POST == 'true'
+        if: steps.still.outputs.go == 'yes' && (env.POST == 'true')
         continue-on-error: true
         uses: actions/deploy-pages@v5
       - name: Wait before trying the address again
-        if: env.POST == 'true' && steps.pages.outcome == 'failure'
+        if: steps.still.outputs.go == 'yes' && (env.POST == 'true' && steps.pages.outcome == 'failure')
         run: sleep 45
       - id: pages_again
-        if: env.POST == 'true' && steps.pages.outcome == 'failure'
+        if: steps.still.outputs.go == 'yes' && (env.POST == 'true' && steps.pages.outcome == 'failure')
         uses: actions/deploy-pages@v5
       - name: Hold until the posting time
-        if: env.POST == 'true' && needs.clock.outputs.at != '0'
-        run: python storybot/clock.py wait ${{ needs.clock.outputs.at }}
+        if: steps.still.outputs.go == 'yes' && (env.POST == 'true' && env.SLOT != '')
+        run: python storybot/clock.py wait
       - name: Post to TikTok, Instagram and YouTube
-        if: env.POST == 'true'
+        if: steps.still.outputs.go == 'yes' && (env.POST == 'true')
         run: python bot.py post --url "$PAGE_URL"
         env:
           PAGE_URL: ${{ steps.pages.outputs.page_url || steps.pages_again.outputs.page_url }}
@@ -116,7 +130,7 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
       - name: Remember this story so it is never repeated
-        if: always()
+        if: always() && steps.still.outputs.go == 'yes'
         run: |
           git config user.name "story-bot"
           git config user.email "story-bot@users.noreply.github.com"

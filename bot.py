@@ -101,6 +101,9 @@ def main():
         failed = poster.post_all(cfg, latest, a.url.rstrip("/") + f"/{latest['id']}.mp4", posted)
     finally:
         save(POSTED, dict(list(posted.items())[-200:]))
+        if posted.get(latest["title"]):
+            from storybot import clock
+            clock.mark(os.environ.get("SLOT", ""))       # this posting time is taken care of
     if failed:
         sys.exit("Some posts failed:\n" + "\n".join(failed))
 
