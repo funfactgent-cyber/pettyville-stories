@@ -21,7 +21,7 @@ Walter|bm_george|0.94|balding|white|2|sweater|green|glasses|slim|0.96|older|reti
 Zoe|af_jessica|1.05|pigtails|pink|1|hoodie|purple|freckles|slim|0.95|adult|chaotic, fearless, surprisingly good with tools
 Andre|am_echo|0.97|locs|black|5|shirt|yellow|none|average|1.03|adult|laid back until someone touches his food
 Linda|bf_emma|0.97|short|auburn|2|shirt|teal|pearls|broad|0.95|older|passive aggressive, writes notes
-Raj|bm_fable|1.02|wavy|black|4|hoodie|green|headphones|slim|0.99|adult|tech genius, solves problems far too thoroughly
+Raj|bm_fable|1.02|curly|black|4|hoodie|green|headphones|slim|0.99|adult|tech genius, solves problems far too thoroughly
 Carmen|af_aoede|0.98|long|darkbrown|3|dress|red|earrings|average|1.00|adult|dramatic, generous, holds grudges for decades
 Gus|am_adam|0.93|short|grey|1|apron|blue|mustache|broad|0.97|older|grumpy handyman, secretly soft
 Nia|af_alloy|1.03|braids|black|5|sweater|orange|none|average|0.96|adult|rule follower who loves a loophole
@@ -71,11 +71,12 @@ def draw_names(history, n=6, rng=None, star=None):
     rng.shuffle(names)
     if star:
         names = [star] + [x for x in names if x != star]
-    out, voices = [], set()
+    out, voices, colours = [], set(), set()
     for x in names:
-        if PEOPLE[x]["voice"] not in voices:
+        if PEOPLE[x]["voice"] not in voices and PEOPLE[x]["outfit_color"] not in colours:
             out.append(x)
             voices.add(PEOPLE[x]["voice"])
+            colours.add(PEOPLE[x]["outfit_color"])       # nobody turns up in the same outfit
         if len(out) == n:
             break
     return out
