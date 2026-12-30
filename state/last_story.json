@@ -1,62 +1,47 @@
 {
- "title": "I made my entitled roommate buy her gown",
- "premise": "Tasha stops her roommate from turning their closet into a fraudulent luxury showroom by locking a price tag in plain sight.",
- "question": "Did I trap her, or did she deserve it?",
- "caption": "Suddenly the front hallway has plenty of coat hangers.",
+ "title": "How I cured my neighbor's fake deafness",
+ "premise": "Nia uses a motion-activated singing novelty fish to stop her neighbor Helen from hoarding her misdelivered packages under the guise of poor hearing.",
+ "question": "Did the disco fish go too far?",
+ "caption": "Suddenly her ears are working at maximum capacity.",
  "mood": "sneaky",
  "cast": [
   {
    "id": "me",
-   "name": "Tasha",
-   "voice": "af_nova",
-   "pitch": 0.98,
-   "hair": "afro",
-   "hair_color": "black",
-   "skin": "6",
-   "outfit": "hoodie",
-   "outfit_color": "red",
-   "accessory": "earrings",
-   "build": "average",
-   "height": 1.0,
-   "age": "adult"
-  },
-  {
-   "id": "roommate",
-   "name": "Vanessa",
-   "voice": "af_sarah",
+   "name": "Nia",
+   "voice": "af_alloy",
    "pitch": 1.03,
-   "hair": "long",
-   "hair_color": "red",
-   "skin": "2",
-   "outfit": "suit",
+   "hair": "braids",
+   "hair_color": "black",
+   "skin": "5",
+   "outfit": "sweater",
    "outfit_color": "orange",
-   "accessory": "sunglasses",
-   "build": "slim",
-   "height": 1.02,
+   "accessory": "none",
+   "build": "average",
+   "height": 0.96,
    "age": "adult"
   },
   {
-   "id": "friend",
-   "name": "Mei",
-   "voice": "af_sky",
-   "pitch": 1.04,
-   "hair": "bob",
-   "hair_color": "black",
+   "id": "helen",
+   "name": "Helen",
+   "voice": "af_sarah",
+   "pitch": 0.95,
+   "hair": "short",
+   "hair_color": "white",
    "skin": "2",
    "outfit": "sweater",
-   "outfit_color": "pink",
-   "accessory": "none",
-   "build": "slim",
-   "height": 0.93,
-   "age": "adult"
+   "outfit_color": "red",
+   "accessory": "hearing_aid",
+   "build": "average",
+   "height": 0.94,
+   "age": "older"
   }
  ],
  "beats": [
   {
    "speaker": "narrator",
-   "text": "I turned my roommate’s borrowed gala dress into an unreturnable six-hundred-dollar purchase overnight.",
-   "scene": "hallway",
-   "time": "evening",
+   "text": "I cured my neighbor's selective deafness with a single, battery-powered novelty singing fish.",
+   "scene": "living_room",
+   "time": "day",
    "on_screen": [
     "me"
    ],
@@ -68,252 +53,120 @@
   },
   {
    "speaker": "narrator",
-   "text": "Vanessa treated our tiny two-bedroom hallway like a personal luxury holding warehouse.",
+   "text": "Helen lived in 2B and scooped up every delivery dropped in our shared entrance hallway.",
    "scene": "hallway",
    "time": "day",
    "on_screen": [
     "me",
-    "roommate"
+    "helen"
    ],
    "emotions": {
-    "me": "angry",
-    "roommate": "smug"
+    "me": "suspicious",
+    "helen": "neutral"
    },
    "impact": false,
    "insert": null
   },
   {
    "speaker": "me",
-   "text": "Vanessa, there are eleven cocktail gowns blocking the front door.",
+   "text": "Helen, the courier dropped my new sneakers outside your door. May I please have them?",
    "scene": "hallway",
    "time": "day",
    "on_screen": [
     "me",
-    "roommate"
+    "helen"
+   ],
+   "emotions": {
+    "me": "neutral",
+    "helen": "neutral"
+   },
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "helen",
+   "text": "What's that, dear? You'll have to speak louder! My poor ears are practically useless today!",
+   "scene": "hallway",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "helen"
    ],
    "emotions": {
     "me": "angry",
-    "roommate": "neutral"
-   },
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "roommate",
-   "text": "Networking is work, Tasha, and nobody invests in someone wearing cheap polyester.",
-   "scene": "hallway",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "roommate"
-   ],
-   "emotions": {
-    "me": "suspicious",
-    "roommate": "smug"
+    "helen": "happy"
    },
    "impact": false,
    "insert": null
   },
   {
    "speaker": "narrator",
-   "text": "Her trick was wearing them to weekend parties with tags pinned inside, then returning them Monday.",
-   "scene": "kitchen",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "friend"
-   ],
-   "emotions": {
-    "me": "neutral",
-    "friend": "neutral"
-   },
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "friend",
-   "text": "Return counters inspect seams now. A careless pull ruins everything.",
-   "scene": "kitchen",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "friend"
-   ],
-   "emotions": {
-    "me": "neutral",
-    "friend": "smug"
-   },
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "narrator",
-   "text": "Mei handed me a pack of industrial neon-orange tamper-evident security loops.",
+   "text": "She always locked my parcels away for days, claiming it was innocent elderly safekeeping.",
    "scene": "bedroom",
-   "time": "night",
-   "on_screen": [
-    "me",
-    "friend"
-   ],
-   "emotions": {
-    "me": "smug",
-    "friend": "happy"
-   },
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "friend",
-   "text": "Snap it through the exterior brand tag. Impossible to remove without shears.",
-   "scene": "bedroom",
-   "time": "night",
-   "on_screen": [
-    "me",
-    "friend"
-   ],
-   "emotions": {
-    "me": "happy",
-    "friend": "smug"
-   },
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "narrator",
-   "text": "While Vanessa slept, I clicked neon orange directly through the satin hip label of her Saturday gown.",
-   "scene": "hallway",
-   "time": "night",
+   "time": "day",
    "on_screen": [
     "me"
    ],
    "emotions": {
-    "me": "smug"
+    "me": "angry"
    },
    "impact": false,
    "insert": null
   },
   {
    "speaker": "narrator",
-   "text": "Saturday night, Vanessa swept out of her room looking regal, until she turned around.",
-   "scene": "living_room",
-   "time": "evening",
+   "text": "She even taped patronizing notes to my door instructing me to stop knocking.",
+   "scene": "bedroom",
+   "time": "day",
    "on_screen": [
-    "me",
-    "roommate"
+    "me"
    ],
    "emotions": {
-    "me": "neutral",
-    "roommate": "happy"
-   },
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "narrator",
-   "text": "Dangling off her hip was a glowing orange beacon.",
-   "scene": "living_room",
-   "time": "evening",
-   "on_screen": [
-    "me",
-    "roommate"
-   ],
-   "emotions": {
-    "me": "smug",
-    "roommate": "shocked"
+    "me": "suspicious"
    },
    "impact": false,
    "insert": {
     "kind": "note",
     "from": "",
-    "heading": "SECURITY LOOP",
+    "heading": "Notice from 2B",
     "lines": [
-     "Tamper seal attached",
-     "Return void if removed"
+     "Package secured inside.",
+     "Do not yell, ears resting."
     ]
    }
   },
   {
-   "speaker": "roommate",
-   "text": "What is this plastic monstrosity clamped to my waist?!",
-   "scene": "living_room",
-   "time": "evening",
-   "on_screen": [
-    "me",
-    "roommate"
-   ],
-   "emotions": {
-    "me": "neutral",
-    "roommate": "angry"
-   },
-   "impact": true,
-   "insert": null
-  },
-  {
-   "speaker": "me",
-   "text": "Store security measure. Notice says returns are void if removed.",
-   "scene": "living_room",
-   "time": "evening",
-   "on_screen": [
-    "me",
-    "roommate"
-   ],
-   "emotions": {
-    "me": "smug",
-    "roommate": "nervous"
-   },
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "roommate",
-   "text": "I can’t walk into a charity gala looking like a clearance rack!",
-   "scene": "hallway",
-   "time": "evening",
-   "on_screen": [
-    "me",
-    "roommate"
-   ],
-   "emotions": {
-    "me": "neutral",
-    "roommate": "angry"
-   },
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "me",
-   "text": "Then snip the loop and keep it forever.",
-   "scene": "hallway",
-   "time": "evening",
-   "on_screen": [
-    "me",
-    "roommate"
-   ],
-   "emotions": {
-    "me": "smug",
-    "roommate": "shocked"
-   },
-   "impact": false,
-   "insert": null
-  },
-  {
    "speaker": "narrator",
-   "text": "Monday morning, Vanessa stared down the boutique register with defeat in her eyes.",
-   "scene": "store",
+   "text": "So I ordered a motion-activated singing rubber trout and asked the seller to switch it on.",
+   "scene": "living_room",
    "time": "day",
    "on_screen": [
-    "roommate"
+    "me"
    ],
    "emotions": {
-    "roommate": "sad"
+    "me": "smug"
    },
-   "impact": true,
+   "impact": false,
    "insert": null
   },
   {
    "speaker": "narrator",
-   "text": "My phone buzzed before she even swiped her card.",
-   "scene": "store",
+   "text": "Helen spotted the box on the front porch and immediately hauled it inside.",
+   "scene": "street",
+   "time": "day",
+   "on_screen": [
+    "helen"
+   ],
+   "emotions": {
+    "helen": "happy"
+   },
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "The moment she crossed her threshold, deafening synthesized disco music blasted straight through the wall.",
+   "scene": "living_room",
    "time": "day",
    "on_screen": [
     "me"
@@ -321,21 +174,13 @@
    "emotions": {
     "me": "laughing"
    },
-   "impact": false,
-   "insert": {
-    "kind": "phone",
-    "from": "Vanessa",
-    "heading": "",
-    "lines": [
-     "You ruined my budget.",
-     "Hallway closet is yours."
-    ]
-   }
+   "impact": true,
+   "insert": null
   },
   {
-   "speaker": "me",
-   "text": "Enjoy your lovely new six-hundred-dollar gown, roommate.",
-   "scene": "kitchen",
+   "speaker": "narrator",
+   "text": "For forty-five glorious minutes, seventy decibels of electronic funk shook my living room floorboards.",
+   "scene": "living_room",
    "time": "day",
    "on_screen": [
     "me"
@@ -345,10 +190,89 @@
    },
    "impact": false,
    "insert": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "I finally opened my door to find Helen thrusting the vibrating parcel toward me.",
+   "scene": "hallway",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "helen"
+   ],
+   "emotions": {
+    "me": "smug",
+    "helen": "angry"
+   },
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "helen",
+   "text": "Take it! Porch pirates steal packages, but this screaming box is pure acoustic torture!",
+   "scene": "hallway",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "helen"
+   ],
+   "emotions": {
+    "me": "neutral",
+    "helen": "angry"
+   },
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "me",
+   "text": "Pardon, Helen? I thought you couldn't hear high frequencies on weekdays.",
+   "scene": "hallway",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "helen"
+   ],
+   "emotions": {
+    "me": "smug",
+    "helen": "shocked"
+   },
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "helen",
+   "text": "I can hear synthesized bass rattling my dentures, you clever little menace!",
+   "scene": "hallway",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "helen"
+   ],
+   "emotions": {
+    "me": "laughing",
+    "helen": "angry"
+   },
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "me",
+   "text": "Wonderful news. It seems your selective hearing is completely cured.",
+   "scene": "hallway",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "helen"
+   ],
+   "emotions": {
+    "me": "smug",
+    "helen": "angry"
+   },
+   "impact": false,
+   "insert": null
   }
  ],
  "topics": [
-  "roommate",
-  "relationships"
+  "neighbor"
  ]
 }
