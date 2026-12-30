@@ -1,75 +1,208 @@
 {
- "title": "I emptied my neighbor's tank with pastries",
- "premise": "When a cheap neighbor steals lawnmower gas for his sedan, a baker neighbor uses fresh cinnamon rolls to make his roommates siphon him dry.",
- "question": "Was the pastry gas bounty too harsh?",
- "caption": "Never underestimate how far a roommate will go for warm homemade frosting.",
+ "title": "I made our condo secretary jog for my mail",
+ "premise": "Peggy uses an HOA safety clause to force Todd to physically escort her mobility scooter on foot.",
+ "question": "Who went too far in the hallway war?",
+ "caption": "Safety rules apply to everyone, especially the man who drafted them.",
  "mood": "sneaky",
  "cast": [
   {
    "id": "me",
-   "name": "Walter",
-   "voice": "bm_george",
-   "pitch": 0.94,
-   "hair": "balding",
-   "hair_color": "white",
-   "skin": "2",
-   "outfit": "sweater",
-   "outfit_color": "green",
-   "accessory": "glasses",
-   "build": "slim",
-   "height": 0.96,
+   "name": "Peggy",
+   "voice": "bf_isabella",
+   "pitch": 1.03,
+   "hair": "curly",
+   "hair_color": "pink",
+   "skin": "1",
+   "outfit": "dress",
+   "outfit_color": "teal",
+   "accessory": "sunglasses",
+   "build": "average",
+   "height": 0.93,
    "age": "older"
   },
   {
-   "id": "leo",
-   "name": "Leo",
+   "id": "Todd",
+   "name": "Todd",
    "voice": "am_liam",
+   "pitch": 0.95,
+   "hair": "short",
+   "hair_color": "blonde",
+   "skin": "1",
+   "outfit": "shirt",
+   "outfit_color": "teal",
+   "accessory": "none",
+   "build": "average",
+   "height": 1.0,
+   "age": "adult"
+  },
+  {
+   "id": "Raj",
+   "name": "Raj",
+   "voice": "bm_fable",
    "pitch": 1.02,
    "hair": "wavy",
-   "hair_color": "brown",
-   "skin": "2",
-   "outfit": "shirt",
+   "hair_color": "black",
+   "skin": "4",
+   "outfit": "hoodie",
    "outfit_color": "green",
-   "accessory": "glasses",
+   "accessory": "headphones",
    "build": "slim",
-   "height": 1.03,
-   "age": "adult"
-  },
-  {
-   "id": "ruby",
-   "name": "Ruby",
-   "voice": "af_bella",
-   "pitch": 1.06,
-   "hair": "spiky",
-   "hair_color": "red",
-   "skin": "1",
-   "outfit": "apron",
-   "outfit_color": "teal",
-   "accessory": "freckles",
-   "build": "average",
-   "height": 0.94,
-   "age": "adult"
-  },
-  {
-   "id": "barry",
-   "name": "Barry",
-   "voice": "am_adam",
-   "pitch": 1.0,
-   "hair": "balding",
-   "hair_color": "brown",
-   "skin": "2",
-   "outfit": "shirt",
-   "outfit_color": "yellow",
-   "accessory": "glasses",
-   "build": "broad",
-   "height": 0.98,
+   "height": 0.99,
    "age": "adult"
   }
  ],
  "beats": [
   {
    "speaker": "narrator",
-   "text": "I emptied my neighbor's car tank without ever touching his driveway.",
+   "text": "I just forced our condo secretary to jog beside my mobility scooter in a neon vest.",
+   "scene": "hallway",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "Todd"
+   ],
+   "emotions": {
+    "me": "smug",
+    "Todd": "angry"
+   },
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "Todd wrote a twenty-page safety memo banning my scooter from our carpeted halls yesterday.",
+   "scene": "living_room",
+   "time": "day",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "angry"
+   },
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "He taped a violation notice right across my peephole.",
+   "scene": "living_room",
+   "time": "day",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "suspicious"
+   },
+   "impact": false,
+   "insert": {
+    "kind": "note",
+    "from": "",
+    "heading": "CONDO NOTICE",
+    "lines": [
+     "Scooters exceed 3mph hallway limit",
+     "Indoor operation strictly banned"
+    ]
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "Todd claimed he was defending innocent residents from indoor collision hazards.",
+   "scene": "hallway",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "Todd"
+   ],
+   "emotions": {
+    "me": "neutral",
+    "Todd": "angry"
+   },
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "Todd",
+   "text": "You almost clipped my ankles by the elevator doing four miles per hour!",
+   "scene": "hallway",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "Todd"
+   ],
+   "emotions": {
+    "me": "neutral",
+    "Todd": "angry"
+   },
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "So I invited my neighbor Raj over to dissect Todd's official condo handbook.",
+   "scene": "kitchen",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "Raj"
+   ],
+   "emotions": {
+    "me": "neutral",
+    "Raj": "happy"
+   },
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "Raj",
+   "text": "Section nine says flagged hallway vehicles must be physically escorted on foot by the Safety Officer.",
+   "scene": "kitchen",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "Raj"
+   ],
+   "emotions": {
+    "me": "happy",
+    "Raj": "smug"
+   },
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "me",
+   "text": "And who holds that unpaid title?",
+   "scene": "kitchen",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "Raj"
+   ],
+   "emotions": {
+    "me": "smug",
+    "Raj": "happy"
+   },
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "Raj",
+   "text": "Todd elected himself Safety Officer last Tuesday.",
+   "scene": "kitchen",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "Raj"
+   ],
+   "emotions": {
+    "me": "smug",
+    "Raj": "laughing"
+   },
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "I immediately messaged Todd my daily schedule.",
    "scene": "living_room",
    "time": "day",
    "on_screen": [
@@ -79,246 +212,124 @@
     "me": "smug"
    },
    "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "narrator",
-   "text": "For two summers, Leo borrowed my lawnmower and returned it bone-dry.",
-   "scene": "backyard",
-   "time": "day",
-   "on_screen": [
-    "me"
-   ],
-   "emotions": {
-    "me": "neutral"
-   },
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "leo",
-   "text": "Small engines run cleaner when stored empty, Walter. I'm doing you a favor.",
-   "scene": "backyard",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "leo"
-   ],
-   "emotions": {
-    "me": "suspicious",
-    "leo": "smug"
-   },
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "narrator",
-   "text": "Then Tuesday, I watched him siphon my mower fuel straight into his sedan.",
-   "scene": "backyard",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "leo"
-   ],
-   "emotions": {
-    "me": "angry",
-    "leo": "smug"
-   },
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "narrator",
-   "text": "I took the problem across the street to Ruby's kitchen.",
-   "scene": "kitchen",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "ruby"
-   ],
-   "emotions": {
-    "me": "neutral",
-    "ruby": "neutral"
-   },
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "ruby",
-   "text": "Fuel logistics are easy once you understand Leo's roommates.",
-   "scene": "kitchen",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "ruby"
-   ],
-   "emotions": {
-    "me": "happy",
-    "ruby": "smug"
-   },
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "narrator",
-   "text": "Ruby placed a tray of warm cinnamon rolls on my front porch.",
-   "scene": "street",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "ruby"
-   ],
-   "emotions": {
-    "me": "smug",
-    "ruby": "happy"
-   },
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "narrator",
-   "text": "She propped a handwritten cardboard sign right beside the icing.",
-   "scene": "street",
-   "time": "day",
-   "on_screen": [
-    "me"
-   ],
-   "emotions": {
-    "me": "smug"
-   },
-   "impact": false,
    "insert": {
-    "kind": "note",
-    "from": "",
-    "heading": "PORCH SPECIAL",
+    "kind": "phone",
+    "from": "Peggy",
+    "heading": "",
     "lines": [
-     "1 roll per half-gallon unleaded",
-     "Pour directly into mower tank"
+     "Leaving for the mailboxes now.",
+     "Report for hallway escort duty."
     ]
    }
   },
   {
    "speaker": "narrator",
-   "text": "Leo's roommate Barry spotted the pastry tray within five minutes.",
-   "scene": "street",
+   "text": "He appeared five minutes later in running sneakers and a reflective vest.",
+   "scene": "hallway",
    "time": "day",
    "on_screen": [
     "me",
-    "barry"
+    "Todd"
    ],
    "emotions": {
-    "me": "neutral",
-    "barry": "shocked"
+    "me": "happy",
+    "Todd": "angry"
    },
    "impact": false,
    "insert": null
   },
   {
-   "speaker": "barry",
-   "text": "Gas in town is four dollars, and Ruby's cinnamon rolls are priceless.",
-   "scene": "street",
+   "speaker": "Todd",
+   "text": "Peggy, do you really need three separate lobby trips before noon?",
+   "scene": "hallway",
    "time": "day",
    "on_screen": [
     "me",
-    "barry"
+    "Todd"
    ],
    "emotions": {
     "me": "smug",
-    "barry": "happy"
-   },
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "narrator",
-   "text": "Barry sprinted home and returned with a siphon hose and gas can.",
-   "scene": "street",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "barry"
-   ],
-   "emotions": {
-    "me": "neutral",
-    "barry": "happy"
-   },
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "narrator",
-   "text": "By noon, my mower was full and Ruby's tray was completely cleared.",
-   "scene": "backyard",
-   "time": "day",
-   "on_screen": [
-    "me"
-   ],
-   "emotions": {
-    "me": "smug"
-   },
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "narrator",
-   "text": "At one o'clock, Leo ran outside to his sputtering car in total panic.",
-   "scene": "street",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "leo"
-   ],
-   "emotions": {
-    "me": "neutral",
-    "leo": "shocked"
-   },
-   "impact": true,
-   "insert": null
-  },
-  {
-   "speaker": "leo",
-   "text": "I mowed your ditch every weekend! That labor was worth two gallons!",
-   "scene": "street",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "leo"
-   ],
-   "emotions": {
-    "me": "neutral",
-    "leo": "angry"
+    "Todd": "nervous"
    },
    "impact": false,
    "insert": null
   },
   {
    "speaker": "me",
-   "text": "I didn't touch your car, Leo. The free market did.",
-   "scene": "street",
+   "text": "Rules are rules, Todd. Pick up the pace, you're trailing.",
+   "scene": "hallway",
    "time": "day",
    "on_screen": [
     "me",
-    "leo"
+    "Todd"
    ],
    "emotions": {
     "me": "smug",
-    "leo": "angry"
+    "Todd": "angry"
    },
    "impact": false,
    "insert": null
   },
   {
-   "speaker": "barry",
-   "text": "Car engines run cleaner when they're empty, man. Pass the icing.",
-   "scene": "street",
+   "speaker": "narrator",
+   "text": "I throttled my scooter up to a crisp three point eight miles per hour.",
+   "scene": "hallway",
    "time": "day",
    "on_screen": [
-    "leo",
-    "barry"
+    "me",
+    "Todd"
    ],
    "emotions": {
-    "leo": "shocked",
-    "barry": "happy"
+    "me": "smug",
+    "Todd": "shocked"
+   },
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "Todd had to jog sideways down the hall, wheezing into his plastic safety whistle.",
+   "scene": "hallway",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "Todd"
+   ],
+   "emotions": {
+    "me": "laughing",
+    "Todd": "shocked"
+   },
+   "impact": true,
+   "insert": null
+  },
+  {
+   "speaker": "Todd",
+   "text": "My calves are cramping up, please tap the brakes!",
+   "scene": "office",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "Todd"
+   ],
+   "emotions": {
+    "me": "smug",
+    "Todd": "sad"
+   },
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "me",
+   "text": "Repeal section nine, Todd, or we are checking for packages again at three.",
+   "scene": "office",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "Todd"
+   ],
+   "emotions": {
+    "me": "smug",
+    "Todd": "angry"
    },
    "impact": false,
    "insert": null
