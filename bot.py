@@ -30,6 +30,10 @@ def make(cfg, story_file, stills):
     sid = now.strftime("%Y%m%d-%H%M%S")
     seed = zlib.crc32(story["title"].encode())
     speech, beats = sound.narrate(story, cfg)
+    want = cfg.get("min_seconds", 0)
+    if beats[-1]["end"] < want and not (story_file and stills):   # a touch slower rather than a few seconds short
+        pace = max(.88, cfg["voice_speed"] * (beats[-1]["end"] - 6) / (want - 6) * .97)
+        speech, beats = sound.narrate(story, {**cfg, "voice_speed": pace})
     sound.mix(speech, beats, story["mood"], cfg["music_volume"], seed, "out/audio.wav")
     frames = int(beats[-1]["end"] * video.FPS)
     film = video.Film(story, beats, sound.loudness(speech, video.FPS, frames), cfg, seed)
