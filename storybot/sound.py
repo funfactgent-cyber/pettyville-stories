@@ -85,13 +85,14 @@ MOOD = {"sneaky": (104, [[45, 48, 52], [43, 47, 50], [41, 45, 48], [40, 44, 47]]
         "tense": (92, [[45, 48, 52], [45, 48, 53], [44, 47, 52], [45, 48, 52]])}
 
 
-def music(seconds, mood, seed):
+def music(samples, mood, seed):
     bpm, chords = MOOD[mood]
     rng, step = np.random.default_rng(seed), 30 / bpm
     shift = int(rng.integers(-3, 4))
     hz = lambda n: 440 * 2 ** ((n + shift - 69) / 12)
     pattern = rng.permutation([0, 1, 2, 1, 0, 2, 1, 2])
-    track = np.zeros(int(seconds * SR), np.float32)
+    seconds = samples / SR
+    track = np.zeros(samples, np.float32)          # exactly as long as the voice, to the sample
     noise = rng.standard_normal(1400).astype(np.float32) * np.exp(-np.arange(1400) / 180)
     for k in range(int(seconds / step)):
         c, s = chords[(k // 8) % 4], k % 8
@@ -122,7 +123,7 @@ def _ding():
 
 def mix(speech, beats, mood, volume, seed, path):
     n = len(speech)
-    bed = music(n / SR, mood, seed)
+    bed = music(n, mood, seed)
     ramp = int(1.2 * SR)
     bed[-ramp:] *= np.linspace(1, 0, ramp)
     fx, last = np.zeros(n, np.float32), None

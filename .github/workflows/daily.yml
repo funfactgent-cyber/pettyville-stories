@@ -18,6 +18,11 @@ on:
         type: boolean
         default: false
 
+      on_time:
+        description: "Hold it for the next posting time instead of posting right away"
+        type: boolean
+        default: false
+
 permissions:
   actions: read
   contents: write
@@ -42,7 +47,7 @@ jobs:
       - id: check
         run: python3 storybot/clock.py check | tee -a "$GITHUB_OUTPUT"
         env:
-          EVENT: ${{ github.event_name }}
+          EVENT: ${{ inputs.on_time == true && 'schedule' || github.event_name }}
           GH_TOKEN: ${{ github.token }}
 
   story:
