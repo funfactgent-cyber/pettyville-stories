@@ -63,12 +63,14 @@ for _row in ROSTER.splitlines():
     PEOPLE[_p["name"]] = _p
 
 
-def draw_names(history, n=6, rng=None):
+def draw_names(history, n=6, rng=None, star=None):
     """Random people with different voices, leaving out whoever was in the latest stories."""
     rng = rng or random.SystemRandom()
     recent = [x for h in history[-8:] for x in h.get("cast", [])]
     names = [x for x in PEOPLE if x not in recent]
     rng.shuffle(names)
+    if star:
+        names = [star] + [x for x in names if x != star]
     out, voices = [], set()
     for x in names:
         if PEOPLE[x]["voice"] not in voices:

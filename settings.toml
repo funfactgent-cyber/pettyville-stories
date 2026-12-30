@@ -3,6 +3,10 @@
 channel_name = "Pettyville Stories"   # shown at the end of each video
 platforms = ["tiktok", "instagram", "youtube"]
 
+# The bot works out viewer favourites from comments, shares and views, and brings them back.
+# Add names here to push someone yourself, for example ["Dana", "Victor"].
+favorites = []
+
 # The ending of every video. Set outro_line = "" to turn it off.
 outro_line = "Follow for more petty stories."
 outro_title = "Follow for more!"

@@ -5,7 +5,7 @@
 import argparse, json, os, shutil, sys, time, tomllib, zlib
 from datetime import datetime, timezone
 
-HISTORY, POSTED, LATEST = "state/history.json", "state/posted.json", "out/latest.json"
+HISTORY, POSTED, LATEST, STATS = "state/history.json", "state/posted.json", "out/latest.json", "state/stats.json"
 
 
 def load(p):
@@ -18,11 +18,26 @@ def save(p, x):
         json.dump(x, f, indent=1, ensure_ascii=False)
 
 
+def comeback(cfg, history):
+    """Looks up how recent stories did, then maybe brings a favourite back. Never stops a video being made."""
+    from storybot import favorites, poster
+    stats = load(STATS)
+    try:
+        save(STATS, favorites.refresh(stats, history, load(POSTED), poster.call))
+    except Exception as e:
+        print("Could not read the latest numbers, carrying on without them:", str(e)[:200])
+    print("Viewer favourites so far:", ", ".join(favorites.ranking(stats, history)) or "not enough views yet")
+    star = favorites.comeback(cfg, stats, history)
+    if star:
+        print("Bringing back:", star["name"])
+    return star
+
+
 def make(cfg, story_file, stills):
     from storybot import sound, video, writer
     os.makedirs("out", exist_ok=True)
     history = load(HISTORY)
-    story = writer.clean(load(story_file), {**cfg, "min_words": 60, "max_words": 400}) if story_file else writer.write_story(cfg, history)
+    story = writer.clean(load(story_file), {**cfg, "min_words": 60, "max_words": 400}) if story_file else writer.write_story(cfg, history, comeback(cfg, history))
     print("Story:", story["title"])
     if not story_file:
         save("state/last_story.json", story)          # kept so any video can be rebuilt

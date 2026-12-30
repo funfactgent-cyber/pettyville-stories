@@ -54,7 +54,7 @@ SHAPE = """{
  "title": "under 45 characters, first person, the way you would tell a friend, instantly clear",
  "premise": "one sentence summary",
  "mood": "...",
- "question": "short question for viewers, under 40 characters",
+ "question": "makes viewers pick a side in this exact story, under 40 characters",
  "caption": "one funny sentence for the post, no hashtags",
  "cast": [{"id":"me","name":"a name from the people list"},{"id":"boss","name":"another name from the list"}],
  "beats": [{"speaker":"narrator or a cast id","text":"...","scene":"...","time":"...",
@@ -66,11 +66,15 @@ insert, when used, is {"kind":"phone","from":"Name","lines":["short text","short
 or {"kind":"note","heading":"...","lines":["...","..."]}."""
 
 
-def write_story(cfg, history):
+def write_story(cfg, history, star=None):
     recent = "\n".join(f"- {h['title']}: {h.get('premise', '')}" for h in history[-150:]) or "(none yet)"
     models = cfg["gemini_models"]
-    names = draw_names(history)
+    names = draw_names(history, star=star and star["name"])
     people = "\n".join(f"- {n}: {PEOPLE[n]['trait']}" + (" (older)" if PEOPLE[n]["age"] == "older" else "") for n in names)
+    if star:
+        people += (f"\n{star['name']} is a viewer favourite making a comeback and must be a main character. "
+                   f"Last seen in {star['last'] or 'an earlier story'}. Tell a brand new story with a different situation and "
+                   "payback. At most one short nod to the past, and it must make sense to someone who never saw it.")
     ideas = ask(f"""You are head writer for a short animated comedy-drama channel.
 House style: {cfg['style']}
 Already used, do not repeat these premises, settings, jobs, twists or structures:
@@ -83,8 +87,10 @@ Pitch 6 very different story ideas, each starring 2 to 4 of those people. Let th
 planted early that the viewer will not see coming. No real people, brands, or retold internet posts.
 Everyone scrolling must get the setup in two seconds and instantly pick a side. The payoff must be
 simple enough to explain in one sentence. Reject ideas that need background knowledge.
+Most ideas should split the audience: the payback is clever, but the other person has a real point too,
+so half the viewers say "deserved it" and half say "too far". Nobody is purely evil or purely innocent.
 Judge them honestly and pick the funniest, most relatable one with a payoff people do not expect.
-Return JSON: {{"ideas":[{{"premise":"...","twist":"...","score":1-10}}],"best":index}}""", models, 1.2)
+Return JSON: {{"ideas":[{{"premise":"...","twist":"...","side_a":"why the narrator was right","side_b":"why it went too far","score":1-10}}],"best":index}}""", models, 1.2)
     best = ideas["ideas"][int(ideas.get("best", 0)) % len(ideas["ideas"])]
 
     base = f"""House style: {cfg['style']}
@@ -98,7 +104,10 @@ Write it as a vertical video script in this JSON shape:
 Rules:
 - {cfg['min_words']} to {cfg['max_words']} spoken words in total, 14 to 21 beats, each beat under 22 words.
 - Title and hook must be about people and a grudge, not a place, object, law or date.
-- The first beat is the hook: it states the situation in one or two short sentences.
+- The first beat is the hook, 16 words at most, and it opens on the payback, not the background. Say what the
+  narrator did or how badly it went, and leave out how. Good: "My boss stole my pastries. So I hid a trap in the
+  frosting." Bad: "Victor had been taking credit for my baking." Beat two then goes back to the start.
+- Give the other person one honest line that makes viewers wonder if they had a point.
 - "me" is the narrator and must be in the cast. Use speaker "narrator" for voice-over, "me" when
   that character talks out loud in the scene. 2 to 4 cast members.
 - Tell a third to a half of it through actual dialogue. Short, natural, spoken sentences.
@@ -112,9 +121,10 @@ Rules:
     draft = ask("You write sharp, funny short-form scripts.\n" + base, models, 1.0)
 
     problem = ""
-    for _ in range(3):
+    for _ in range(4):
         final = ask(f"""You are a ruthless script editor. Improve this script and return the full corrected
-JSON in the same shape, plus "quality" (1-10, honest) and "unsafe" (true if it breaks a content rule).
+JSON in the same shape, plus "quality", "hook" (would a stranger stop scrolling
+in two seconds?) and "debate" (would the comments argue?), each 1-10 and honest, and "unsafe" (true if it breaks a content rule).
 Cut filler, sharpen jokes, make the setup for the twist visible early, fix logic holes.
 {('Must fix: ' + problem) if problem else ''}
 {base}
@@ -131,8 +141,17 @@ SCRIPT: {json.dumps(draft)}""", models, 0.7)
         if final.get("unsafe") is True:
             problem, draft = "it breaks a content rule, rewrite the offending part", final
             continue
-        if float(final.get("quality", 0)) < 7:
-            problem, draft = "the quality score was under 7, make it funnier and less predictable", final
+        weak = [(k, fix) for k, least, fix in (
+            ("quality", 7, "make it funnier and less predictable"),
+            ("hook", 7, "open on the payback in 16 words or fewer, with something concrete and surprising"),
+            ("debate", 6, "give the other person a fair point so viewers disagree about who was right"))
+            if float(final.get(k) or 0) < least]
+        if len(story["beats"][0]["text"].split()) > 20:
+            weak.append(("hook", "the first beat is too long, keep it to 16 words"))
+        if star and star["name"] not in [c["name"] for c in story["cast"]]:
+            weak.append(("cast", f"{star['name']} must be in the cast"))
+        if weak:
+            problem, draft = "; ".join(f"{k} is too weak: {fix}" for k, fix in weak), final
             continue
         return story
     raise StoryError(f"No story was good enough this time, so this video was skipped. Last issue: {problem}")
