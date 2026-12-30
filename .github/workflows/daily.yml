@@ -2,10 +2,14 @@ name: Make and post a story
 
 on:
   schedule:
-    # Three videos a day. Delete a cron line to post less often. Times are UTC; Los Angeles winter time is in brackets (one hour later in summer).
-    - cron: "17 17 * * *"      # 9:17 am
-    - cron: "17 22 * * *"      # 2:17 pm
-    - cron: "17 3 * * *"       # 7:17 pm
+    # Posts go out at 9 am, 2 pm and 7 pm Los Angeles time, all year. Runs start 55 minutes early
+    # to make the video. Each has a winter and a summer line because these times are UTC.
+    - cron: "5 16 * * *"      # 9 am, winter
+    - cron: "5 15 * * *"      # 9 am, summer
+    - cron: "5 21 * * *"      # 2 pm, winter
+    - cron: "5 20 * * *"      # 2 pm, summer
+    - cron: "5 2 * * *"       # 7 pm, winter
+    - cron: "5 1 * * *"       # 7 pm, summer
   workflow_dispatch:
     inputs:
       post:
@@ -31,10 +35,24 @@ env:
   POST: ${{ (github.event_name == 'schedule' && vars.AUTOPOST == 'on') || inputs.post == true }}
 
 jobs:
-  story:
+  clock:
     if: github.event_name != 'schedule' || vars.AUTOPOST == 'on'
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    outputs:
+      go: ${{ steps.check.outputs.go }}
+      at: ${{ steps.check.outputs.at }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: check
+        run: python3 storybot/clock.py check | tee -a "$GITHUB_OUTPUT"
+        env:
+          CRON: ${{ github.event.schedule }}
+
+  story:
+    needs: clock
+    if: needs.clock.outputs.go == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 130
     environment:
       name: github-pages
     steps:
@@ -84,6 +102,9 @@ jobs:
       - id: pages_again
         if: env.POST == 'true' && steps.pages.outcome == 'failure'
         uses: actions/deploy-pages@v5
+      - name: Hold until the posting time
+        if: env.POST == 'true' && needs.clock.outputs.at != '0'
+        run: python storybot/clock.py wait ${{ needs.clock.outputs.at }}
       - name: Post to TikTok, Instagram and YouTube
         if: env.POST == 'true'
         run: python bot.py post --url "$PAGE_URL"
