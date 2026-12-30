@@ -1,124 +1,75 @@
 {
- "title": "I trapped my cheap roommate with Sudoku",
- "premise": "A roommate claiming he never uses the apartment bathroom gets caught by novelty puzzle toilet paper.",
- "question": "Would you have finished the puzzle?",
- "caption": "Never tell a lie when there are logic puzzles involved.",
+ "title": "I Trapped My Credit-Stealing Boss",
+ "premise": "When Victor steals Jamal's homemade pastries to impress the office, a chocolate QR code reveals what Victor was actually doing at dawn.",
+ "question": "Would you scan an edible QR code?",
+ "caption": "Never claim the recipe until you know what is baked into the crust.",
  "mood": "sneaky",
  "cast": [
   {
    "id": "me",
-   "name": "Sam",
-   "voice": "calm_woman",
-   "hair": "curly",
-   "hair_color": "brown",
-   "skin": "2",
-   "outfit": "sweater",
-   "outfit_color": "grey",
-   "accessory": "glasses"
+   "name": "Jamal",
+   "voice": "am_michael",
+   "pitch": 1.04,
+   "hair": "mohawk",
+   "hair_color": "black",
+   "skin": "5",
+   "outfit": "hoodie",
+   "outfit_color": "purple",
+   "accessory": "earrings",
+   "build": "slim",
+   "height": 1.02,
+   "age": "adult"
   },
   {
-   "id": "leo",
-   "name": "Leo",
-   "voice": "young_man",
-   "hair": "spiky",
-   "hair_color": "black",
-   "skin": "4",
-   "outfit": "hoodie",
-   "outfit_color": "teal",
-   "accessory": "none"
+   "id": "victor",
+   "name": "Victor",
+   "voice": "am_fenrir",
+   "pitch": 0.97,
+   "hair": "balding",
+   "hair_color": "grey",
+   "skin": "1",
+   "outfit": "suit",
+   "outfit_color": "navy",
+   "accessory": "mustache",
+   "build": "average",
+   "height": 1.02,
+   "age": "older"
+  },
+  {
+   "id": "ingrid",
+   "name": "Ingrid",
+   "voice": "bf_lily",
+   "pitch": 0.99,
+   "hair": "braids",
+   "hair_color": "blonde",
+   "skin": "1",
+   "outfit": "sweater",
+   "outfit_color": "blue",
+   "accessory": "none",
+   "build": "broad",
+   "height": 1.04,
+   "age": "adult"
   }
  ],
  "beats": [
   {
    "speaker": "narrator",
-   "text": "My roommate Leo refused to pay six dollars for our apartment toilet paper fund.",
-   "scene": "living_room",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "leo"
-   ],
-   "emotions": {
-    "me": "suspicious",
-    "leo": "smug"
-   },
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "leo",
-   "text": "I strictly use campus restrooms. I am biologically zero-impact in this apartment.",
-   "scene": "living_room",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "leo"
-   ],
-   "emotions": {
-    "me": "suspicious",
-    "leo": "smug"
-   },
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "narrator",
-   "text": "He swore his stomach was synchronized with library hours, but our rolls vanished overnight.",
-   "scene": "hallway",
-   "time": "evening",
+   "text": "Victor stole credit for my homemade pastries three Mondays in a row.",
+   "scene": "kitchen",
+   "time": "night",
    "on_screen": [
     "me"
    ],
    "emotions": {
-    "me": "suspicious"
+    "me": "angry"
    },
    "impact": false,
    "insert": null
   },
   {
    "speaker": "narrator",
-   "text": "When I posted the monthly household receipt in our group chat, he doubled down.",
-   "scene": "living_room",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "leo"
-   ],
-   "emotions": {
-    "me": "neutral",
-    "leo": "smug"
-   },
-   "impact": false,
-   "insert": {
-    "kind": "phone",
-    "from": "Leo",
-    "heading": "",
-    "lines": [
-     "Check my campus schedule.",
-     "My gut runs on campus Wi-Fi."
-    ]
-   }
-  },
-  {
-   "speaker": "leo",
-   "text": "I will not subsidize your lavish two-ply lifestyle, Sam. Not one penny.",
-   "scene": "living_room",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "leo"
-   ],
-   "emotions": {
-    "me": "neutral",
-    "leo": "smug"
-   },
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "narrator",
-   "text": "So I locked the standard rolls in my wardrobe and ordered novelty Sudoku paper.",
-   "scene": "bedroom",
+   "text": "So on Sunday night, I piped edible dark chocolate QR codes onto my fresh almond tarts.",
+   "scene": "kitchen",
    "time": "night",
    "on_screen": [
     "me"
@@ -131,138 +82,221 @@
   },
   {
    "speaker": "narrator",
-   "text": "I mounted puzzle grid number one on the communal roller and set my trap.",
+   "text": "At dawn, I spotted Victor at the corner mini-mart and pulled out my phone.",
+   "scene": "store",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "victor"
+   ],
+   "emotions": {
+    "me": "suspicious",
+    "victor": "nervous"
+   },
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "me",
+   "text": "Up early slaving over a hot stove, Victor?",
+   "scene": "store",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "victor"
+   ],
+   "emotions": {
+    "me": "smug",
+    "victor": "shocked"
+   },
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "victor",
+   "text": "Artisan baking requires sacrifice, Jamal. Now step aside.",
+   "scene": "store",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "victor"
+   ],
+   "emotions": {
+    "me": "smug",
+    "victor": "angry"
+   },
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "Two hours later, Victor snatched my platter right in the hallway.",
    "scene": "hallway",
    "time": "day",
    "on_screen": [
+    "me",
+    "victor"
+   ],
+   "emotions": {
+    "me": "neutral",
+    "victor": "smug"
+   },
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "Victor strutted toward the conference room and flaunted the pastries to Ingrid.",
+   "scene": "hallway",
+   "time": "day",
+   "on_screen": [
+    "victor",
+    "ingrid"
+   ],
+   "emotions": {
+    "victor": "smug",
+    "ingrid": "neutral"
+   },
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "victor",
+   "text": "Enjoy, Ingrid! My grandmother's four-hour puff pastry recipe.",
+   "scene": "hallway",
+   "time": "day",
+   "on_screen": [
+    "victor",
+    "ingrid"
+   ],
+   "emotions": {
+    "victor": "happy",
+    "ingrid": "suspicious"
+   },
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "ingrid",
+   "text": "Hold on. Policy 4B requires verified ingredient tracking for all shared dairy.",
+   "scene": "hallway",
+   "time": "day",
+   "on_screen": [
+    "victor",
+    "ingrid"
+   ],
+   "emotions": {
+    "victor": "nervous",
+    "ingrid": "neutral"
+   },
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "victor",
+   "text": "Scan the chocolate garnish, Ingrid. A master baker documents everything.",
+   "scene": "hallway",
+   "time": "day",
+   "on_screen": [
+    "victor",
+    "ingrid"
+   ],
+   "emotions": {
+    "victor": "smug",
+    "ingrid": "neutral"
+   },
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "Ingrid scanned the tart, and her screen mirrored directly to the boardroom projector.",
+   "scene": "office",
+   "time": "day",
+   "on_screen": [
+    "victor",
+    "ingrid",
     "me"
    ],
    "emotions": {
+    "victor": "happy",
+    "ingrid": "shocked",
     "me": "smug"
    },
-   "impact": false,
-   "insert": null
+   "impact": true,
+   "insert": {
+    "kind": "phone",
+    "from": "Cloud Link",
+    "heading": "",
+    "lines": [
+     "Video: 6:45 AM Mini-Mart",
+     "Victor buying day-old crullers",
+     "Clearance sticker: $1.99"
+    ]
+   }
   },
   {
    "speaker": "narrator",
-   "text": "That night, Leo locked himself in the bathroom for twenty-five uninterrupted minutes.",
-   "scene": "hallway",
-   "time": "evening",
-   "on_screen": [
-    "me"
-   ],
-   "emotions": {
-    "me": "suspicious"
-   },
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "narrator",
-   "text": "Over the next forty-eight hours, the roll shrank sheet by sheet, puzzle by puzzle.",
-   "scene": "hallway",
+   "text": "Crisp footage played of Victor stuffing day-old gas station donuts into his leather briefcase.",
+   "scene": "office",
    "time": "day",
    "on_screen": [
+    "victor",
+    "ingrid",
     "me"
    ],
    "emotions": {
+    "victor": "shocked",
+    "ingrid": "angry",
     "me": "laughing"
    },
    "impact": false,
    "insert": null
   },
   {
-   "speaker": "narrator",
-   "text": "On Friday, Leo stormed toward the kitchen clutching a chewed-up blue ballpoint pen.",
-   "scene": "living_room",
-   "time": "evening",
+   "speaker": "victor",
+   "text": "That video was taken out of context! Those crullers were research!",
+   "scene": "office",
+   "time": "day",
    "on_screen": [
-    "me",
-    "leo"
+    "victor",
+    "ingrid"
    ],
    "emotions": {
-    "me": "suspicious",
-    "leo": "angry"
+    "victor": "nervous",
+    "ingrid": "angry"
    },
    "impact": false,
    "insert": null
   },
   {
-   "speaker": "leo",
-   "text": "Who bought that infuriating novelty garbage currently hanging in the bathroom?",
-   "scene": "kitchen",
-   "time": "evening",
+   "speaker": "ingrid",
+   "text": "Policy violation confirmed. Victor, you are banned from the breakroom fridge.",
+   "scene": "office",
+   "time": "day",
    "on_screen": [
-    "me",
-    "leo"
+    "victor",
+    "ingrid"
    ],
    "emotions": {
-    "me": "neutral",
-    "leo": "angry"
+    "victor": "sad",
+    "ingrid": "angry"
    },
    "impact": false,
    "insert": null
   },
   {
    "speaker": "me",
-   "text": "Why does it matter to you? You only use university facilities.",
-   "scene": "kitchen",
-   "time": "evening",
+   "text": "Tough break, chef. Gas station glaze is notoriously hard to fold.",
+   "scene": "office",
+   "time": "day",
    "on_screen": [
     "me",
-    "leo"
-   ],
-   "emotions": {
-    "me": "smug",
-    "leo": "angry"
-   },
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "leo",
-   "text": "Because puzzle number four is mathematically defective!",
-   "scene": "kitchen",
-   "time": "evening",
-   "on_screen": [
-    "me",
-    "leo"
-   ],
-   "emotions": {
-    "me": "shocked",
-    "leo": "angry"
-   },
-   "impact": true,
-   "insert": null
-  },
-  {
-   "speaker": "me",
-   "text": "So you have been using our bathroom this whole time?",
-   "scene": "kitchen",
-   "time": "evening",
-   "on_screen": [
-    "me",
-    "leo"
-   ],
-   "emotions": {
-    "me": "smug",
-    "leo": "nervous"
-   },
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "leo",
-   "text": "There is an unsolvable double five in row three and it ruined my evening!",
-   "scene": "kitchen",
-   "time": "evening",
-   "on_screen": [
-    "me",
-    "leo"
+    "victor"
    ],
    "emotions": {
     "me": "laughing",
-    "leo": "angry"
+    "victor": "angry"
    },
    "impact": false,
    "insert": null
