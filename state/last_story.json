@@ -1,209 +1,61 @@
 {
- "title": "I made our condo secretary jog for my mail",
- "premise": "Peggy uses an HOA safety clause to force Todd to physically escort her mobility scooter on foot.",
- "question": "Who went too far in the hallway war?",
- "caption": "Safety rules apply to everyone, especially the man who drafted them.",
+ "title": "My roommate weaponized dish duty against me",
+ "premise": "Andre uses miniature dollhouse pans to beat Priya's automated dish-cleaning algorithm.",
+ "question": "Who crossed the line: Priya or Andre?",
+ "caption": "Never try to weaponize spreadsheet formulas against a hungry roommate.",
  "mood": "sneaky",
  "cast": [
   {
    "id": "me",
-   "name": "Peggy",
-   "voice": "bf_isabella",
-   "pitch": 1.03,
-   "hair": "curly",
-   "hair_color": "pink",
-   "skin": "1",
-   "outfit": "dress",
-   "outfit_color": "teal",
-   "accessory": "sunglasses",
-   "build": "average",
-   "height": 0.93,
-   "age": "older"
-  },
-  {
-   "id": "Todd",
-   "name": "Todd",
-   "voice": "am_liam",
-   "pitch": 0.95,
-   "hair": "short",
-   "hair_color": "blonde",
-   "skin": "1",
+   "name": "Andre",
+   "voice": "am_echo",
+   "pitch": 0.97,
+   "hair": "locs",
+   "hair_color": "black",
+   "skin": "5",
    "outfit": "shirt",
-   "outfit_color": "teal",
+   "outfit_color": "yellow",
    "accessory": "none",
    "build": "average",
-   "height": 1.0,
+   "height": 1.03,
    "age": "adult"
   },
   {
-   "id": "Raj",
-   "name": "Raj",
-   "voice": "bm_fable",
+   "id": "priya",
+   "name": "Priya",
+   "voice": "af_bella",
    "pitch": 1.02,
-   "hair": "wavy",
+   "hair": "long",
    "hair_color": "black",
    "skin": "4",
-   "outfit": "hoodie",
-   "outfit_color": "green",
-   "accessory": "headphones",
+   "outfit": "shirt",
+   "outfit_color": "pink",
+   "accessory": "earrings",
+   "build": "average",
+   "height": 0.97,
+   "age": "adult"
+  },
+  {
+   "id": "kofi",
+   "name": "Kofi",
+   "voice": "bm_daniel",
+   "pitch": 0.95,
+   "hair": "flat_top",
+   "hair_color": "black",
+   "skin": "6",
+   "outfit": "suit",
+   "outfit_color": "teal",
+   "accessory": "bowtie",
    "build": "slim",
-   "height": 0.99,
+   "height": 1.04,
    "age": "adult"
   }
  ],
  "beats": [
   {
    "speaker": "narrator",
-   "text": "I just forced our condo secretary to jog beside my mobility scooter in a neon vest.",
-   "scene": "hallway",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "Todd"
-   ],
-   "emotions": {
-    "me": "smug",
-    "Todd": "angry"
-   },
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "narrator",
-   "text": "Todd wrote a twenty-page safety memo banning my scooter from our carpeted halls yesterday.",
-   "scene": "living_room",
-   "time": "day",
-   "on_screen": [
-    "me"
-   ],
-   "emotions": {
-    "me": "angry"
-   },
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "narrator",
-   "text": "He taped a violation notice right across my peephole.",
-   "scene": "living_room",
-   "time": "day",
-   "on_screen": [
-    "me"
-   ],
-   "emotions": {
-    "me": "suspicious"
-   },
-   "impact": false,
-   "insert": {
-    "kind": "note",
-    "from": "",
-    "heading": "CONDO NOTICE",
-    "lines": [
-     "Scooters exceed 3mph hallway limit",
-     "Indoor operation strictly banned"
-    ]
-   }
-  },
-  {
-   "speaker": "narrator",
-   "text": "Todd claimed he was defending innocent residents from indoor collision hazards.",
-   "scene": "hallway",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "Todd"
-   ],
-   "emotions": {
-    "me": "neutral",
-    "Todd": "angry"
-   },
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "Todd",
-   "text": "You almost clipped my ankles by the elevator doing four miles per hour!",
-   "scene": "hallway",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "Todd"
-   ],
-   "emotions": {
-    "me": "neutral",
-    "Todd": "angry"
-   },
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "narrator",
-   "text": "So I invited my neighbor Raj over to dissect Todd's official condo handbook.",
+   "text": "My roommate rigged our dish schedule, so I trapped her in her own kitchen math.",
    "scene": "kitchen",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "Raj"
-   ],
-   "emotions": {
-    "me": "neutral",
-    "Raj": "happy"
-   },
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "Raj",
-   "text": "Section nine says flagged hallway vehicles must be physically escorted on foot by the Safety Officer.",
-   "scene": "kitchen",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "Raj"
-   ],
-   "emotions": {
-    "me": "happy",
-    "Raj": "smug"
-   },
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "me",
-   "text": "And who holds that unpaid title?",
-   "scene": "kitchen",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "Raj"
-   ],
-   "emotions": {
-    "me": "smug",
-    "Raj": "happy"
-   },
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "Raj",
-   "text": "Todd elected himself Safety Officer last Tuesday.",
-   "scene": "kitchen",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "Raj"
-   ],
-   "emotions": {
-    "me": "smug",
-    "Raj": "laughing"
-   },
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "narrator",
-   "text": "I immediately messaged Todd my daily schedule.",
-   "scene": "living_room",
    "time": "day",
    "on_screen": [
     "me"
@@ -212,124 +64,262 @@
     "me": "smug"
    },
    "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "Last week, Priya built an app that tracks cleanup by the surface area of cookware.",
+   "scene": "hallway",
+   "time": "day",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "neutral"
+   },
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "Because I cook with large cast-iron skillets, her algorithm assigned me ninety percent of chores.",
+   "scene": "living_room",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "priya"
+   ],
+   "emotions": {
+    "me": "suspicious",
+    "priya": "smug"
+   },
+   "impact": false,
    "insert": {
     "kind": "phone",
-    "from": "Peggy",
+    "from": "DishApp",
     "heading": "",
     "lines": [
-     "Leaving for the mailboxes now.",
-     "Report for hallway escort duty."
+     "Duty Assigned: 90% Andre",
+     "Metric: Pan Surface Area"
+    ]
+   }
+  },
+  {
+   "speaker": "priya",
+   "text": "Cast iron takes up massive surface area, Andre. The math is completely objective.",
+   "scene": "living_room",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "priya"
+   ],
+   "emotions": {
+    "me": "angry",
+    "priya": "smug"
+   },
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "kofi",
+   "text": "She has a valid point, Andre. Your skillet occupies the entire drying rack.",
+   "scene": "living_room",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "priya",
+    "kofi"
+   ],
+   "emotions": {
+    "me": "nervous",
+    "priya": "smug",
+    "kofi": "neutral"
+   },
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "I took notes. Then I ordered functional, two-inch miniature dollhouse pans online.",
+   "scene": "bedroom",
+   "time": "night",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "smug"
+   },
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "On Sunday, I took over all four burners to cook a multi-course gourmet dinner.",
+   "scene": "kitchen",
+   "time": "evening",
+   "on_screen": [
+    "me",
+    "priya"
+   ],
+   "emotions": {
+    "me": "happy",
+    "priya": "suspicious"
+   },
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "me",
+   "text": "Excuse me, Priya, I need burner three for my single quail egg.",
+   "scene": "kitchen",
+   "time": "evening",
+   "on_screen": [
+    "me",
+    "priya"
+   ],
+   "emotions": {
+    "me": "smug",
+    "priya": "angry"
+   },
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "priya",
+   "text": "You've blocked the stove for three hours to fry thimble-sized sausages?",
+   "scene": "kitchen",
+   "time": "evening",
+   "on_screen": [
+    "me",
+    "priya"
+   ],
+   "emotions": {
+    "me": "happy",
+    "priya": "angry"
+   },
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "I logged my total cooked pan surface area into her official spreadsheet.",
+   "scene": "kitchen",
+   "time": "evening",
+   "on_screen": [
+    "me",
+    "priya"
+   ],
+   "emotions": {
+    "me": "smug",
+    "priya": "suspicious"
+   },
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "Eight dollhouse pans registered a total cooking surface of five square inches.",
+   "scene": "hallway",
+   "time": "evening",
+   "on_screen": [
+    "me",
+    "priya"
+   ],
+   "emotions": {
+    "me": "smug",
+    "priya": "nervous"
+   },
+   "impact": false,
+   "insert": {
+    "kind": "phone",
+    "from": "DishApp",
+    "heading": "",
+    "lines": [
+     "Andre Area: 5 sq in",
+     "Priya Cleanup: 96%"
     ]
    }
   },
   {
    "speaker": "narrator",
-   "text": "He appeared five minutes later in running sneakers and a reflective vest.",
-   "scene": "hallway",
-   "time": "day",
+   "text": "Meanwhile, Priya had heated up one ordinary pot of canned soup.",
+   "scene": "living_room",
+   "time": "night",
    "on_screen": [
     "me",
-    "Todd"
+    "kofi"
    ],
    "emotions": {
     "me": "happy",
-    "Todd": "angry"
+    "kofi": "neutral"
    },
    "impact": false,
    "insert": null
   },
   {
-   "speaker": "Todd",
-   "text": "Peggy, do you really need three separate lobby trips before noon?",
-   "scene": "hallway",
-   "time": "day",
+   "speaker": "kofi",
+   "text": "According to Priya's algorithm, Priya is now responsible for ninety-six percent of cleanup.",
+   "scene": "living_room",
+   "time": "night",
    "on_screen": [
     "me",
-    "Todd"
+    "priya",
+    "kofi"
    ],
    "emotions": {
     "me": "smug",
-    "Todd": "nervous"
+    "priya": "shocked",
+    "kofi": "neutral"
    },
    "impact": false,
    "insert": null
   },
   {
-   "speaker": "me",
-   "text": "Rules are rules, Todd. Pick up the pace, you're trailing.",
-   "scene": "hallway",
-   "time": "day",
+   "speaker": "priya",
+   "text": "This is absurd! You just dirtied thirty microscopic pots and pans!",
+   "scene": "living_room",
+   "time": "night",
    "on_screen": [
     "me",
-    "Todd"
+    "priya",
+    "kofi"
    ],
    "emotions": {
-    "me": "smug",
-    "Todd": "angry"
-   },
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "narrator",
-   "text": "I throttled my scooter up to a crisp three point eight miles per hour.",
-   "scene": "hallway",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "Todd"
-   ],
-   "emotions": {
-    "me": "smug",
-    "Todd": "shocked"
-   },
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "narrator",
-   "text": "Todd had to jog sideways down the hall, wheezing into his plastic safety whistle.",
-   "scene": "hallway",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "Todd"
-   ],
-   "emotions": {
-    "me": "laughing",
-    "Todd": "shocked"
+    "me": "happy",
+    "priya": "angry",
+    "kofi": "laughing"
    },
    "impact": true,
    "insert": null
   },
   {
-   "speaker": "Todd",
-   "text": "My calves are cramping up, please tap the brakes!",
-   "scene": "office",
-   "time": "day",
+   "speaker": "narrator",
+   "text": "I handed her a postage-stamp-sized sponge I had bought for the occasion.",
+   "scene": "kitchen",
+   "time": "night",
    "on_screen": [
     "me",
-    "Todd"
+    "priya"
    ],
    "emotions": {
     "me": "smug",
-    "Todd": "sad"
+    "priya": "angry"
    },
    "impact": false,
    "insert": null
   },
   {
    "speaker": "me",
-   "text": "Repeal section nine, Todd, or we are checking for packages again at three.",
-   "scene": "office",
-   "time": "day",
+   "text": "Math doesn't lie, Priya.",
+   "scene": "kitchen",
+   "time": "night",
    "on_screen": [
     "me",
-    "Todd"
+    "priya"
    ],
    "emotions": {
     "me": "smug",
-    "Todd": "angry"
+    "priya": "angry"
    },
    "impact": false,
    "insert": null
