@@ -1,140 +1,138 @@
 {
- "title": "My neighbor blocked our shared driveway",
- "premise": "A neighbor parks his SUV diagonally to guard his doors with motion sensors, so the narrator draws a hopscotch grid right beside it.",
- "question": "Would you jump on square seven?",
- "caption": "Enjoy all five hundred security notifications, Trent.",
+ "title": "I trapped my cheap roommate with Sudoku",
+ "premise": "A roommate claiming he never uses the apartment bathroom gets caught by novelty puzzle toilet paper.",
+ "question": "Would you have finished the puzzle?",
+ "caption": "Never tell a lie when there are logic puzzles involved.",
  "mood": "sneaky",
  "cast": [
   {
    "id": "me",
-   "name": "Jordan",
-   "voice": "young_man",
-   "hair": "short",
+   "name": "Sam",
+   "voice": "calm_woman",
+   "hair": "curly",
    "hair_color": "brown",
-   "skin": "3",
-   "outfit": "hoodie",
-   "outfit_color": "navy",
-   "accessory": "none"
+   "skin": "2",
+   "outfit": "sweater",
+   "outfit_color": "grey",
+   "accessory": "glasses"
   },
   {
-   "id": "trent",
-   "name": "Trent",
-   "voice": "gruff_man",
-   "hair": "slick",
+   "id": "leo",
+   "name": "Leo",
+   "voice": "young_man",
+   "hair": "spiky",
    "hair_color": "black",
-   "skin": "2",
-   "outfit": "shirt",
+   "skin": "4",
+   "outfit": "hoodie",
    "outfit_color": "teal",
-   "accessory": "mustache"
+   "accessory": "none"
   }
  ],
  "beats": [
   {
    "speaker": "narrator",
-   "text": "My neighbor Trent started parking his giant SUV diagonally across our shared driveway.",
-   "scene": "street",
+   "text": "My roommate Leo refused to pay six dollars for our apartment toilet paper fund.",
+   "scene": "living_room",
    "time": "day",
    "on_screen": [
     "me",
-    "trent"
-   ],
-   "emotions": {
-    "me": "angry",
-    "trent": "smug"
-   },
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "trent",
-   "text": "Nobody dings my doors. If anyone gets within two feet, my dashcam pings my phone.",
-   "scene": "street",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "trent"
-   ],
-   "emotions": {
-    "me": "neutral",
-    "trent": "smug"
-   },
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "narrator",
-   "text": "He smirked and waved his ultra-sensitive security app right in my face.",
-   "scene": "street",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "trent"
+    "leo"
    ],
    "emotions": {
     "me": "suspicious",
-    "trent": "smug"
-   },
-   "impact": false,
-   "insert": {
-    "kind": "phone",
-    "from": "CarSentry",
-    "heading": "",
-    "lines": [
-     "Motion detected: driver side",
-     "Sensitivity: Maximum"
-    ]
-   }
-  },
-  {
-   "speaker": "me",
-   "text": "So literally any motion within two feet sends an alert straight to your pocket?",
-   "scene": "street",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "trent"
-   ],
-   "emotions": {
-    "me": "smug",
-    "trent": "smug"
+    "leo": "smug"
    },
    "impact": false,
    "insert": null
   },
   {
-   "speaker": "trent",
-   "text": "Twenty-four seven. Maximum sensitivity. Nobody touches my baby.",
-   "scene": "street",
+   "speaker": "leo",
+   "text": "I strictly use campus restrooms. I am biologically zero-impact in this apartment.",
+   "scene": "living_room",
    "time": "day",
    "on_screen": [
     "me",
-    "trent"
+    "leo"
    ],
    "emotions": {
-    "me": "neutral",
-    "trent": "smug"
+    "me": "suspicious",
+    "leo": "smug"
    },
    "impact": false,
    "insert": null
   },
   {
    "speaker": "narrator",
-   "text": "That afternoon, I bought a jumbo bucket of neon sidewalk chalk.",
-   "scene": "street",
-   "time": "day",
+   "text": "He swore his stomach was synchronized with library hours, but our rolls vanished overnight.",
+   "scene": "hallway",
+   "time": "evening",
    "on_screen": [
     "me"
    ],
    "emotions": {
-    "me": "happy"
+    "me": "suspicious"
    },
    "impact": false,
    "insert": null
   },
   {
    "speaker": "narrator",
-   "text": "I drew a ten-square hopscotch grid exactly twelve inches from his driver's side door.",
-   "scene": "street",
+   "text": "When I posted the monthly household receipt in our group chat, he doubled down.",
+   "scene": "living_room",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "leo"
+   ],
+   "emotions": {
+    "me": "neutral",
+    "leo": "smug"
+   },
+   "impact": false,
+   "insert": {
+    "kind": "phone",
+    "from": "Leo",
+    "heading": "",
+    "lines": [
+     "Check my campus schedule.",
+     "My gut runs on campus Wi-Fi."
+    ]
+   }
+  },
+  {
+   "speaker": "leo",
+   "text": "I will not subsidize your lavish two-ply lifestyle, Sam. Not one penny.",
+   "scene": "living_room",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "leo"
+   ],
+   "emotions": {
+    "me": "neutral",
+    "leo": "smug"
+   },
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "So I locked the standard rolls in my wardrobe and ordered novelty Sudoku paper.",
+   "scene": "bedroom",
+   "time": "night",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "smug"
+   },
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "I mounted puzzle grid number one on the communal roller and set my trap.",
+   "scene": "hallway",
    "time": "day",
    "on_screen": [
     "me"
@@ -147,8 +145,22 @@
   },
   {
    "speaker": "narrator",
-   "text": "School let out at three. And eight-year-olds physically cannot walk past a hopscotch grid.",
-   "scene": "street",
+   "text": "That night, Leo locked himself in the bathroom for twenty-five uninterrupted minutes.",
+   "scene": "hallway",
+   "time": "evening",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "suspicious"
+   },
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "Over the next forty-eight hours, the roll shrank sheet by sheet, puzzle by puzzle.",
+   "scene": "hallway",
    "time": "day",
    "on_screen": [
     "me"
@@ -161,102 +173,96 @@
   },
   {
    "speaker": "narrator",
-   "text": "By three-fifteen, Trent sprinted outside, clutching a phone that was vibrating violently.",
-   "scene": "street",
-   "time": "day",
+   "text": "On Friday, Leo stormed toward the kitchen clutching a chewed-up blue ballpoint pen.",
+   "scene": "living_room",
+   "time": "evening",
    "on_screen": [
     "me",
-    "trent"
+    "leo"
    ],
    "emotions": {
-    "me": "smug",
-    "trent": "shocked"
+    "me": "suspicious",
+    "leo": "angry"
    },
    "impact": false,
-   "insert": {
-    "kind": "phone",
-    "from": "CarSentry",
-    "heading": "",
-    "lines": [
-     "Alert #412: Motion detected",
-     "Alert #413: Motion detected"
-    ]
-   }
+   "insert": null
   },
   {
-   "speaker": "trent",
-   "text": "Someone is casing my perimeter! Who is breaching my vehicle?!",
-   "scene": "street",
-   "time": "day",
+   "speaker": "leo",
+   "text": "Who bought that infuriating novelty garbage currently hanging in the bathroom?",
+   "scene": "kitchen",
+   "time": "evening",
    "on_screen": [
     "me",
-    "trent"
+    "leo"
    ],
    "emotions": {
     "me": "neutral",
-    "trent": "angry"
+    "leo": "angry"
    },
    "impact": false,
    "insert": null
   },
   {
    "speaker": "me",
-   "text": "Looks like little Susie just hit square seven on one foot.",
-   "scene": "street",
-   "time": "day",
+   "text": "Why does it matter to you? You only use university facilities.",
+   "scene": "kitchen",
+   "time": "evening",
    "on_screen": [
     "me",
-    "trent"
+    "leo"
    ],
    "emotions": {
     "me": "smug",
-    "trent": "shocked"
+    "leo": "angry"
    },
    "impact": false,
    "insert": null
   },
   {
-   "speaker": "trent",
-   "text": "My phone has buzzed five hundred times in twenty minutes!",
-   "scene": "street",
-   "time": "day",
+   "speaker": "leo",
+   "text": "Because puzzle number four is mathematically defective!",
+   "scene": "kitchen",
+   "time": "evening",
    "on_screen": [
     "me",
-    "trent"
+    "leo"
    ],
    "emotions": {
-    "me": "happy",
-    "trent": "angry"
-   },
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "me",
-   "text": "Park straight tomorrow. Give the kids more room to hop.",
-   "scene": "street",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "trent"
-   ],
-   "emotions": {
-    "me": "smug",
-    "trent": "shocked"
+    "me": "shocked",
+    "leo": "angry"
    },
    "impact": true,
    "insert": null
   },
   {
-   "speaker": "narrator",
-   "text": "By morning, his SUV was tucked tight against his own garage wall.",
-   "scene": "street",
-   "time": "day",
+   "speaker": "me",
+   "text": "So you have been using our bathroom this whole time?",
+   "scene": "kitchen",
+   "time": "evening",
    "on_screen": [
-    "me"
+    "me",
+    "leo"
    ],
    "emotions": {
-    "me": "happy"
+    "me": "smug",
+    "leo": "nervous"
+   },
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "leo",
+   "text": "There is an unsolvable double five in row three and it ruined my evening!",
+   "scene": "kitchen",
+   "time": "evening",
+   "on_screen": [
+    "me",
+    "leo"
+   ],
+   "emotions": {
+    "me": "laughing",
+    "leo": "angry"
    },
    "impact": false,
    "insert": null
