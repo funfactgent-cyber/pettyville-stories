@@ -76,12 +76,19 @@ jobs:
           path: site
       - id: pages
         if: env.POST == 'true'
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+      - name: Wait before trying the address again
+        if: env.POST == 'true' && steps.pages.outcome == 'failure'
+        run: sleep 45
+      - id: pages_again
+        if: env.POST == 'true' && steps.pages.outcome == 'failure'
         uses: actions/deploy-pages@v5
       - name: Post to TikTok, Instagram and YouTube
         if: env.POST == 'true'
         run: python bot.py post --url "$PAGE_URL"
         env:
-          PAGE_URL: ${{ steps.pages.outputs.page_url }}
+          PAGE_URL: ${{ steps.pages.outputs.page_url || steps.pages_again.outputs.page_url }}
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
