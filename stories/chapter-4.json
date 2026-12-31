@@ -1,0 +1,262 @@
+{
+ "title": "The monster nobody remembers",
+ "premise": "Dottie keeps finding warnings in her own handwriting.",
+ "mood": "tense",
+ "question": "What would you write down?",
+ "caption": "There are three monsters. Dottie can only name two. Chapter four of the secret of Pettyville.",
+ "topics": [],
+ "chapter": 3,
+ "cast": [
+  {
+   "id": "me",
+   "name": "Dottie"
+  },
+  {
+   "id": "olive",
+   "name": "Olive"
+  }
+ ],
+ "beats": [
+  {
+   "speaker": "narrator",
+   "text": "I keep finding notes in my own handwriting. I don't remember writing any of them.",
+   "scene": "kitchen",
+   "time": "night",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "nervous"
+   },
+   "impact": true
+  },
+  {
+   "speaker": "narrator",
+   "text": "This one was in my teapot.",
+   "scene": "kitchen",
+   "time": "day",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "suspicious"
+   },
+   "insert": {
+    "kind": "note",
+    "heading": "TO DOTTIE",
+    "lines": [
+     "Do not look",
+     "behind the curtain.",
+     "Love, Dottie"
+    ]
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "This one was inside my pillow.",
+   "scene": "bedroom",
+   "time": "day",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "suspicious"
+   },
+   "insert": {
+    "kind": "note",
+    "heading": "TO DOTTIE",
+    "lines": [
+     "There are THREE.",
+     "You always",
+     "forget the third."
+    ]
+   }
+  },
+  {
+   "speaker": "me",
+   "text": "Olive, honey. You keep receipts for everything. Have I asked you this before?",
+   "scene": "store",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "olive"
+   ],
+   "emotions": {
+    "me": "nervous",
+    "olive": "neutral"
+   }
+  },
+  {
+   "speaker": "olive",
+   "text": "Yes, Miss Dottie. Eleven times.",
+   "scene": "store",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "olive"
+   ],
+   "emotions": {
+    "me": "nervous",
+    "olive": "sad"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "She had it all written down. Every date. Every time, I walked in scared and walked out humming.",
+   "scene": "store",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "olive"
+   ],
+   "emotions": {
+    "me": "shocked",
+    "olive": "sad"
+   }
+  },
+  {
+   "speaker": "olive",
+   "text": "You always say the same thing. You say, it takes the memory, not the person.",
+   "scene": "store",
+   "time": "day",
+   "on_screen": [
+    "olive",
+    "me"
+   ],
+   "emotions": {
+    "olive": "nervous",
+    "me": "shocked"
+   }
+  },
+  {
+   "speaker": "me",
+   "text": "Did I ever say its name?",
+   "scene": "store",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "olive"
+   ],
+   "emotions": {
+    "me": "suspicious",
+    "olive": "nervous"
+   }
+  },
+  {
+   "speaker": "olive",
+   "text": "You did. I just can't read my own handwriting there.",
+   "scene": "store",
+   "time": "day",
+   "on_screen": [
+    "olive",
+    "me"
+   ],
+   "emotions": {
+    "olive": "nervous",
+    "me": "suspicious"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "That night I sat up and I watched my curtain. There was no wind.",
+   "scene": "bedroom",
+   "time": "night",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "nervous"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "I don't have a curtain.",
+   "scene": "bedroom",
+   "time": "night",
+   "on_screen": [],
+   "emotions": {},
+   "empty": true,
+   "monster": "hush"
+  },
+  {
+   "speaker": "narrator",
+   "text": "It didn't growl. It didn't step. My own clock stopped making noise.",
+   "scene": "bedroom",
+   "time": "night",
+   "on_screen": [],
+   "emotions": {},
+   "empty": true,
+   "monster": "hush"
+  },
+  {
+   "speaker": "narrator",
+   "text": "I felt it take my mother's birthday. Then my first dog. Then it reached for Pip.",
+   "scene": "bedroom",
+   "time": "night",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "shocked"
+   },
+   "monster": "hush"
+  },
+  {
+   "speaker": "me",
+   "text": "No. Not that one.",
+   "scene": "bedroom",
+   "time": "night",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "angry"
+   },
+   "monster": "hush"
+  },
+  {
+   "speaker": "narrator",
+   "text": "In the morning I felt wonderful. I made tea. I hummed.",
+   "scene": "kitchen",
+   "time": "day",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "happy"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "Then I saw my arm. One word, in pen, where no curtain would ever look.",
+   "scene": "kitchen",
+   "time": "day",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "shocked"
+   },
+   "impact": true
+  },
+  {
+   "speaker": "narrator",
+   "text": "And everything came back.",
+   "scene": "kitchen",
+   "time": "day",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "nervous"
+   },
+   "insert": {
+    "kind": "note",
+    "heading": "HUSH",
+    "lines": [
+     " "
+    ]
+   }
+  }
+ ]
+}

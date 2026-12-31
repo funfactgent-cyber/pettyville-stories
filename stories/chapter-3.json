@@ -1,0 +1,235 @@
+{
+ "title": "Our clock strikes thirteen",
+ "premise": "Gus climbs into the town clock and comes back a day late.",
+ "mood": "tense",
+ "question": "Would you go up there?",
+ "caption": "Gus only went in for four minutes. Chapter three of the secret of Pettyville.",
+ "topics": [],
+ "chapter": 2,
+ "cast": [
+  {
+   "id": "me",
+   "name": "Gus"
+  },
+  {
+   "id": "dottie",
+   "name": "Dottie"
+  }
+ ],
+ "beats": [
+  {
+   "speaker": "narrator",
+   "text": "I spent four minutes inside our town clock. Outside, a whole day went by.",
+   "scene": "clocktower",
+   "time": "night",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "nervous"
+   },
+   "impact": true
+  },
+  {
+   "speaker": "narrator",
+   "text": "I'm Gus. I fix things. The clock's been wrong for ten years, so they finally called me.",
+   "scene": "clocktower",
+   "time": "day",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "neutral"
+   }
+  },
+  {
+   "speaker": "dottie",
+   "text": "Take a sandwich, Gus. And don't answer if it asks you the time.",
+   "scene": "clocktower",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "dottie"
+   ],
+   "emotions": {
+    "me": "neutral",
+    "dottie": "nervous"
+   }
+  },
+  {
+   "speaker": "me",
+   "text": "If WHAT asks me the time?",
+   "scene": "clocktower",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "dottie"
+   ],
+   "emotions": {
+    "me": "suspicious",
+    "dottie": "nervous"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "First strange thing. No gears. No motor. Just stairs.",
+   "scene": "hallway",
+   "time": "night",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "suspicious"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "Second strange thing. Little footprints in the dust. One boot. One bare foot. Going up.",
+   "scene": "hallway",
+   "time": "night",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "suspicious"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "Third strange thing. The ticking was behind me.",
+   "scene": "hallway",
+   "time": "night",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "nervous"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "He unfolded himself. Brass arms. A face with the wrong number of minutes on it.",
+   "scene": "clocktower",
+   "time": "night",
+   "on_screen": [],
+   "emotions": {},
+   "empty": true,
+   "monster": "tock"
+  },
+  {
+   "speaker": "narrator",
+   "text": "He tapped his glass, very politely. He wanted me to look.",
+   "scene": "clocktower",
+   "time": "night",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "shocked"
+   },
+   "monster": "tock"
+  },
+  {
+   "speaker": "narrator",
+   "text": "On his face there was no twelve. There was a thirteen.",
+   "scene": "clocktower",
+   "time": "night",
+   "on_screen": [],
+   "emotions": {},
+   "empty": true,
+   "monster": "tock"
+  },
+  {
+   "speaker": "me",
+   "text": "Sorry, pal. Wrong floor.",
+   "scene": "clocktower",
+   "time": "night",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "nervous"
+   },
+   "monster": "tock"
+  },
+  {
+   "speaker": "narrator",
+   "text": "I ran. And I heard a voice above me. A kid. Counting.",
+   "scene": "hallway",
+   "time": "night",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "nervous"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "I came out into the sun. My sandwich had gone green.",
+   "scene": "street",
+   "time": "day",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "shocked"
+   }
+  },
+  {
+   "speaker": "dottie",
+   "text": "Gus! You've been gone since yesterday!",
+   "scene": "street",
+   "time": "day",
+   "on_screen": [
+    "dottie",
+    "me"
+   ],
+   "emotions": {
+    "dottie": "shocked",
+    "me": "nervous"
+   },
+   "impact": true
+  },
+  {
+   "speaker": "me",
+   "text": "I was up there four minutes, Dottie. Four.",
+   "scene": "street",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "dottie"
+   ],
+   "emotions": {
+    "me": "nervous",
+    "dottie": "shocked"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "She got very quiet. She counted something on her fingers.",
+   "scene": "street",
+   "time": "evening",
+   "on_screen": [
+    "dottie"
+   ],
+   "emotions": {
+    "dottie": "sad"
+   }
+  },
+  {
+   "speaker": "dottie",
+   "text": "Then for Pip... it hasn't been ten years at all.",
+   "scene": "clocktower",
+   "time": "evening",
+   "on_screen": [
+    "dottie",
+    "me"
+   ],
+   "emotions": {
+    "dottie": "nervous",
+    "me": "sad"
+   }
+  }
+ ]
+}

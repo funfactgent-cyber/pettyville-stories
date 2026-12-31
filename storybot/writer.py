@@ -60,7 +60,6 @@ SHAPE = """{
  "caption": "one funny sentence for the post, no hashtags",
  "topics": ["the 1 or 2 that best describe what the story is about"],
  "petty": "a whole number 20 to 99, how petty the payback was, honest and varied",
- "hint": "only if asked for below, otherwise null",
  "case": "a funny 2 to 5 word name for this story as a court case, such as the singing fish or the birthday cones",
  "cast": [{"id":"me","name":"a name from the people list"},{"id":"boss","name":"another name from the list"}],
  "beats": [{"speaker":"narrator or a cast id","text":"...","scene":"...","time":"...",
@@ -72,7 +71,7 @@ insert, when used, is {"kind":"phone","from":"Name","lines":["short text","short
 or {"kind":"note","heading":"...","lines":["...","..."]}."""
 
 
-def write_story(cfg, history, star=None, back=None, secret=""):
+def write_story(cfg, history, star=None, back=None):
     recent = "\n".join(f"- {h['title']}: {h.get('premise', '')}" for h in history[-150:]) or "(none yet)"
     models = cfg["gemini_models"]
     star = star or back
@@ -128,10 +127,10 @@ Rules:
 - The last line is the punchline. Never explain it, never add a moral.
 - The payback never involves stealing, damaging or draining property, tampering with cars, food, drink or
   medicine, fuel, fire, chemicals, spying in private places, or getting an innocent person hurt or fired.
+  Nobody takes or swipes anything that is not theirs, not even food, and not through a pet or a friend.
   The narrator wins with wit, patience, rules or the other person's own words. A script that breaks this is unsafe.
 - It is fiction: never claim it really happened. No slurs, sex, self-harm, weapons, violence,
-  medical claims, politics, religion jokes, real people or real companies.
-{secret}"""
+  medical claims, politics, religion jokes, real people or real companies."""
     draft = ask("You write sharp, funny short-form scripts.\n" + base, models, 1.0)
 
     problem = ""
@@ -183,51 +182,25 @@ def pick(value, allowed, default):
     return value if value in allowed else default
 
 
-def write_chapter(cfg, n, history):
-    """One full episode of the town's secret. The first is written by hand; the rest follow the outline in town.py."""
-    title, outline = town.CHAPTERS[n]
-    path = f"stories/chapter-{n + 1}.json"
-    if os.path.exists(path):
-        with open(path, encoding="utf-8") as f:
-            return {**clean(json.load(f), {**cfg, "min_words": 60, "max_words": 260}, lore=True), "chapter": n}
-    who = "\n".join(f"- {x['name']}" for x in town.SPECIAL.values() if x["name"] != "Judge Crumb") + "\n" + "\n".join(f"- {x}: {p['trait']}" for x, p in PEOPLE.items())
-    told = "\n".join(f"{k + 1}. {t}" for k, (t, _) in enumerate(town.CHAPTERS[:n]))
-    base = f"""{town.CANON}
-Chapters viewers have already seen:
-{told}
-Write chapter {n + 1}, "{title}": {outline}
-Everything it reveals must come from that outline. Do not give away later parts of the secret.
-Cast, 2 to 4 people by exact name; one has id "me" and narrates (Dottie unless the outline says otherwise):
-{who}
-Return one vertical video script in this JSON shape:
-{SHAPE}
-A beat may also have "monster": "murk", "tock", "hush" or "all" (it looms behind the people), "hint": true (only its shadow and
-eyes), "empty": true (nobody on screen), "coat": true with empty (the man in the yellow raincoat).
-{_menu().replace(str(O.SCENES), str(O.LORE_SCENES))}
-Rules:
-- 165 to 215 spoken words, 16 to 21 beats, each under 22 words. Mood is tense.
-- The first beat is a hook of 16 words at most that makes sense to someone who never saw the channel.
-- Spooky campfire tone with a few dry jokes. Suspense, never gore. Pip is never hurt, frightened for long, or described
-  suffering; nobody dies; no weapons, no violence, no human kidnapper, nothing that resembles a real missing child case.
-- At least a third is spoken dialogue. The last line is a chilling or moving turn that makes people want the next chapter.
-- All names, monsters and places are original. Never mention monsters from games, films or the internet."""
-    draft, problem = ask("You write eerie, warm, original short-form mysteries.\n" + base, cfg["gemini_models"], 1.0), ""
-    for _ in range(4):
-        final = ask(f"""You are a ruthless script editor. Return the full improved JSON in the same shape, plus "quality" 1-10, honest,
-and "unsafe" (true if it breaks a rule). {('Must fix: ' + problem) if problem else ''}
-{base}
-SCRIPT: {json.dumps(draft)}""", cfg["gemini_models"], .7)
-        draft = final
+def write_hint(cfg, story, n, state):
+    """Dottie's one-line hint, made from this very story. Copies and repeats are refused; a spare is used instead."""
+    rules, tale = town.hint_rules(n, state), " ".join(b["text"] for b in story["beats"])
+    for _ in range(2):
         try:
-            story = clean(final, {**cfg, "min_words": 150, "max_words": 215}, history, lore=True)
-        except StoryError as e:
-            problem = str(e)
-            continue
-        if final.get("unsafe") is True or float(final.get("quality") or 0) < 7:
-            problem = "it breaks a rule or is not gripping enough"
-            continue
-        return {**story, "title": title, "chapter": n}
-    raise StoryError(f"The chapter was not good enough this time. Last issue: {problem}")
+            got = ask(f'{rules}\nTonight\'s story: {tale}\nReturn JSON: {{"hints": [five different ones, best first]}}', cfg["gemini_models"][:2], 1.1)
+            for h in got.get("hints", []):
+                if town.fresh_hint(h, state) and not BLOCKED.search(str(h)):
+                    return " ".join(str(h).split()).strip('"')
+        except (StoryError, AttributeError, TypeError) as e:
+            print("No new hint this time:", str(e)[:150])
+            break
+    return town.spare_hint(state, n)
+
+
+def chapter(cfg, n):
+    """One full episode of the town's secret, all written by hand in stories/."""
+    with open(f"stories/chapter-{n + 1}.json", encoding="utf-8") as f:
+        return {**clean(json.load(f), {**cfg, "min_words": 60, "max_words": 260}, lore=True), "chapter": n}
 
 
 def clean(s, cfg, history=(), lore=False):
@@ -243,7 +216,6 @@ def clean(s, cfg, history=(), lore=False):
         out["petty"] = min(99, max(15, int(float(s.get("petty")))))
     except (TypeError, ValueError):
         out["petty"] = None
-    out["hint"] = str(s.get("hint") or "").strip()[:160] or None
     out["case"] = re.sub(r"[^\w' -]", "", str(s.get("case") or "")).strip()[:32]
     if isinstance(s.get("returning"), dict):
         out["returning"] = s["returning"]
@@ -301,7 +273,7 @@ def clean(s, cfg, history=(), lore=False):
     if not cfg["min_words"] * .96 <= words <= cfg["max_words"] * 1.15:
         raise StoryError(f"it has {words} spoken words; it needs {cfg['min_words']} to {cfg['max_words']}")
     everything = " ".join([out["title"], out["caption"], out["question"]] + [b["text"] for b in beats] +
-                          [out["hint"] or "", out["case"]] + [l for b in beats if b["insert"] for l in b["insert"]["lines"] + [b["insert"]["heading"]]])
+                          [out["case"]] + [l for b in beats if b["insert"] for l in b["insert"]["lines"] + [b["insert"]["heading"]]])
     hit = BLOCKED.search(everything)
     if hit:
         raise StoryError(f'it uses "{hit.group()}", which is not allowed')

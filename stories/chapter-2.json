@@ -1,0 +1,244 @@
+{
+ "title": "What lives under our lake",
+ "premise": "Dottie and Walter find that the lake is giving things back.",
+ "mood": "tense",
+ "question": "What would the lake give you back?",
+ "caption": "Do not throw your wedding ring in there. Chapter two of the secret of Pettyville.",
+ "topics": [],
+ "chapter": 1,
+ "cast": [
+  {
+   "id": "me",
+   "name": "Dottie"
+  },
+  {
+   "id": "walter",
+   "name": "Walter"
+  },
+  {
+   "id": "carmen",
+   "name": "Carmen"
+  }
+ ],
+ "beats": [
+  {
+   "speaker": "narrator",
+   "text": "Our lake keeps everything you throw in it. Last night, it started giving things back.",
+   "scene": "lake",
+   "time": "night",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "nervous"
+   },
+   "impact": true
+  },
+  {
+   "speaker": "narrator",
+   "text": "Walter watches that lake from his window. Every night. For ten years.",
+   "scene": "living_room",
+   "time": "night",
+   "on_screen": [
+    "walter"
+   ],
+   "emotions": {
+    "walter": "suspicious"
+   }
+  },
+  {
+   "speaker": "walter",
+   "text": "Dottie, get over here. The water went flat again.",
+   "scene": "living_room",
+   "time": "night",
+   "on_screen": [
+    "me",
+    "walter"
+   ],
+   "emotions": {
+    "me": "suspicious",
+    "walter": "nervous"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "The shore was covered in rings. Love letters. A trophy. Half a birthday cake.",
+   "scene": "lake",
+   "time": "night",
+   "on_screen": [
+    "me",
+    "walter"
+   ],
+   "emotions": {
+    "me": "shocked",
+    "walter": "nervous"
+   }
+  },
+  {
+   "speaker": "me",
+   "text": "Who throws away half a cake?",
+   "scene": "lake",
+   "time": "night",
+   "on_screen": [
+    "me",
+    "walter"
+   ],
+   "emotions": {
+    "me": "suspicious",
+    "walter": "nervous"
+   }
+  },
+  {
+   "speaker": "walter",
+   "text": "Somebody who was mad. It's all grudges, Dottie. Look.",
+   "scene": "lake",
+   "time": "night",
+   "on_screen": [
+    "me",
+    "walter"
+   ],
+   "emotions": {
+    "me": "suspicious",
+    "walter": "sad"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "Carmen came down in her slippers and picked up a ring.",
+   "scene": "lake",
+   "time": "night",
+   "on_screen": [
+    "carmen",
+    "me"
+   ],
+   "emotions": {
+    "carmen": "shocked",
+    "me": "neutral"
+   }
+  },
+  {
+   "speaker": "carmen",
+   "text": "I threw this at my sister in 1998!",
+   "scene": "lake",
+   "time": "night",
+   "on_screen": [
+    "carmen",
+    "me"
+   ],
+   "emotions": {
+    "carmen": "angry",
+    "me": "suspicious"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "Then the middle of the lake opened its eyes.",
+   "scene": "lake",
+   "time": "night",
+   "on_screen": [],
+   "emotions": {},
+   "empty": true
+  },
+  {
+   "speaker": "narrator",
+   "text": "All of them.",
+   "scene": "lake",
+   "time": "night",
+   "on_screen": [],
+   "emotions": {},
+   "empty": true,
+   "monster": "murk"
+  },
+  {
+   "speaker": "walter",
+   "text": "That's Old Murk. My grandmother told me. It keeps what sinks.",
+   "scene": "lake",
+   "time": "night",
+   "on_screen": [
+    "walter",
+    "me"
+   ],
+   "emotions": {
+    "walter": "nervous",
+    "me": "nervous"
+   },
+   "monster": "murk"
+  },
+  {
+   "speaker": "me",
+   "text": "Then why is it giving things back?",
+   "scene": "lake",
+   "time": "night",
+   "on_screen": [
+    "me",
+    "walter"
+   ],
+   "emotions": {
+    "me": "nervous",
+    "walter": "nervous"
+   },
+   "monster": "murk"
+  },
+  {
+   "speaker": "narrator",
+   "text": "It reached out one long, muddy arm. And it set something down by my feet. Gently.",
+   "scene": "lake",
+   "time": "night",
+   "on_screen": [],
+   "emotions": {},
+   "empty": true,
+   "monster": "murk"
+  },
+  {
+   "speaker": "narrator",
+   "text": "A little red boot.",
+   "scene": "lake",
+   "time": "night",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "sad"
+   },
+   "impact": true
+  },
+  {
+   "speaker": "walter",
+   "text": "Whose is that?",
+   "scene": "lake",
+   "time": "night",
+   "on_screen": [
+    "walter",
+    "me"
+   ],
+   "emotions": {
+    "walter": "suspicious",
+    "me": "sad"
+   }
+  },
+  {
+   "speaker": "me",
+   "text": "It's Pip's. He had two.",
+   "scene": "lake",
+   "time": "night",
+   "on_screen": [
+    "me",
+    "walter"
+   ],
+   "emotions": {
+    "me": "sad",
+    "walter": "suspicious"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "And Old Murk smiled, like it was waiting for me to ask about the other one.",
+   "scene": "lake",
+   "time": "night",
+   "on_screen": [],
+   "emotions": {},
+   "empty": true,
+   "monster": "murk"
+  }
+ ]
+}

@@ -1,0 +1,251 @@
+{
+ "title": "The man in the yellow raincoat",
+ "premise": "Dottie finally talks to the man who has been in every story.",
+ "mood": "tense",
+ "question": "Did you guess it?",
+ "caption": "He was standing in the background the whole time. Go back and look. Chapter eight.",
+ "topics": [],
+ "chapter": 7,
+ "cast": [
+  {
+   "id": "me",
+   "name": "Dottie"
+  },
+  {
+   "id": "rain",
+   "name": "Raincoat"
+  },
+  {
+   "id": "gpip",
+   "name": "Grown Pip"
+  }
+ ],
+ "beats": [
+  {
+   "speaker": "narrator",
+   "text": "He has been standing behind you in every single story. Tonight I walked right up to him.",
+   "scene": "street",
+   "time": "night",
+   "on_screen": [],
+   "emotions": {},
+   "empty": true,
+   "coat": true
+  },
+  {
+   "speaker": "narrator",
+   "text": "At the cones. At the wedding. In the window while you argued about dishes.",
+   "scene": "street",
+   "time": "night",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "nervous"
+   }
+  },
+  {
+   "speaker": "me",
+   "text": "Who are you? Why are you following my town?",
+   "scene": "street",
+   "time": "night",
+   "on_screen": [
+    "me",
+    "rain"
+   ],
+   "emotions": {
+    "me": "angry",
+    "rain": "neutral"
+   }
+  },
+  {
+   "speaker": "rain",
+   "text": "I'm not following. I'm waiting for somebody to say hi.",
+   "scene": "street",
+   "time": "night",
+   "on_screen": [
+    "me",
+    "rain"
+   ],
+   "emotions": {
+    "me": "suspicious",
+    "rain": "neutral"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "The coat was tiny. The sleeves stopped at his elbows. One red boot.",
+   "scene": "street",
+   "time": "night",
+   "on_screen": [
+    "me",
+    "rain"
+   ],
+   "emotions": {
+    "me": "suspicious",
+    "rain": "neutral"
+   }
+  },
+  {
+   "speaker": "me",
+   "text": "Where did you get that coat?",
+   "scene": "street",
+   "time": "night",
+   "on_screen": [
+    "me",
+    "rain"
+   ],
+   "emotions": {
+    "me": "nervous",
+    "rain": "neutral"
+   }
+  },
+  {
+   "speaker": "rain",
+   "text": "You buttoned it for me. It was raining. You were humming.",
+   "scene": "street",
+   "time": "night",
+   "on_screen": [
+    "me",
+    "rain"
+   ],
+   "emotions": {
+    "me": "nervous",
+    "rain": "neutral"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "I have never told anyone that I hum.",
+   "scene": "street",
+   "time": "night",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "shocked"
+   },
+   "impact": true
+  },
+  {
+   "speaker": "rain",
+   "text": "It's only been a few days in the clock, Miss Dottie. But my arms got long.",
+   "scene": "street",
+   "time": "night",
+   "on_screen": [
+    "me",
+    "rain"
+   ],
+   "emotions": {
+    "me": "shocked",
+    "rain": "neutral"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "And then he pushed back the hood.",
+   "scene": "street",
+   "time": "night",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "sad"
+   }
+  },
+  {
+   "speaker": "gpip",
+   "text": "Hi.",
+   "scene": "street",
+   "time": "night",
+   "on_screen": [
+    "gpip",
+    "me"
+   ],
+   "emotions": {
+    "gpip": "happy",
+    "me": "shocked"
+   },
+   "impact": true
+  },
+  {
+   "speaker": "me",
+   "text": "Pip?",
+   "scene": "street",
+   "time": "night",
+   "on_screen": [
+    "me",
+    "gpip"
+   ],
+   "emotions": {
+    "me": "sad",
+    "gpip": "happy"
+   }
+  },
+  {
+   "speaker": "gpip",
+   "text": "I can only come out while people are being petty. The door sticks open.",
+   "scene": "street",
+   "time": "night",
+   "on_screen": [
+    "gpip",
+    "me"
+   ],
+   "emotions": {
+    "gpip": "happy",
+    "me": "sad"
+   }
+  },
+  {
+   "speaker": "gpip",
+   "text": "I kept standing near everybody. Nobody ever knew me.",
+   "scene": "street",
+   "time": "night",
+   "on_screen": [
+    "gpip",
+    "me"
+   ],
+   "emotions": {
+    "gpip": "sad",
+    "me": "sad"
+   }
+  },
+  {
+   "speaker": "me",
+   "text": "I knew you. I was just too scared to say so.",
+   "scene": "street",
+   "time": "night",
+   "on_screen": [
+    "me",
+    "gpip"
+   ],
+   "emotions": {
+    "me": "sad",
+    "gpip": "sad"
+   }
+  },
+  {
+   "speaker": "gpip",
+   "text": "Miss Dottie? Are they all still mad at each other?",
+   "scene": "street",
+   "time": "night",
+   "on_screen": [
+    "gpip",
+    "me"
+   ],
+   "emotions": {
+    "gpip": "neutral",
+    "me": "sad"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "And behind us, very softly, the clock began to tick.",
+   "scene": "clocktower",
+   "time": "night",
+   "on_screen": [],
+   "emotions": {},
+   "empty": true,
+   "monster": "tock"
+  }
+ ]
+}

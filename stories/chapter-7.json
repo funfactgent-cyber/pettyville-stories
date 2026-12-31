@@ -1,0 +1,249 @@
+{
+ "title": "I lied about Pip",
+ "premise": "Dottie confesses the one lie that let the town forget.",
+ "mood": "tense",
+ "question": "Can you forgive Dottie?",
+ "caption": "I know everybody's secrets. This one is mine. Chapter seven of the secret of Pettyville.",
+ "topics": [],
+ "chapter": 6,
+ "cast": [
+  {
+   "id": "me",
+   "name": "Dottie"
+  },
+  {
+   "id": "walter",
+   "name": "Walter"
+  },
+  {
+   "id": "hank",
+   "name": "Hank"
+  }
+ ],
+ "beats": [
+  {
+   "speaker": "narrator",
+   "text": "I know everybody's secrets in this town. Tonight I have to tell you mine.",
+   "scene": "clocktower",
+   "time": "night",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "sad"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "The night Pip vanished, people did ask. For about an hour, they asked.",
+   "scene": "street",
+   "time": "night",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "sad"
+   }
+  },
+  {
+   "speaker": "walter",
+   "text": "Dottie, you were out there. Did the boy get home?",
+   "scene": "street",
+   "time": "night",
+   "on_screen": [
+    "walter",
+    "me"
+   ],
+   "emotions": {
+    "walter": "nervous",
+    "me": "nervous"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "And I had just seen three things I couldn't explain. I was so scared.",
+   "scene": "street",
+   "time": "night",
+   "on_screen": [
+    "me",
+    "walter"
+   ],
+   "emotions": {
+    "me": "nervous",
+    "walter": "neutral"
+   }
+  },
+  {
+   "speaker": "me",
+   "text": "Yes. I saw him go inside. He's fine.",
+   "scene": "street",
+   "time": "night",
+   "on_screen": [
+    "me",
+    "walter"
+   ],
+   "emotions": {
+    "me": "nervous",
+    "walter": "neutral"
+   },
+   "impact": true
+  },
+  {
+   "speaker": "narrator",
+   "text": "One little lie. Everybody sighed. Everybody went to bed.",
+   "scene": "street",
+   "time": "night",
+   "on_screen": [
+    "walter",
+    "me"
+   ],
+   "emotions": {
+    "walter": "happy",
+    "me": "sad"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "You can't look for somebody who isn't missing. By morning, there was nothing left to forget.",
+   "scene": "bedroom",
+   "time": "night",
+   "on_screen": [],
+   "emotions": {},
+   "empty": true,
+   "monster": "hush"
+  },
+  {
+   "speaker": "narrator",
+   "text": "I told myself I didn't remember it right. For ten years, I told myself that.",
+   "scene": "kitchen",
+   "time": "day",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "sad"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "So today I stood in the square, at noon, in front of everyone.",
+   "scene": "clocktower",
+   "time": "day",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "nervous"
+   }
+  },
+  {
+   "speaker": "me",
+   "text": "I lied. There was a boy. He never got home, and I knew.",
+   "scene": "clocktower",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "hank",
+    "walter"
+   ],
+   "emotions": {
+    "me": "sad",
+    "hank": "suspicious",
+    "walter": "suspicious"
+   }
+  },
+  {
+   "speaker": "hank",
+   "text": "What boy, Dottie?",
+   "scene": "clocktower",
+   "time": "day",
+   "on_screen": [
+    "hank",
+    "me"
+   ],
+   "emotions": {
+    "hank": "suspicious",
+    "me": "sad"
+   }
+  },
+  {
+   "speaker": "me",
+   "text": "His name is Pip!",
+   "scene": "clocktower",
+   "time": "day",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "sad"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "And the town clock stopped.",
+   "scene": "clocktower",
+   "time": "day",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "shocked"
+   },
+   "impact": true
+  },
+  {
+   "speaker": "walter",
+   "text": "Pip. Curly hair. He made me apologise to a mailman.",
+   "scene": "clocktower",
+   "time": "day",
+   "on_screen": [
+    "walter",
+    "me"
+   ],
+   "emotions": {
+    "walter": "shocked",
+    "me": "sad"
+   }
+  },
+  {
+   "speaker": "hank",
+   "text": "He sat on my fence. Oh no. Oh, Dottie.",
+   "scene": "clocktower",
+   "time": "day",
+   "on_screen": [
+    "hank",
+    "walter"
+   ],
+   "emotions": {
+    "hank": "shocked",
+    "walter": "sad"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "They all looked at me. Nobody yelled. That was worse.",
+   "scene": "clocktower",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "hank",
+    "walter"
+   ],
+   "emotions": {
+    "me": "sad",
+    "hank": "sad",
+    "walter": "sad"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "And across the square, a man in a yellow raincoat took one step closer.",
+   "scene": "clocktower",
+   "time": "evening",
+   "on_screen": [],
+   "emotions": {},
+   "empty": true,
+   "coat": true
+  }
+ ]
+}

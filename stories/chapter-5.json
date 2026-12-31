@@ -1,0 +1,260 @@
+{
+ "title": "Everybody salutes. I hide.",
+ "premise": "Mara finds out what each salute costs, and who made the rule.",
+ "mood": "tense",
+ "question": "Would you put it back on?",
+ "caption": "Nobody remembers who made the rule. That should have been the first clue. Chapter five.",
+ "topics": [],
+ "chapter": 4,
+ "cast": [
+  {
+   "id": "me",
+   "name": "Mara"
+  },
+  {
+   "id": "officer",
+   "name": "Officer"
+  },
+  {
+   "id": "ruby",
+   "name": "Ruby"
+  }
+ ],
+ "beats": [
+  {
+   "speaker": "narrator",
+   "text": "In this town, everybody salutes the officers. I'm the only one who hides.",
+   "scene": "street",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "officer"
+   ],
+   "emotions": {
+    "me": "nervous",
+    "officer": "neutral"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "Raise your hand, smile, keep walking. Nobody remembers who made the rule.",
+   "scene": "street",
+   "time": "day",
+   "on_screen": [
+    "ruby",
+    "officer"
+   ],
+   "emotions": {
+    "ruby": "happy",
+    "officer": "smug"
+   },
+   "poses": {
+    "ruby": "salute"
+   }
+  },
+  {
+   "speaker": "ruby",
+   "text": "Morning, officer! Funny. What was I baking?",
+   "scene": "store",
+   "time": "day",
+   "on_screen": [
+    "ruby",
+    "officer"
+   ],
+   "emotions": {
+    "ruby": "nervous",
+    "officer": "neutral"
+   },
+   "poses": {
+    "ruby": "salute"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "Every salute, something small goes missing. A recipe. A song. A name.",
+   "scene": "store",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "ruby"
+   ],
+   "emotions": {
+    "me": "suspicious",
+    "ruby": "sad"
+   }
+  },
+  {
+   "speaker": "me",
+   "text": "Ruby, do you remember a boy called Pip?",
+   "scene": "store",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "ruby"
+   ],
+   "emotions": {
+    "me": "nervous",
+    "ruby": "neutral"
+   }
+  },
+  {
+   "speaker": "ruby",
+   "text": "Who?",
+   "scene": "store",
+   "time": "day",
+   "on_screen": [
+    "ruby",
+    "me"
+   ],
+   "emotions": {
+    "ruby": "suspicious",
+    "me": "nervous"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "So I followed the officers home. They don't have homes.",
+   "scene": "street",
+   "time": "night",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "suspicious"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "They have drawers. Thousands of them. One name on each.",
+   "scene": "archive",
+   "time": "night",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "shocked"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "Inside Ruby's drawer, I could hear a birthday party.",
+   "scene": "archive",
+   "time": "night",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "suspicious"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "The whole wall was humming. And something was moving along it, without a sound.",
+   "scene": "archive",
+   "time": "night",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "nervous"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "It fed from the drawers like a moth in a closet.",
+   "scene": "archive",
+   "time": "night",
+   "on_screen": [],
+   "emotions": {},
+   "empty": true,
+   "monster": "hush"
+  },
+  {
+   "speaker": "officer",
+   "text": "You shouldn't be here again, Chief.",
+   "scene": "archive",
+   "time": "night",
+   "on_screen": [
+    "officer",
+    "me"
+   ],
+   "emotions": {
+    "officer": "sad",
+    "me": "shocked"
+   }
+  },
+  {
+   "speaker": "me",
+   "text": "Again? Why did you call me that?",
+   "scene": "archive",
+   "time": "night",
+   "on_screen": [
+    "me",
+    "officer"
+   ],
+   "emotions": {
+    "me": "suspicious",
+    "officer": "sad"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "He pointed at the last drawer. It had my name on it.",
+   "scene": "archive",
+   "time": "night",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "nervous"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "Inside was a badge. Number One.",
+   "scene": "archive",
+   "time": "night",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "shocked"
+   },
+   "impact": true,
+   "insert": {
+    "kind": "note",
+    "heading": "BADGE No. 1",
+    "lines": [
+     "Mara",
+     "Chief of Police"
+    ]
+   }
+  },
+  {
+   "speaker": "officer",
+   "text": "You made the deal. Our memories, so those three would never take another child.",
+   "scene": "archive",
+   "time": "night",
+   "on_screen": [
+    "officer",
+    "me"
+   ],
+   "emotions": {
+    "officer": "sad",
+    "me": "shocked"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "And then I gave it the first memory. That I was the one who agreed.",
+   "scene": "archive",
+   "time": "night",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "sad"
+   }
+  }
+ ]
+}

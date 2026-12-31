@@ -1,0 +1,243 @@
+{
+ "title": "Inside the clock",
+ "premise": "Dottie, Mara and Gus follow Pip inside and are offered a deal.",
+ "mood": "tense",
+ "question": "Would you take the deal?",
+ "caption": "There is a door in the clock. It only opens for a fight. Chapter nine.",
+ "topics": [],
+ "chapter": 8,
+ "cast": [
+  {
+   "id": "me",
+   "name": "Dottie"
+  },
+  {
+   "id": "gpip",
+   "name": "Grown Pip"
+  },
+  {
+   "id": "mara",
+   "name": "Mara"
+  },
+  {
+   "id": "gus",
+   "name": "Gus"
+  }
+ ],
+ "beats": [
+  {
+   "speaker": "narrator",
+   "text": "There's a door in our town clock. It only opens when two people are fighting.",
+   "scene": "clocktower",
+   "time": "night",
+   "on_screen": [
+    "me",
+    "gpip"
+   ],
+   "emotions": {
+    "me": "nervous",
+    "gpip": "neutral"
+   }
+  },
+  {
+   "speaker": "me",
+   "text": "Gus, your soup is terrible.",
+   "scene": "clocktower",
+   "time": "night",
+   "on_screen": [
+    "me",
+    "gus"
+   ],
+   "emotions": {
+    "me": "smug",
+    "gus": "neutral"
+   }
+  },
+  {
+   "speaker": "gus",
+   "text": "You asked for the RECIPE, Dottie!",
+   "scene": "clocktower",
+   "time": "night",
+   "on_screen": [
+    "gus",
+    "me"
+   ],
+   "emotions": {
+    "gus": "angry",
+    "me": "smug"
+   },
+   "impact": true
+  },
+  {
+   "speaker": "narrator",
+   "text": "Click.",
+   "scene": "clocktower",
+   "time": "night",
+   "on_screen": [
+    "me",
+    "gus"
+   ],
+   "emotions": {
+    "me": "happy",
+    "gus": "suspicious"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "Inside, there were no gears. Just Pip's little bed, and every hour our town ever wasted being mad.",
+   "scene": "archive",
+   "time": "night",
+   "on_screen": [
+    "gpip",
+    "me",
+    "mara"
+   ],
+   "emotions": {
+    "gpip": "neutral",
+    "me": "nervous",
+    "mara": "nervous"
+   }
+  },
+  {
+   "speaker": "gpip",
+   "text": "You guys spent six years on one parking spot.",
+   "scene": "archive",
+   "time": "night",
+   "on_screen": [
+    "gpip",
+    "gus"
+   ],
+   "emotions": {
+    "gpip": "sad",
+    "gus": "shocked"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "They were waiting for us. All three.",
+   "scene": "clocktower",
+   "time": "night",
+   "on_screen": [],
+   "emotions": {},
+   "empty": true,
+   "monster": "all"
+  },
+  {
+   "speaker": "narrator",
+   "text": "Old Murk offered to give back everything we ever lost.",
+   "scene": "lake",
+   "time": "night",
+   "on_screen": [],
+   "emotions": {},
+   "empty": true,
+   "monster": "murk"
+  },
+  {
+   "speaker": "narrator",
+   "text": "Mister Tock offered Pip his ten years, right down to the minute.",
+   "scene": "clocktower",
+   "time": "night",
+   "on_screen": [],
+   "emotions": {},
+   "empty": true,
+   "monster": "tock"
+  },
+  {
+   "speaker": "narrator",
+   "text": "The Hush didn't say anything. It just showed us how nice it would feel to forget.",
+   "scene": "clocktower",
+   "time": "night",
+   "on_screen": [],
+   "emotions": {},
+   "empty": true,
+   "monster": "hush"
+  },
+  {
+   "speaker": "mara",
+   "text": "I've signed one of these before. What's the price?",
+   "scene": "archive",
+   "time": "night",
+   "on_screen": [
+    "mara",
+    "me"
+   ],
+   "emotions": {
+    "mara": "angry",
+    "me": "nervous"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "The price was simple. Stay petty. Forever. And stop saying his name.",
+   "scene": "archive",
+   "time": "night",
+   "on_screen": [
+    "mara",
+    "me"
+   ],
+   "emotions": {
+    "mara": "suspicious",
+    "me": "nervous"
+   }
+  },
+  {
+   "speaker": "gus",
+   "text": "And if we say no?",
+   "scene": "archive",
+   "time": "night",
+   "on_screen": [
+    "gus",
+    "gpip"
+   ],
+   "emotions": {
+    "gus": "sad",
+    "gpip": "sad"
+   }
+  },
+  {
+   "speaker": "gpip",
+   "text": "Then everybody has to stop being mad. For real. By sunrise.",
+   "scene": "archive",
+   "time": "night",
+   "on_screen": [
+    "gpip",
+    "gus"
+   ],
+   "emotions": {
+    "gpip": "neutral",
+    "gus": "sad"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "We looked at each other. We thought about our town.",
+   "scene": "archive",
+   "time": "night",
+   "on_screen": [
+    "me",
+    "mara",
+    "gus"
+   ],
+   "emotions": {
+    "me": "shocked",
+    "mara": "shocked",
+    "gus": "shocked"
+   }
+  },
+  {
+   "speaker": "gus",
+   "text": "Everybody? We're gonna need the soup.",
+   "scene": "archive",
+   "time": "night",
+   "on_screen": [
+    "gus",
+    "me"
+   ],
+   "emotions": {
+    "gus": "nervous",
+    "me": "nervous"
+   },
+   "impact": true
+  }
+ ]
+}

@@ -1,0 +1,265 @@
+{
+ "title": "The Petty Meter is a dinner bell",
+ "premise": "Raj builds a gadget and learns what the Petty Meter really does.",
+ "mood": "tense",
+ "question": "Should they stop being petty?",
+ "caption": "You have been watching it go up this whole time. Chapter six of the secret of Pettyville.",
+ "topics": [],
+ "chapter": 5,
+ "cast": [
+  {
+   "id": "me",
+   "name": "Raj"
+  },
+  {
+   "id": "dottie",
+   "name": "Dottie"
+  },
+  {
+   "id": "hank",
+   "name": "Hank"
+  },
+  {
+   "id": "barry",
+   "name": "Barry"
+  }
+ ],
+ "beats": [
+  {
+   "speaker": "narrator",
+   "text": "You know that Petty Meter on the side of the screen? I found out what it's for.",
+   "scene": "office",
+   "time": "night",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "shocked"
+   },
+   "impact": true
+  },
+  {
+   "speaker": "narrator",
+   "text": "I'm Raj. I built a gadget to track the weird shaking under our town.",
+   "scene": "office",
+   "time": "day",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "happy"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "I thought it was trains. We don't have trains.",
+   "scene": "office",
+   "time": "day",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "suspicious"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "Then Hank and Barry had a fight about a borrowed ladder.",
+   "scene": "backyard",
+   "time": "day",
+   "on_screen": [
+    "hank",
+    "barry"
+   ],
+   "emotions": {
+    "hank": "angry",
+    "barry": "angry"
+   }
+  },
+  {
+   "speaker": "hank",
+   "text": "It's been two years, Barry!",
+   "scene": "backyard",
+   "time": "day",
+   "on_screen": [
+    "hank",
+    "barry"
+   ],
+   "emotions": {
+    "hank": "angry",
+    "barry": "smug"
+   }
+  },
+  {
+   "speaker": "barry",
+   "text": "Technically, you never said WHEN.",
+   "scene": "backyard",
+   "time": "day",
+   "on_screen": [
+    "barry",
+    "hank"
+   ],
+   "emotions": {
+    "barry": "smug",
+    "hank": "angry"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "My screen jumped.",
+   "scene": "office",
+   "time": "day",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "nervous"
+   },
+   "insert": {
+    "kind": "note",
+    "heading": "GROUND SHAKING",
+    "lines": [
+     "Before: 2",
+     "After the ladder: 41"
+    ]
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "So I checked every petty thing this town ever did. The cones. The smoker. The French dog.",
+   "scene": "office",
+   "time": "evening",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "nervous"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "Every single time the meter went up, something under us moved closer.",
+   "scene": "office",
+   "time": "evening",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "shocked"
+   },
+   "insert": {
+    "kind": "note",
+    "heading": "IT MATCHES",
+    "lines": [
+     "Every story.",
+     "Every time."
+    ]
+   }
+  },
+  {
+   "speaker": "me",
+   "text": "Miss Dottie, what eats grudges?",
+   "scene": "kitchen",
+   "time": "night",
+   "on_screen": [
+    "me",
+    "dottie"
+   ],
+   "emotions": {
+    "me": "nervous",
+    "dottie": "neutral"
+   }
+  },
+  {
+   "speaker": "dottie",
+   "text": "Oh, honey. All three of them.",
+   "scene": "kitchen",
+   "time": "night",
+   "on_screen": [
+    "dottie",
+    "me"
+   ],
+   "emotions": {
+    "dottie": "sad",
+    "me": "nervous"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "The lake one. The clock one. The quiet one. We kept thinking we were being funny.",
+   "scene": "clocktower",
+   "time": "night",
+   "on_screen": [],
+   "emotions": {},
+   "empty": true,
+   "monster": "all"
+  },
+  {
+   "speaker": "dottie",
+   "text": "That meter isn't a score. It's a dinner bell.",
+   "scene": "kitchen",
+   "time": "night",
+   "on_screen": [
+    "dottie",
+    "me"
+   ],
+   "emotions": {
+    "dottie": "nervous",
+    "me": "shocked"
+   }
+  },
+  {
+   "speaker": "me",
+   "text": "So why did they take Pip?",
+   "scene": "kitchen",
+   "time": "night",
+   "on_screen": [
+    "me",
+    "dottie"
+   ],
+   "emotions": {
+    "me": "nervous",
+    "dottie": "sad"
+   }
+  },
+  {
+   "speaker": "dottie",
+   "text": "Because he kept making people say sorry. He was starving them.",
+   "scene": "kitchen",
+   "time": "night",
+   "on_screen": [
+    "dottie",
+    "me"
+   ],
+   "emotions": {
+    "dottie": "sad",
+    "me": "sad"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "I looked at my screen. It said ninety-nine.",
+   "scene": "office",
+   "time": "night",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "shocked"
+   },
+   "impact": true
+  },
+  {
+   "speaker": "narrator",
+   "text": "And somebody outside was still yelling about a ladder.",
+   "scene": "office",
+   "time": "night",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "nervous"
+   }
+  }
+ ]
+}

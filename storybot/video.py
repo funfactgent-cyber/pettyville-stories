@@ -246,6 +246,9 @@ class Film:
             up = (1 - pop(local / .32)) * 420 if new and shot != "close" else 0
             k = s * (1.05 if talk and len(spots) > 1 else 1)
             c.save(); c.translate(x, y + up); c.scale(k, k * (1 + .015 * m))
+            if self.cast[who]["name"] == "Raincoat":
+                monsters.raincoat(c, 0, 420, 1.0, t, True); c.restore()
+                continue
             person(c, self.cast[who], b["emotions"].get(who, "neutral"), m, blink, t, look, sd, b.get("poses", {}).get(who), local); c.restore()
 
     def insert(self, c, b, local):
@@ -331,7 +334,7 @@ class Film:
         for k in range(16):
             c.save(); c.rotate(k * 22.5); r = skia.Path(); r.moveTo(0, 0); r.lineTo(1500, -145); r.lineTo(1500, 145); r.close(); c.drawPath(r, p); c.restore()
         c.restore()
-        who = [x["id"] for x in self.s["cast"] if x["id"] not in ("judge", "dottie")][:3]; n = len(who)
+        who = [x["id"] for x in self.s["cast"] if x["id"] not in ("judge", "dottie", "rain")][:3]; n = len(who)
         xs, s = {1: ([540], 1.1), 2: ([300, 780], 1.0), 3: ([200, 540, 880], .82)}[n]
         for j, (w, x) in enumerate(zip(who, xs)):
             up = (1 - pop((t - .08 * j) / .35)) * 700; sd = sum(map(ord, w)) % 7 + 1

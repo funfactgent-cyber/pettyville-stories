@@ -47,13 +47,12 @@ def make(cfg, story_file, stills):
         tonight, story = town.plan(os.environ.get("SLOT"), place), None
         if "chapter" in tonight:
             try:
-                story = writer.write_chapter(cfg, tonight["chapter"], history)
-            except writer.StoryError as e:
+                story = writer.chapter(cfg, tonight["chapter"])
+            except (writer.StoryError, OSError) as e:
                 print("Telling an ordinary story tonight instead:", str(e)[:200])
-        story = story or writer.write_story(cfg, history, comeback(cfg, history), town.returning(history, cast.PEOPLE),
-                                          town.hint_rules(tonight["hint"], place) if "hint" in tonight else "")
+        story = story or writer.write_story(cfg, history, comeback(cfg, history), town.returning(history, cast.PEOPLE))
         if "hint" in tonight:
-            tonight["clue"] = town.tidy_hint(story.get("hint"), place, tonight["hint"])
+            tonight["clue"] = writer.write_hint(cfg, story, tonight["hint"], place)
             print("Tonight's hint:", tonight["clue"])
     print("Story:", story["title"])
     if not story_file:

@@ -1,0 +1,264 @@
+{
+ "title": "One real sorry",
+ "premise": "The whole town has until sunrise to mean it.",
+ "mood": "tense",
+ "question": "Who do you owe a sorry?",
+ "caption": "The last chapter. Tag somebody you owe one to.",
+ "topics": [],
+ "chapter": 9,
+ "cast": [
+  {
+   "id": "me",
+   "name": "Dottie"
+  },
+  {
+   "id": "hank",
+   "name": "Hank"
+  },
+  {
+   "id": "barry",
+   "name": "Barry"
+  },
+  {
+   "id": "gpip",
+   "name": "Grown Pip"
+  }
+ ],
+ "beats": [
+  {
+   "speaker": "narrator",
+   "text": "We had until sunrise to get the pettiest town in the world to say sorry. And mean it.",
+   "scene": "clocktower",
+   "time": "night",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "nervous"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "The three of them sat around the square to watch. They looked very relaxed.",
+   "scene": "clocktower",
+   "time": "night",
+   "on_screen": [],
+   "emotions": {},
+   "empty": true,
+   "monster": "all"
+  },
+  {
+   "speaker": "hank",
+   "text": "Fine. I'm sorry you're a thief.",
+   "scene": "clocktower",
+   "time": "night",
+   "on_screen": [
+    "hank",
+    "barry"
+   ],
+   "emotions": {
+    "hank": "angry",
+    "barry": "angry"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "The clock didn't even blink.",
+   "scene": "clocktower",
+   "time": "night",
+   "on_screen": [
+    "hank",
+    "barry"
+   ],
+   "emotions": {
+    "hank": "angry",
+    "barry": "angry"
+   }
+  },
+  {
+   "speaker": "barry",
+   "text": "Hank. I kept the ladder because you'd come over to yell about it. Nobody else comes over.",
+   "scene": "clocktower",
+   "time": "night",
+   "on_screen": [
+    "barry",
+    "hank"
+   ],
+   "emotions": {
+    "barry": "sad",
+    "hank": "suspicious"
+   }
+  },
+  {
+   "speaker": "hank",
+   "text": "Oh. Barry. I'm sorry. Keep the ladder.",
+   "scene": "clocktower",
+   "time": "night",
+   "on_screen": [
+    "hank",
+    "barry"
+   ],
+   "emotions": {
+    "hank": "sad",
+    "barry": "sad"
+   },
+   "impact": true
+  },
+  {
+   "speaker": "narrator",
+   "text": "And Mister Tock lost a minute.",
+   "scene": "clocktower",
+   "time": "night",
+   "on_screen": [],
+   "emotions": {},
+   "empty": true,
+   "monster": "tock"
+  },
+  {
+   "speaker": "narrator",
+   "text": "Then it spread. Roommates. Sisters. A woman and her landlord.",
+   "scene": "street",
+   "time": "night",
+   "on_screen": [
+    "hank",
+    "barry"
+   ],
+   "emotions": {
+    "hank": "happy",
+    "barry": "happy"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "Old Murk sank to its eyes. Then its eyelids. Then bubbles.",
+   "scene": "lake",
+   "time": "night",
+   "on_screen": [],
+   "emotions": {},
+   "empty": true,
+   "monster": "murk"
+  },
+  {
+   "speaker": "narrator",
+   "text": "The Hush frayed to one thread, and somebody used it to fix a button.",
+   "scene": "street",
+   "time": "night",
+   "on_screen": [],
+   "emotions": {},
+   "empty": true,
+   "monster": "hush"
+  },
+  {
+   "speaker": "narrator",
+   "text": "But the door still held Pip by the sleeve. One sorry was missing.",
+   "scene": "clocktower",
+   "time": "evening",
+   "on_screen": [
+    "gpip",
+    "me"
+   ],
+   "emotions": {
+    "gpip": "sad",
+    "me": "sad"
+   }
+  },
+  {
+   "speaker": "me",
+   "text": "It's mine. I said you got home. I was scared, and I let you wait. I'm so sorry, Pip.",
+   "scene": "clocktower",
+   "time": "evening",
+   "on_screen": [
+    "me",
+    "gpip"
+   ],
+   "emotions": {
+    "me": "sad",
+    "gpip": "neutral"
+   }
+  },
+  {
+   "speaker": "gpip",
+   "text": "That's okay. I'm home now.",
+   "scene": "clocktower",
+   "time": "evening",
+   "on_screen": [
+    "gpip",
+    "me"
+   ],
+   "emotions": {
+    "gpip": "happy",
+    "me": "sad"
+   },
+   "impact": true
+  },
+  {
+   "speaker": "narrator",
+   "text": "The sun came up. The clock struck the right time, for the first time in ten years.",
+   "scene": "street",
+   "time": "day",
+   "on_screen": [
+    "gpip",
+    "me"
+   ],
+   "emotions": {
+    "gpip": "happy",
+    "me": "happy"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "And the whole town promised to never be petty again.",
+   "scene": "street",
+   "time": "day",
+   "on_screen": [
+    "gpip",
+    "hank",
+    "barry"
+   ],
+   "emotions": {
+    "gpip": "laughing",
+    "hank": "happy",
+    "barry": "happy"
+   }
+  },
+  {
+   "speaker": "barry",
+   "text": "Technically, it's my ladder now.",
+   "scene": "street",
+   "time": "day",
+   "on_screen": [
+    "barry",
+    "hank"
+   ],
+   "emotions": {
+    "barry": "smug",
+    "hank": "suspicious"
+   }
+  },
+  {
+   "speaker": "hank",
+   "text": "WHAT?",
+   "scene": "street",
+   "time": "day",
+   "on_screen": [
+    "hank",
+    "barry"
+   ],
+   "emotions": {
+    "hank": "angry",
+    "barry": "smug"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "Tick.",
+   "scene": "clocktower",
+   "time": "night",
+   "on_screen": [],
+   "emotions": {},
+   "empty": true,
+   "monster": "tock",
+   "hint": true
+  }
+ ]
+}
