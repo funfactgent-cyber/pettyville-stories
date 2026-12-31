@@ -12,7 +12,7 @@ class StoryError(Exception):
     pass
 
 
-def ask(prompt, models, temperature=1.0):
+def ask(prompt, models, temperature=1.0, tries=4, patience=180):
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
         raise StoryError("GEMINI_API_KEY is missing. Add it as a repository secret (see README).")
@@ -21,23 +21,29 @@ def ask(prompt, models, temperature=1.0):
                                             "responseMimeType": "application/json"}}).encode()
     last = None
     for model in models:
-        for attempt in range(4):
+        for attempt in range(tries):
+            began = time.time()
             req = urllib.request.Request(API.format(model), body,
                                          {"Content-Type": "application/json", "x-goog-api-key": key})
             try:
-                with urllib.request.urlopen(req, timeout=180) as r:
+                with urllib.request.urlopen(req, timeout=patience) as r:
                     data = json.load(r)
                 parts = data["candidates"][0]["content"]["parts"]
                 text = "".join(p.get("text", "") for p in parts if not p.get("thought"))
-                return json.loads(re.sub(r"^```(json)?|```$", "", text.strip()))
+                answer = json.loads(re.sub(r"^```(json)?|```$", "", text.strip()))
+                print(f"  writer: {model} answered in {time.time() - began:.0f}s", flush=True)
+                return answer
             except urllib.error.HTTPError as e:
                 last = f"{model}: HTTP {e.code} {e.read()[:200].decode(errors='replace')}"
+                print(f"  writer: {model} said {e.code} after {time.time() - began:.0f}s", flush=True)
                 if e.code in (429, 500, 503):
-                    time.sleep(20 * (attempt + 1))
+                    if attempt + 1 < tries:
+                        time.sleep(20 * (attempt + 1))
                     continue
                 break                       # retired model or bad key: try the next model
             except (KeyError, IndexError, ValueError, OSError) as e:
                 last = f"{model}: {e!r}"
+                print(f"  writer: {model} {type(e).__name__} after {time.time() - began:.0f}s", flush=True)
                 time.sleep(5)
     raise StoryError(f"The story writer could not get an answer. Last problem: {last}")
 
@@ -187,7 +193,7 @@ def write_hint(cfg, story, n, state):
     rules, tale = town.hint_rules(n, state), " ".join(b["text"] for b in story["beats"])
     for _ in range(2):
         try:
-            got = ask(f'{rules}\nTonight\'s story: {tale}\nReturn JSON: {{"hints": [five different ones, best first]}}', cfg["gemini_models"][:2], 1.1)
+            got = ask(f'{rules}\nTonight\'s story: {tale}\nReturn JSON: {{"hints": [five different ones, best first]}}', cfg["gemini_models"][::-1], 1.1, tries=1, patience=60)          # quick, or a spare
             for h in got.get("hints", []):
                 if town.fresh_hint(h, state) and not BLOCKED.search(str(h)):
                     return " ".join(str(h).split()).strip('"')
