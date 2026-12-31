@@ -1,122 +1,205 @@
 {
- "title": "How I cured my neighbor's fake deafness",
- "premise": "Nia uses a motion-activated singing novelty fish to stop her neighbor Helen from hoarding her misdelivered packages under the guise of poor hearing.",
- "question": "Did the disco fish go too far?",
- "caption": "Suddenly her ears are working at maximum capacity.",
+ "title": "I ruined my neighbor's weekend smoker",
+ "premise": "Hank smoked brisket into Marcus's intake vent, so Marcus remotely set his Bluetooth smoker to room temp.",
+ "question": "Was Marcus wrong to ruin the brisket?",
+ "caption": "Never boast about your passwordless Bluetooth grill to the neighbors you are smoking out.",
  "mood": "sneaky",
  "cast": [
   {
    "id": "me",
-   "name": "Nia",
-   "voice": "af_alloy",
-   "pitch": 1.03,
-   "hair": "braids",
+   "name": "Marcus",
+   "voice": "am_michael",
+   "pitch": 0.95,
+   "hair": "flat_top",
    "hair_color": "black",
-   "skin": "5",
+   "skin": "6",
    "outfit": "sweater",
-   "outfit_color": "orange",
+   "outfit_color": "yellow",
    "accessory": "none",
-   "build": "average",
-   "height": 0.96,
+   "build": "broad",
+   "height": 1.05,
    "age": "adult"
   },
   {
-   "id": "helen",
-   "name": "Helen",
-   "voice": "af_sarah",
-   "pitch": 0.95,
-   "hair": "short",
-   "hair_color": "white",
-   "skin": "2",
-   "outfit": "sweater",
+   "id": "Hank",
+   "name": "Hank",
+   "voice": "am_onyx",
+   "pitch": 0.94,
+   "hair": "bald",
+   "hair_color": "brown",
+   "skin": "1",
+   "outfit": "apron",
    "outfit_color": "red",
-   "accessory": "hearing_aid",
-   "build": "average",
-   "height": 0.94,
+   "accessory": "beard",
+   "build": "broad",
+   "height": 1.04,
    "age": "older"
+  },
+  {
+   "id": "Yuki",
+   "name": "Yuki",
+   "voice": "af_sky",
+   "pitch": 0.98,
+   "hair": "ponytail",
+   "hair_color": "black",
+   "skin": "2",
+   "outfit": "shirt",
+   "outfit_color": "grey",
+   "accessory": "none",
+   "build": "slim",
+   "height": 0.95,
+   "age": "adult"
   }
  ],
  "beats": [
   {
    "speaker": "narrator",
-   "text": "I cured my neighbor's selective deafness with a single, battery-powered novelty singing fish.",
-   "scene": "living_room",
+   "text": "I turned my neighbor's prized barbecue into rubber using my smart watch.",
+   "scene": "street",
    "time": "day",
    "on_screen": [
-    "me"
+    "me",
+    "Hank"
    ],
    "emotions": {
-    "me": "smug"
+    "me": "smug",
+    "Hank": "shocked"
    },
    "impact": false,
    "insert": null
   },
   {
    "speaker": "narrator",
-   "text": "Helen lived in 2B and scooped up every delivery dropped in our shared entrance hallway.",
-   "scene": "hallway",
+   "text": "Every Saturday, Hank parked his smoker right in front of our air intake.",
+   "scene": "living_room",
    "time": "day",
    "on_screen": [
     "me",
-    "helen"
+    "Yuki"
    ],
    "emotions": {
-    "me": "suspicious",
-    "helen": "neutral"
+    "me": "neutral",
+    "Yuki": "angry"
+   },
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "Yuki",
+   "text": "Marcus, our living room smells like thick charcoal smoke again.",
+   "scene": "living_room",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "Yuki"
+   ],
+   "emotions": {
+    "me": "sad",
+    "Yuki": "angry"
+   },
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "I went outside and politely asked Hank to move it five feet down.",
+   "scene": "street",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "Hank"
+   ],
+   "emotions": {
+    "me": "neutral",
+    "Hank": "neutral"
+   },
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "Hank",
+   "text": "The curb has the best breeze in the zip code, Marcus. Barbecue physics.",
+   "scene": "street",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "Hank"
+   ],
+   "emotions": {
+    "me": "neutral",
+    "Hank": "smug"
    },
    "impact": false,
    "insert": null
   },
   {
    "speaker": "me",
-   "text": "Helen, the courier dropped my new sneakers outside your door. May I please have them?",
-   "scene": "hallway",
+   "text": "The smoke goes straight into our bedroom intake vent, Hank.",
+   "scene": "street",
    "time": "day",
    "on_screen": [
     "me",
-    "helen"
-   ],
-   "emotions": {
-    "me": "neutral",
-    "helen": "neutral"
-   },
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "helen",
-   "text": "What's that, dear? You'll have to speak louder! My poor ears are practically useless today!",
-   "scene": "hallway",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "helen"
+    "Hank"
    ],
    "emotions": {
     "me": "angry",
-    "helen": "happy"
+    "Hank": "smug"
    },
    "impact": false,
    "insert": null
   },
   {
-   "speaker": "narrator",
-   "text": "She always locked my parcels away for days, claiming it was innocent elderly safekeeping.",
-   "scene": "bedroom",
+   "speaker": "Hank",
+   "text": "It is a public street, son. Close your blinds and enjoy the aroma.",
+   "scene": "street",
    "time": "day",
    "on_screen": [
-    "me"
+    "me",
+    "Hank"
    ],
    "emotions": {
-    "me": "angry"
+    "me": "angry",
+    "Hank": "smug"
    },
    "impact": false,
    "insert": null
   },
   {
    "speaker": "narrator",
-   "text": "She even taped patronizing notes to my door instructing me to stop knocking.",
-   "scene": "bedroom",
+   "text": "Hank loud-talked about his brand new wireless Bluetooth smoker while walking away.",
+   "scene": "living_room",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "Yuki"
+   ],
+   "emotions": {
+    "me": "suspicious",
+    "Yuki": "angry"
+   },
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "Yuki",
+   "text": "He is monitoring a fire from his couch while our curtains turn grey?",
+   "scene": "living_room",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "Yuki"
+   ],
+   "emotions": {
+    "me": "suspicious",
+    "Yuki": "angry"
+   },
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "In the kitchen, my smart watch detected an unencrypted Bluetooth signal.",
+   "scene": "kitchen",
    "time": "day",
    "on_screen": [
     "me"
@@ -126,19 +209,19 @@
    },
    "impact": false,
    "insert": {
-    "kind": "note",
-    "from": "",
-    "heading": "Notice from 2B",
+    "kind": "phone",
+    "from": "Bluetooth",
+    "heading": "",
     "lines": [
-     "Package secured inside.",
-     "Do not yell, ears resting."
+     "SmokeMaster 9000",
+     "Pairing... Connected!"
     ]
    }
   },
   {
    "speaker": "narrator",
-   "text": "So I ordered a motion-activated singing rubber trout and asked the seller to switch it on.",
-   "scene": "living_room",
+   "text": "Hank forgot to set a password on his grill gauge.",
+   "scene": "kitchen",
    "time": "day",
    "on_screen": [
     "me"
@@ -151,128 +234,127 @@
   },
   {
    "speaker": "narrator",
-   "text": "Helen spotted the box on the front porch and immediately hauled it inside.",
-   "scene": "street",
+   "text": "I dropped his cooking temp down to seventy degrees.",
+   "scene": "kitchen",
    "time": "day",
    "on_screen": [
-    "helen"
+    "me"
    ],
    "emotions": {
-    "helen": "happy"
+    "me": "smug"
+   },
+   "impact": false,
+   "insert": {
+    "kind": "phone",
+    "from": "Grill App",
+    "heading": "",
+    "lines": [
+     "Target Temp: 225 F",
+     "New Target: 75 F (Rest)"
+    ]
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "For eight hours, his prime beef rested gently in the lukewarm shade.",
+   "scene": "kitchen",
+   "time": "day",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "happy"
    },
    "impact": false,
    "insert": null
   },
   {
    "speaker": "narrator",
-   "text": "The moment she crossed her threshold, deafening synthesized disco music blasted straight through the wall.",
-   "scene": "living_room",
-   "time": "day",
+   "text": "At six, the entire block gathered outside for Hank's grand feast.",
+   "scene": "street",
+   "time": "evening",
    "on_screen": [
-    "me"
+    "me",
+    "Hank",
+    "Yuki"
    ],
    "emotions": {
-    "me": "laughing"
+    "me": "neutral",
+    "Hank": "happy",
+    "Yuki": "neutral"
+   },
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "Hank",
+   "text": "Behold, neighbors! Twelve hours of pure pitmaster magic!",
+   "scene": "street",
+   "time": "evening",
+   "on_screen": [
+    "me",
+    "Hank"
+   ],
+   "emotions": {
+    "me": "neutral",
+    "Hank": "happy"
+   },
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "Hank sliced down, and his knife bounced right off the cold raw meat.",
+   "scene": "street",
+   "time": "evening",
+   "on_screen": [
+    "me",
+    "Hank",
+    "Yuki"
+   ],
+   "emotions": {
+    "me": "smug",
+    "Hank": "shocked",
+    "Yuki": "laughing"
    },
    "impact": true,
    "insert": null
   },
   {
-   "speaker": "narrator",
-   "text": "For forty-five glorious minutes, seventy decibels of electronic funk shook my living room floorboards.",
-   "scene": "living_room",
-   "time": "day",
-   "on_screen": [
-    "me"
-   ],
-   "emotions": {
-    "me": "smug"
-   },
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "narrator",
-   "text": "I finally opened my door to find Helen thrusting the vibrating parcel toward me.",
-   "scene": "hallway",
-   "time": "day",
+   "speaker": "Hank",
+   "text": "What happened? My app says it has been cooking all day!",
+   "scene": "street",
+   "time": "evening",
    "on_screen": [
     "me",
-    "helen"
+    "Hank"
    ],
    "emotions": {
     "me": "smug",
-    "helen": "angry"
-   },
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "helen",
-   "text": "Take it! Porch pirates steal packages, but this screaming box is pure acoustic torture!",
-   "scene": "hallway",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "helen"
-   ],
-   "emotions": {
-    "me": "neutral",
-    "helen": "angry"
+    "Hank": "shocked"
    },
    "impact": false,
    "insert": null
   },
   {
    "speaker": "me",
-   "text": "Pardon, Helen? I thought you couldn't hear high frequencies on weekdays.",
-   "scene": "hallway",
-   "time": "day",
+   "text": "Must be that public curb cross-breeze, Hank. Barbecue physics.",
+   "scene": "street",
+   "time": "evening",
    "on_screen": [
     "me",
-    "helen"
+    "Hank"
    ],
    "emotions": {
     "me": "smug",
-    "helen": "shocked"
-   },
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "helen",
-   "text": "I can hear synthesized bass rattling my dentures, you clever little menace!",
-   "scene": "hallway",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "helen"
-   ],
-   "emotions": {
-    "me": "laughing",
-    "helen": "angry"
-   },
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "me",
-   "text": "Wonderful news. It seems your selective hearing is completely cured.",
-   "scene": "hallway",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "helen"
-   ],
-   "emotions": {
-    "me": "smug",
-    "helen": "angry"
+    "Hank": "angry"
    },
    "impact": false,
    "insert": null
   }
  ],
  "topics": [
-  "neighbor"
+  "neighbor",
+  "food"
  ]
 }

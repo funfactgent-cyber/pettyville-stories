@@ -73,5 +73,15 @@
    "Nia",
    "Helen"
   ]
+ },
+ {
+  "date": "2026-12-31",
+  "title": "I ruined my neighbor's weekend smoker",
+  "premise": "Hank smoked brisket into Marcus's intake vent, so Marcus remotely set his Bluetooth smoker to room temp.",
+  "cast": [
+   "Marcus",
+   "Hank",
+   "Yuki"
+  ]
  }
 ]
