@@ -1,6 +1,7 @@
 """Narration (Kokoro, runs offline), original generated music and sound effects."""
 import os, re, urllib.request, wave
 import numpy as np
+from . import voices
 from .options import VOICES
 
 SR = 24000
@@ -41,7 +42,7 @@ def word_times(text, start, dur):
 def narrate(story, cfg):
     """Returns the speech track and the beats with start, end and word timings added."""
     kokoro = load_voice()
-    voice = {c["id"]: VOICES[c["voice"]] for c in story["cast"]}
+    voice = {c["id"]: voices.style(kokoro, c["voice"]) if c["voice"] in voices.POOL else VOICES[c["voice"]] for c in story["cast"]}
     voice["narrator"] = voice["me"]
     pitch = {c["id"]: c.get("pitch", 1.0) for c in story["cast"]}
     pitch["narrator"] = pitch["me"]
@@ -49,7 +50,7 @@ def narrate(story, cfg):
     for i, b in enumerate(story["beats"]):
         v, p = voice[b["speaker"]], pitch[b["speaker"]]
         a, sr = kokoro.create(b["text"], voice=v, speed=cfg["voice_speed"] / p,
-                              lang="en-gb" if v[0] == "b" else "en-us")
+                              lang="en-gb" if isinstance(v, str) and v[0] == "b" else "en-us")
         assert sr == SR
         a = trim(np.asarray(a, np.float32))
         if p != 1:                                                         # people who share a voice still sound different

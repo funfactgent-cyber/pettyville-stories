@@ -37,16 +37,18 @@ def comeback(cfg, history):
 
 def recipe(story, seconds=None):
     """The ingredients of a story, for working out later what the popular ones have in common."""
+    from storybot.cast import PEOPLE
     told = [b for b in story["beats"] if not (b.get("outro") or b.get("court") or b.get("hint"))]
     return {"hook": told[0]["text"], "premise": story["premise"], "question": story["question"], "topics": story.get("topics", []),
             "mood": story["mood"], "petty": story.get("petty"), "case": story.get("case"), "chapter": story.get("chapter"),
             "hint": story.get("clue") or story.get("small"), "returning": (story.get("returning") or {}).get("name"),
+            "voices": {c["name"]: c["voice"] for c in story["cast"] if c["name"] in PEOPLE},
             "places": sorted({b["scene"] for b in told}), "beats": len(told), "words": sum(len(b["text"].split()) for b in told),
             "dialogue": round(sum(b["speaker"] != "narrator" for b in told) / len(told), 2), "last_line": told[-1]["text"], "seconds": seconds}
 
 
 def make(cfg, story_file, stills):
-    from storybot import cast, hashtags, sound, town, video, writer
+    from storybot import cast, hashtags, sound, town, video, voices, writer
     os.makedirs("out", exist_ok=True)
     history = load(HISTORY)
     place = town.load()
@@ -77,6 +79,9 @@ def make(cfg, story_file, stills):
         story["small"] = tonight["small"]
         print("Hidden in the background:", story["small"])
     town.ending(story, cfg, place, tonight.get("clue"), tonight.get("soon"))
+    tired = [n for t, v in list(load(VIDEOS).items())[-3:] if t != story["title"] for n in v.get("voices", {}).values()]
+    voices.draw(story["cast"], seed, tired)
+    print("Voices:", ", ".join(f"{c['name']}: {c['voice']}" for c in story["cast"]))
     speech, beats = sound.narrate(story, cfg)
     want = cfg.get("min_seconds", 0)
     if beats[-1]["end"] < want and not (story_file and stills):   # a touch slower rather than a few seconds short

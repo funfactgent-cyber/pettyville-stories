@@ -65,3 +65,7 @@ Every story shares one town (`storybot/town.py`): someone from an earlier story 
 asks for a verdict, a man in a yellow raincoat hides in one scene, and there is a hint about the secret: subtle (hidden in the background) at 2:15 pm and 7:15 pm, slightly bigger (Dottie) at 9:15 am. On Sunday evenings the
 video is a chapter of the secret instead, from `stories/chapter-1.json` to `chapter-10.json`. `state/town.json` keeps the place.
 Set `court = false` in `settings.toml` to drop the judge.
+
+## Voices
+
+Every video draws random voices from the 20 in `storybot/voices.py`. To drop one, delete its line.
