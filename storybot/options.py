@@ -1,6 +1,7 @@
 """The fixed menu the writer picks from. Anything outside it is replaced by a safe default."""
 SCENES = ["office", "kitchen", "living_room", "restaurant", "wedding", "street",
           "classroom", "store", "bedroom", "backyard", "hallway"]
+LORE_SCENES = SCENES + ["archive", "court", "lake", "clocktower"]        # only the town's own episodes use these
 TIMES = ["day", "evening", "night"]
 EMOTIONS = ["neutral", "happy", "smug", "angry", "shocked", "sad", "nervous", "laughing", "suspicious"]
 HAIR = ["short", "long", "bun", "curly", "ponytail", "bob", "spiky", "slick", "balding", "bald",
@@ -14,7 +15,7 @@ OUTFIT_COLORS = {"red": "#E5484D", "orange": "#F58A3C", "yellow": "#F7C843", "gr
                  "teal": "#22A3A6", "blue": "#3E7BDB", "purple": "#8A5BD1", "pink": "#EE7FA8",
                  "navy": "#34426F", "grey": "#7F8596"}
 ACCESSORIES = ["none", "glasses", "mustache", "beard", "pearls", "earrings", "cap", "sunglasses", "freckles",
-               "headphones", "bowtie", "beanie", "goatee", "hearing_aid"]
+               "headphones", "bowtie", "beanie", "goatee", "hearing_aid", "officer"]
 VOICES = {"warm_woman": "af_heart", "bright_woman": "af_bella", "calm_woman": "af_sarah",
           "british_woman": "bf_emma", "young_man": "am_puck", "steady_man": "am_michael",
           "gruff_man": "am_fenrir", "older_man": "bm_george", "british_man": "bm_lewis"}

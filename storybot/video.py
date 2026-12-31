@@ -1,7 +1,7 @@
 """Turns a narrated story into a 1080x1920 video."""
 import math, os, random, subprocess
 import skia
-from . import places
+from . import monsters, places, town
 from .people import INK, fill, line, person, rgb, shape
 from .options import OUTFIT_COLORS
 
@@ -65,10 +65,31 @@ class Film:
         for i, b in enumerate(beats):
             n = len(b["on_screen"])
             close = b["speaker"] != "narrator" and n > 1 and prev == (b["scene"], tuple(b["on_screen"])) and rnd.random() < .75
-            self.shots.append("insert" if b["insert"] else "close" if close or (b["impact"] and b["speaker"] != "narrator") else "wide")
+            self.shots.append("insert" if b["insert"] else "wide" if b.get("monster") or b.get("coat") else "close" if close or (b["impact"] and b["speaker"] != "narrator") else "wide")
             prev = (b["scene"], tuple(b["on_screen"]))
-        self.finale = len(beats) - (2 if beats[-1].get("outro") else 1)
+        self.finale = next((k for k, b in enumerate(beats) if b.get("court")), len(beats) - (2 if beats[-1].get("outro") else 1))
         self.accent = rnd.choice(["#F7C843", "#FF7A59", "#5FD3BC", "#FF8FB8"])
+        self.told = sum(1 for b in beats if not (b.get("outro") or b.get("court") or b.get("hint")))      # beats of the story itself
+        self.meter = self.climb() if story.get("petty") else None
+        hide = [k for k in range(2, self.told) if self.shots[k] == "wide" and len(beats[k]["on_screen"]) < 3 and not beats[k]["impact"]]
+        self.lurk = rnd.choice(hide) if hide and story.get("petty") else None
+        self.seen = None                                     # a resident viewers met in an earlier video
+        back = story.get("returning")
+        who = back and next((c["id"] for c in story["cast"] if c["name"] == back["name"]), None)
+        if who:
+            k = next((k for k in range(self.told) if beats[k]["start"] > 2.6 and self.shots[k] == "wide" and who in beats[k]["on_screen"]), None)
+            if k is not None:
+                self.seen = (beats[k]["start"] + .15, back)
+
+    def climb(self):
+        """How full the Petty Meter is after each beat: it creeps, then jumps at the big moments."""
+        n, step = self.told, []
+        for k in range(n):
+            step.append(.5 + k / n + (3 if self.beats[k]["impact"] and k else 0))
+        total, run, out = sum(step[1:]) or 1, 0, [.1]
+        for s in step[1:]:
+            run += s; out.append(.1 + .9 * run / total)
+        return [x * self.s["petty"] for x in out]
 
     def back(self, b):
         k = (b["scene"], b["time"])
@@ -92,21 +113,96 @@ class Film:
             c.translate((1 - ease(local / .22)) * W * .5, 0)
         z = 1.08 + .02 * min(local, 4) + (.05 * (1 - ease(local / .25)) if not moved else 0) + (.22 if shot == "close" else 0)
         c.save(); c.translate(W / 2, 800); c.scale(z, z); c.translate(-W / 2, -800)
-        c.drawImageRect(self.back(b), skia.Rect.MakeWH(W, H), skia.SamplingOptions(skia.FilterMode.kLinear)); c.restore()
+        c.drawImageRect(self.back(b), skia.Rect.MakeWH(W, H), skia.SamplingOptions(skia.FilterMode.kLinear))
+        if i == self.lurk:
+            self.lurker(c, b, t)
+        if b.get("monster"):
+            d = fill(rgb("#0D0A1C")); d.setAlphaf(.45); c.drawRect(skia.Rect.MakeWH(W, H), d); monsters.draw(c, b["monster"], t, local, b.get("hint"))
+            if b["scene"] == "lake":
+                c.drawRect(skia.Rect.MakeLTRB(-100, 1290, W + 100, H + 100), fill(rgb("#1B2E4A")))
+                for k in range(9):
+                    x = k * 150 - 60 + 30 * math.sin(t * 1.5 + k); c.drawLine(x, 1290 + 40 * (k % 3), x + 130, 1290 + 40 * (k % 3), line(rgb("#5E86B0"), 9))
+        c.restore()
         if moved and prev:
             c.drawImageRect(self.back(b), skia.Rect.MakeLTRB(-W, 0, 0, H), skia.SamplingOptions(skia.FilterMode.kLinear))
-        if b["impact"]:
+        if b["impact"] and b["on_screen"] and not b.get("monster"):
             self.rays(c, t, b)
         if shot == "insert":
             self.insert(c, b, local)
         else:
             self.people(c, b, shot, t, local, f, prev, moved)
+        if b.get("coat"):
+            monsters.raincoat(c, 540, 1500, 1.15, t, True)
+        if b.get("court"):
+            self.bench(c, local)
         c.restore()
+        if self.meter:
+            self.gauge(c, t, i, local)
+        if self.seen and 0 < t - self.seen[0] < 2.6:
+            self.remember(c, t - self.seen[0])
         self.captions(c, b, t)
         if t < 3.0:
             self.title(c, t)
-        if i == self.finale and t > b["speech_end"] + .25:
-            self.outro(c, t - b["speech_end"] - .25)
+        begin = b["start"] + .35 if b.get("court") else b["speech_end"] + .25
+        if i == self.finale and t > begin:
+            self.outro(c, t - begin)
+
+    def lurker(self, c, b, t):
+        """The man in the yellow raincoat, once in every story. Nobody mentions him."""
+        glass = {"office": (90, 240, 450, 640), "kitchen": (450, 220, 640, 520), "living_room": (730, 240, 980, 620), "bedroom": (620, 240, 960, 640)}.get(b["scene"])
+        c.save()
+        if glass:
+            c.clipRect(skia.Rect.MakeLTRB(*glass)); s = .42 if b["scene"] != "kitchen" else .34; monsters.raincoat(c, (glass[0] + glass[2]) / 2 + 40 * s, glass[1] + 90 + 850 * s, s, t)
+        else:
+            monsters.raincoat(c, 540 if len(b["on_screen"]) == 2 else 880, 1185, .5, t)
+        c.restore()
+
+    def gauge(self, c, t, i, local):
+        """The Petty Meter, on the left where no app puts buttons."""
+        if i >= self.told and not self.beats[i].get("court"):
+            return
+        now = self.meter[min(i, self.told - 1)]; was = self.meter[i - 1] if 0 < i < self.told else now
+        v = was + (now - was) * ease(local / .6); top, low, x = 610, 1130, 62
+        heat = "#5FD3BC" if v < 25 else "#F7C843" if v < 50 else "#FF9A3C" if v < 75 else "#E5484D"
+        shake = math.sin(t * 60) * 4 if now - was > 9 and local < .6 else 0
+        c.save(); c.translate(shake, 0)
+        p = skia.Path(); p.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(x - 25, top, x + 25, low + 20), 25, 25)); shape(c, p, rgb("#FFFDF8"))
+        c.save(); c.clipPath(p, True); c.drawRect(skia.Rect.MakeLTRB(x - 25, low - (low - top - 14) * v / 100, x + 25, low + 30), fill(rgb(heat))); c.restore(); c.drawPath(p, line(INK, 9))
+        for q in (25, 50, 75):
+            y = low - (low - top - 14) * q / 100; c.drawLine(x - 25, y, x - 6, y, line(INK, 6))
+        b = skia.Path(); b.addCircle(x, low + 34, 47); shape(c, b, rgb(heat)); f = skia.Font(BLACK, 44); n = str(round(v)); c.drawString(n, x - f.measureText(n) / 2, low + 50, f, fill(INK))
+        f = skia.Font(BLACK, 27)
+        for k, w in enumerate(("PETTY", "METER")):
+            c.drawString(w, 16, top - 46 + k * 29, f, line(INK, 11)); c.drawString(w, 16, top - 46 + k * 29, f, fill(rgb("#FFFFFF")))
+        if i < self.told and town.level(now) != town.level(was) and local < 1.7 and i:
+            k = pop(local / .25) if local < 1.4 else 1 - (local - 1.4) / .3; w = town.level(now) + "!"; f = skia.Font(BLACK, 46); wide = f.measureText(w) + 50
+            c.translate(18, top - 145); c.scale(max(k, .01), max(k, .01))
+            p = skia.Path(); p.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(0, -42, wide, 42), 20, 20)); shape(c, p, rgb(heat)); c.drawString(w, 25, 17, f, fill(INK))
+        c.restore()
+
+    def remember(self, c, t):
+        """A small card for someone viewers have met before."""
+        back = self.seen[1]; k = pop(t / .3) if t < 2.3 else 1 - (t - 2.3) / .3
+        f = skia.Font(BLACK, 46); a = f"{back['name']} is back!"; g, rows = fit(f"From: {back['title']}", COMIC, 42, 760, 2)
+        wide = max([f.measureText(a)] + [g.measureText(r) for r in rows]) + 80; tall = 104 + len(rows) * 50
+        c.save(); c.translate(W / 2, 300); c.rotate(1.5); c.scale(max(k, .01), max(k, .01))
+        p = skia.Path(); p.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(-wide / 2, -tall / 2, wide / 2, tall / 2), 22, 22)); shape(c, p, rgb("#FFFDF8"))
+        c.drawString(a, -f.measureText(a) / 2, -tall / 2 + 62, f, fill(rgb("#C93A3F")))
+        for j, r in enumerate(rows):
+            c.drawString(r, -g.measureText(r) / 2, -tall / 2 + 114 + j * 50, g, fill(INK))
+        c.restore()
+
+    def bench(self, c, local):
+        """The judge's bench, the gavel and tonight's score."""
+        p = skia.Path(); p.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(-60, 1215, W + 60, H + 60), 20, 20)); shape(c, p, rgb("#6B3F2A"))
+        p = skia.Path(); p.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(-60, 1190, W + 60, 1250), 14, 14)); shape(c, p, rgb("#94613F"))
+        x = local + .5; a = -52 * abs(math.sin(min(x, .48) / .24 * math.pi)) if x < .48 else 0
+        c.save(); c.translate(1010, 1170); c.rotate(-a)
+        h = skia.Path(); h.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(-190, -14, 0, 12), 10, 10)); shape(c, h, rgb("#C98A4B"))
+        h = skia.Path(); h.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(-250, -52, -170, 44), 14, 14)); shape(c, h, rgb("#C98A4B")); c.restore()
+        s = town.level(self.s["petty"]); f, _ = fit(f"{self.s['petty']}/100  {s}", BLACK, 56, 800, 1); w = f"{self.s['petty']}/100  {s}"; wide = f.measureText(w) + 70
+        k = max(.01, pop((local - .6) / .3)); c.save(); c.translate(W / 2, 1655); c.scale(k, k)
+        p = skia.Path(); p.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(-wide / 2, -52, wide / 2, 52), 22, 22)); shape(c, p, rgb("#F7C843")); c.drawString(w, -wide / 2 + 35, 20, f, fill(INK)); c.restore()
 
     def rays(self, c, t, b):
         who = b["speaker"] if b["speaker"] in self.cast else b["on_screen"][0]
@@ -118,12 +214,18 @@ class Film:
 
     def people(self, c, b, shot, t, local, f, prev, moved):
         on = b["on_screen"]
+        if not on:
+            return
         if shot == "close":
             who = b["speaker"]
             spots = [(who, W / 2, 1130, 1.5)]
         else:
             n = len(on)
             xs, s, y = {1: ([540], 1.22, 1130), 2: ([292, 788], 1.02, 1060), 3: ([196, 540, 884], .8, 1040)}[n]
+            if b.get("court"):
+                xs, s, y = [540], 1.0, 1215
+            elif b.get("monster"):                 # small in front of something big
+                xs, s, y = {1: [230 if b["monster"] == "all" else 540], 2: [240, 840], 3: [200, 540, 880]}[n], .72, 1270
             spots = [(w, x, y, s) for w, x in zip(on, xs)]
         order = sorted(spots, key=lambda q: q[0] == b["speaker"])
         for who, x, y, s in order:
@@ -137,10 +239,12 @@ class Film:
                 target = next((q[1] for q in spots if q[0] == b["speaker"]), W / 2)
                 look = 0.0 if target == x and b["speaker"] == "narrator" else max(-1, min(1, (target - x) / 300)) or (.6 if x < W / 2 else -.6)
             new = moved or prev is None or who not in prev["on_screen"]
+            if self.cast[who].get("height", 1) < .8:         # keep a child's face above the captions
+                y -= 300 if b.get("monster") else 230 if len(spots) == 1 else 60
             up = (1 - pop(local / .32)) * 420 if new and shot != "close" else 0
             k = s * (1.05 if talk and len(spots) > 1 else 1)
             c.save(); c.translate(x, y + up); c.scale(k, k * (1 + .015 * m))
-            person(c, self.cast[who], b["emotions"].get(who, "neutral"), m, blink, t, look, sd); c.restore()
+            person(c, self.cast[who], b["emotions"].get(who, "neutral"), m, blink, t, look, sd, b.get("poses", {}).get(who), local); c.restore()
 
     def insert(self, c, b, local):
         d = fill(rgb("#24123A")); d.setAlphaf(.45); c.drawRect(skia.Rect.MakeWH(W, H), d)
@@ -225,7 +329,7 @@ class Film:
         for k in range(16):
             c.save(); c.rotate(k * 22.5); r = skia.Path(); r.moveTo(0, 0); r.lineTo(1500, -145); r.lineTo(1500, 145); r.close(); c.drawPath(r, p); c.restore()
         c.restore()
-        who = [x["id"] for x in self.s["cast"]][:3]; n = len(who)
+        who = [x["id"] for x in self.s["cast"] if x["id"] not in ("judge", "dottie")][:3]; n = len(who)
         xs, s = {1: ([540], 1.1), 2: ([300, 780], 1.0), 3: ([200, 540, 880], .82)}[n]
         for j, (w, x) in enumerate(zip(who, xs)):
             up = (1 - pop((t - .08 * j) / .35)) * 700; sd = sum(map(ord, w)) % 7 + 1

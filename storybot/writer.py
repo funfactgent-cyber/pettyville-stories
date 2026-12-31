@@ -1,7 +1,7 @@
 """Writes one original story as JSON: pitch ideas, write the best one, then edit it critically."""
 import json, os, re, time, urllib.error, urllib.request
 from difflib import SequenceMatcher
-from . import options as O
+from . import options as O, town
 from .cast import PEOPLE, draw_names
 from .hashtags import TOPICS, topics
 
@@ -59,6 +59,8 @@ SHAPE = """{
  "question": "makes viewers pick a side in this exact story, under 40 characters",
  "caption": "one funny sentence for the post, no hashtags",
  "topics": ["the 1 or 2 that best describe what the story is about"],
+ "petty": "a whole number 20 to 99, how petty the payback was, honest and varied",
+ "case": "a funny 2 to 5 word name for this story as a court case, such as the singing fish or the birthday cones",
  "cast": [{"id":"me","name":"a name from the people list"},{"id":"boss","name":"another name from the list"}],
  "beats": [{"speaker":"narrator or a cast id","text":"...","scene":"...","time":"...",
             "on_screen":["me","boss"],"emotions":{"me":"smug","boss":"angry"},
@@ -69,13 +71,17 @@ insert, when used, is {"kind":"phone","from":"Name","lines":["short text","short
 or {"kind":"note","heading":"...","lines":["...","..."]}."""
 
 
-def write_story(cfg, history, star=None):
+def write_story(cfg, history, star=None, back=None):
     recent = "\n".join(f"- {h['title']}: {h.get('premise', '')}" for h in history[-150:]) or "(none yet)"
     models = cfg["gemini_models"]
+    star = star or back
     names = draw_names(history, star=star and star["name"])
     people = "\n".join(f"- {n}: {PEOPLE[n]['trait']}" + (" (older)" if PEOPLE[n]["age"] == "older" else "") for n in names)
+    met = {n: h["title"] for h in history[-60:] for n in h.get("cast", [])}
+    known = [f'{n} was in "{met[n]}"' for n in names if n in met]
+    people += f"\n{town.PLACES}\nThey are neighbours in one town and know each other. Already seen by viewers: {'; '.join(known) or 'nobody yet'}."
     if star:
-        people += (f"\n{star['name']} is a viewer favourite making a comeback and must be a main character. "
+        people += (f"\n{star['name']} is making a comeback and must be a main character. "
                    f"Last seen in {star['last'] or 'an earlier story'}. Tell a brand new story with a different situation and "
                    "payback. At most one short nod to the past, and it must make sense to someone who never saw it.")
     ideas = ask(f"""You are head writer for a short animated comedy-drama channel.
@@ -156,9 +162,13 @@ SCRIPT: {json.dumps(draft)}""", models, 0.7)
             weak.append(("hook", "the first beat is too long, keep it to 16 words"))
         if star and star["name"] not in [c["name"] for c in story["cast"]]:
             weak.append(("cast", f"{star['name']} must be in the cast"))
+        if not story["petty"] or not story["case"]:
+            weak.append(("petty or case", "fill in both the petty number and the court case name"))
         if weak:
             problem, draft = "; ".join(f"{k} is too weak: {fix}" for k, fix in weak), final
             continue
+        if star and star.get("title"):
+            story["returning"] = {"name": star["name"], "title": star["title"]}
         return story
     raise StoryError(f"No story was good enough this time, so this video was skipped. Last issue: {problem}")
 
@@ -171,7 +181,54 @@ def pick(value, allowed, default):
     return value if value in allowed else default
 
 
-def clean(s, cfg, history=()):
+def write_chapter(cfg, n, history):
+    """One full episode of the town's secret. The first is written by hand; the rest follow the outline in town.py."""
+    title, outline = town.CHAPTERS[n]
+    path = f"stories/chapter-{n + 1}.json"
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            return {**clean(json.load(f), {**cfg, "min_words": 60, "max_words": 260}, lore=True), "chapter": n}
+    who = "\n".join(f"- {x['name']}" for x in town.SPECIAL.values() if x["name"] != "Judge Crumb") + "\n" + "\n".join(f"- {x}: {p['trait']}" for x, p in PEOPLE.items())
+    told = "\n".join(f"{k + 1}. {t}" for k, (t, _) in enumerate(town.CHAPTERS[:n]))
+    base = f"""{town.CANON}
+Chapters viewers have already seen:
+{told}
+Write chapter {n + 1}, "{title}": {outline}
+Everything it reveals must come from that outline. Do not give away later parts of the secret.
+Cast, 2 to 4 people by exact name; one has id "me" and narrates (Dottie unless the outline says otherwise):
+{who}
+Return one vertical video script in this JSON shape:
+{SHAPE}
+A beat may also have "monster": "murk", "tock", "hush" or "all" (it looms behind the people), "hint": true (only its shadow and
+eyes), "empty": true (nobody on screen), "coat": true with empty (the man in the yellow raincoat).
+{_menu().replace(str(O.SCENES), str(O.LORE_SCENES))}
+Rules:
+- 165 to 215 spoken words, 16 to 21 beats, each under 22 words. Mood is tense.
+- The first beat is a hook of 16 words at most that makes sense to someone who never saw the channel.
+- Spooky campfire tone with a few dry jokes. Suspense, never gore. Pip is never hurt, frightened for long, or described
+  suffering; nobody dies; no weapons, no violence, no human kidnapper, nothing that resembles a real missing child case.
+- At least a third is spoken dialogue. The last line is a chilling or moving turn that makes people want the next chapter.
+- All names, monsters and places are original. Never mention monsters from games, films or the internet."""
+    draft, problem = ask("You write eerie, warm, original short-form mysteries.\n" + base, cfg["gemini_models"], 1.0), ""
+    for _ in range(4):
+        final = ask(f"""You are a ruthless script editor. Return the full improved JSON in the same shape, plus "quality" 1-10, honest,
+and "unsafe" (true if it breaks a rule). {('Must fix: ' + problem) if problem else ''}
+{base}
+SCRIPT: {json.dumps(draft)}""", cfg["gemini_models"], .7)
+        draft = final
+        try:
+            story = clean(final, {**cfg, "min_words": 150, "max_words": 215}, history, lore=True)
+        except StoryError as e:
+            problem = str(e)
+            continue
+        if final.get("unsafe") is True or float(final.get("quality") or 0) < 7:
+            problem = "it breaks a rule or is not gripping enough"
+            continue
+        return {**story, "title": title, "chapter": n}
+    raise StoryError(f"The chapter was not good enough this time. Last issue: {problem}")
+
+
+def clean(s, cfg, history=(), lore=False):
     """Check the script and force every visual choice onto the menu."""
     if not isinstance(s, dict) or not isinstance(s.get("beats"), list) or not isinstance(s.get("cast"), list):
         raise StoryError("the script is missing its cast or beats")
@@ -180,8 +237,16 @@ def clean(s, cfg, history=()):
            "caption": str(s.get("caption", "")).strip()[:300], "mood": pick(s.get("mood"), O.MOODS, "sneaky")}
     if not out["title"]:
         raise StoryError("the title is missing")
+    try:
+        out["petty"] = min(99, max(15, int(float(s.get("petty")))))
+    except (TypeError, ValueError):
+        out["petty"] = None
+    out["case"] = re.sub(r"[^\w' -]", "", str(s.get("case") or "")).strip()[:32]
+    if isinstance(s.get("returning"), dict):
+        out["returning"] = s["returning"]
     cast, voices = [], set()
-    known = {n.lower(): p for n, p in PEOPLE.items()}
+    known = {n.lower(): p for n, p in {**PEOPLE, **(town.SPECIAL if lore else {})}.items()}
+    scenes = O.LORE_SCENES if lore else O.SCENES
     for i, c in enumerate(s["cast"][:4]):
         p = known.get(str(c.get("name", "")).strip().lower())
         if p and p["name"] in [x["name"] for x in cast]:
@@ -210,8 +275,13 @@ def clean(s, cfg, history=()):
         if not text:
             continue
         sp = b.get("speaker") if b.get("speaker") in ids else "narrator"
-        scene, when = pick(b.get("scene"), O.SCENES, scene), pick(b.get("time"), O.TIMES, when)
+        scene, when = pick(b.get("scene"), scenes, scene), pick(b.get("time"), O.TIMES, when)
         on = [x for x in dict.fromkeys(b.get("on_screen") or []) if x in ids][:3] or ["me"]
+        extra = {}
+        if lore:
+            extra = {k: b[k] for k in ("monster",) if b.get(k) in ("murk", "tock", "hush", "all")} | {k: True for k in ("hint", "coat") if b.get(k) is True}
+            if b.get("empty") is True and sp == "narrator":
+                on = []
         if sp != "narrator" and sp not in on:
             on = (on[:2] + [sp])
         emo = b.get("emotions") if isinstance(b.get("emotions"), dict) else {}
@@ -223,7 +293,7 @@ def clean(s, cfg, history=()):
             ins = None
         beats.append({"speaker": sp, "text": text, "scene": scene, "time": when, "on_screen": on,
                       "emotions": {x: pick(emo.get(x), O.EMOTIONS, "neutral") for x in on},
-                      "impact": b.get("impact") is True, "insert": ins})
+                      "poses": {k: v for k, v in (b.get("poses") or {}).items() if k in on}, "impact": b.get("impact") is True, "insert": ins, **extra})
     words = sum(len(b["text"].split()) for b in beats)
     if not cfg["min_words"] * .96 <= words <= cfg["max_words"] * 1.15:
         raise StoryError(f"it has {words} spoken words; it needs {cfg['min_words']} to {cfg['max_words']}")

@@ -1,0 +1,269 @@
+{
+ "title": "Three monsters took Pip",
+ "premise": "Dottie is the only one in Pettyville who remembers the boy three monsters took on the night of the flood.",
+ "mood": "tense",
+ "question": "Who is the man in yellow?",
+ "caption": "Chapter one of the secret of Pettyville. Look behind people. He has been there the whole time.",
+ "topics": [],
+ "chapter": 0,
+ "cast": [
+  {
+   "id": "me",
+   "name": "Dottie"
+  },
+  {
+   "id": "pip",
+   "name": "Pip"
+  },
+  {
+   "id": "hank",
+   "name": "Hank"
+  },
+  {
+   "id": "gloria",
+   "name": "Gloria"
+  }
+ ],
+ "beats": [
+  {
+   "speaker": "narrator",
+   "text": "Ten years ago, three monsters took a little boy from this town. Only I remember him.",
+   "scene": "clocktower",
+   "time": "night",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "nervous"
+   },
+   "monster": "all",
+   "hint": true
+  },
+  {
+   "speaker": "narrator",
+   "text": "His name was Pip. He was nine, and he could not stand a grudge.",
+   "scene": "street",
+   "time": "day",
+   "on_screen": [
+    "pip"
+   ],
+   "emotions": {
+    "pip": "happy"
+   }
+  },
+  {
+   "speaker": "pip",
+   "text": "Say sorry. Both of you. I'll wait.",
+   "scene": "street",
+   "time": "day",
+   "on_screen": [
+    "hank",
+    "pip",
+    "gloria"
+   ],
+   "emotions": {
+    "hank": "angry",
+    "pip": "neutral",
+    "gloria": "angry"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "And they always did. Pettyville was not petty back then.",
+   "scene": "street",
+   "time": "day",
+   "on_screen": [
+    "hank",
+    "pip",
+    "gloria"
+   ],
+   "emotions": {
+    "hank": "happy",
+    "pip": "happy",
+    "gloria": "happy"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "Then came the night of the flood.",
+   "scene": "lake",
+   "time": "night",
+   "on_screen": [],
+   "emotions": {},
+   "empty": true,
+   "impact": true
+  },
+  {
+   "speaker": "narrator",
+   "text": "The lake went flat as glass. The town clock struck thirteen. Every dog stopped barking at once.",
+   "scene": "clocktower",
+   "time": "night",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "suspicious"
+   }
+  },
+  {
+   "speaker": "me",
+   "text": "Pip? Honey, go home! It's late!",
+   "scene": "clocktower",
+   "time": "night",
+   "on_screen": [
+    "me",
+    "pip"
+   ],
+   "emotions": {
+    "me": "nervous",
+    "pip": "neutral"
+   }
+  },
+  {
+   "speaker": "pip",
+   "text": "I can't, Miss Dottie. Somebody down there knows my name.",
+   "scene": "clocktower",
+   "time": "night",
+   "on_screen": [
+    "me",
+    "pip"
+   ],
+   "emotions": {
+    "me": "shocked",
+    "pip": "nervous"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "The first one came up out of the lake. And it kept coming up.",
+   "scene": "lake",
+   "time": "night",
+   "on_screen": [],
+   "emotions": {},
+   "empty": true,
+   "monster": "murk"
+  },
+  {
+   "speaker": "narrator",
+   "text": "The second one climbed down from the clock. Ticking.",
+   "scene": "clocktower",
+   "time": "night",
+   "on_screen": [],
+   "emotions": {},
+   "empty": true,
+   "monster": "tock"
+  },
+  {
+   "speaker": "narrator",
+   "text": "The third one made no sound at all. That is the one I still dream about.",
+   "scene": "street",
+   "time": "night",
+   "on_screen": [],
+   "emotions": {},
+   "empty": true,
+   "monster": "hush"
+  },
+  {
+   "speaker": "narrator",
+   "text": "Pip looked at them. Then he looked back at me. He wasn't even scared.",
+   "scene": "clocktower",
+   "time": "night",
+   "on_screen": [
+    "pip"
+   ],
+   "emotions": {
+    "pip": "neutral"
+   },
+   "monster": "all",
+   "hint": true
+  },
+  {
+   "speaker": "pip",
+   "text": "It's okay. Just don't let everybody stay mad.",
+   "scene": "clocktower",
+   "time": "night",
+   "on_screen": [
+    "pip"
+   ],
+   "emotions": {
+    "pip": "happy"
+   },
+   "monster": "all",
+   "hint": true
+  },
+  {
+   "speaker": "narrator",
+   "text": "And then the street was empty.",
+   "scene": "clocktower",
+   "time": "night",
+   "on_screen": [],
+   "emotions": {},
+   "empty": true,
+   "impact": true
+  },
+  {
+   "speaker": "me",
+   "text": "Hank! They took Pip!",
+   "scene": "street",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "hank"
+   ],
+   "emotions": {
+    "me": "shocked",
+    "hank": "neutral"
+   }
+  },
+  {
+   "speaker": "hank",
+   "text": "Who's Pip?",
+   "scene": "street",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "hank"
+   ],
+   "emotions": {
+    "me": "shocked",
+    "hank": "suspicious"
+   },
+   "impact": true
+  },
+  {
+   "speaker": "narrator",
+   "text": "Nobody knew him. Not his teacher. Not his own street. His bedroom was just a closet full of coats.",
+   "scene": "hallway",
+   "time": "day",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "sad"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "One coat was missing. A little yellow raincoat.",
+   "scene": "bedroom",
+   "time": "evening",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "suspicious"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "Last night, I finally saw it again. On a grown man.",
+   "scene": "street",
+   "time": "night",
+   "on_screen": [],
+   "emotions": {},
+   "empty": true,
+   "coat": true,
+   "impact": true
+  }
+ ]
+}

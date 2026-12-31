@@ -1,0 +1,158 @@
+"""Everything that ties Pettyville together: returning residents, the Petty Meter, the court, Dottie's clues and the lore.
+
+The town's big secret is told slowly. Monday, Wednesday and Friday evening videos end on a clue from Dottie, the town
+gossip. Sunday evening's video is a full chapter. The place we have reached is kept in state/town.json."""
+import json, random
+from datetime import datetime
+
+STATE = "state/town.json"
+LEVELS = [(25, "Mildly Petty"), (50, "Certified Petty"), (75, "Seriously Petty"), (92, "Dangerously Petty"), (101, "Mayor of Pettyville")]
+CLUE_DAYS, CHAPTER_DAY, EVENING = (0, 2, 4), 6, "19:15"
+
+
+def _p(name, voice, pitch, hair, hc, skin, outfit, oc, acc, build, height, age):
+    return {"name": name, "voice": voice, "pitch": pitch, "hair": hair, "hair_color": hc, "skin": skin, "outfit": outfit,
+            "outfit_color": oc, "accessory": acc, "build": build, "height": height, "age": age}
+
+
+# People who only appear in the court and the lore, never drawn at random for a normal story.
+SPECIAL = {p["name"]: p for p in [
+    _p("Dottie", "bf_alice", .97, "curly", "auburn", "2", "dress", "yellow", "glasses", "average", .95, "older"),
+    _p("Judge Crumb", "bm_lewis", .92, "wavy", "white", "4", "suit", "purple", "none", "broad", 1.0, "older"),
+    _p("Pip", "af_sky", 1.13, "curly", "brown", "3", "sweater", "red", "freckles", "slim", .72, "child"),
+    _p("Mara", "af_heart", 1.0, "bob", "auburn", "3", "hoodie", "green", "none", "average", 1.0, "adult"),
+    _p("Officer", "bm_george", .96, "short", "grey", "2", "suit", "navy", "officer", "average", 1.03, "older")]}
+
+PLACES = """Everyone lives in Pettyville, one small town where everybody knows everybody. Shared landmarks you may use:
+Rosa's diner, Ruby's bakery, Hector's apartment building, Lake Pettyville, the town clock that is always wrong."""
+
+CANON = """THE SECRET OF PETTYVILLE (fiction; the truth, revealed only a little at a time)
+- Ten years ago, on the night of the flood, three monsters took Pip, a kind nine-year-old who made people say sorry.
+- Old Murk is the giant under Lake Pettyville: a hill of mud and weeds with too many eyes. It keeps what sinks.
+- Mr. Tock is the wind-up thing inside the town clock. It steals time. Where it keeps Pip, ten years pass strangely.
+- The Hush makes no sound. It drifts like a torn curtain and takes memories. That is why nobody remembers Pip.
+- All three feed on grudges. The pettier the town gets, the stronger they are. The Petty Meter is their dinner bell.
+- Mara made the rule that everybody salutes the officers. Each salute gives The Hush a memory. It was a bargain to keep
+  the monsters away, and she erased her own memory of making it.
+- Dottie, the town gossip, is the only one who remembers. She also told one lie that night: that Pip got home safe.
+- The man in the yellow raincoat, seen in the background of every story, is Pip, grown up inside the clock and trying
+  to find one person who remembers his name.
+- What can beat the monsters is a real apology, meant out loud."""
+
+CHAPTERS = [
+    ("Three monsters took Pip", "written by hand in stories/chapter-1.json"),
+    ("What lives under our lake", "Dottie goes to the lake with Walter, who has watched it from his window for years. Things people lost in fights keep washing up. Old Murk rises, and among the lost things is Pip's little red boot. It gives it back, which is worse."),
+    ("Our clock strikes thirteen", "Gus the handyman is hired to fix the town clock and finds it has no engine inside, only small footprints going up. He meets Mr. Tock. He is in there four minutes; outside, a whole day has passed."),
+    ("The monster nobody remembers", "Dottie keeps finding notes in her own handwriting warning her about The Hush. She has met it many times. Every time, it took the memory. This time she hides one word where it will not look."),
+    ("Everybody salutes. I hide.", "Mara is the only one who hides from the officers, because each salute costs a memory. In the station she finds drawers of stolen memories, and one with her own name. She made the rule."),
+    ("The Petty Meter is a dinner bell", "Raj builds a gadget and discovers the Petty Meter was never a joke: each time it rises, something under the town moves closer. All those funny stories were feeding them."),
+    ("I lied about Pip", "Dottie confesses. That night she told everyone she saw Pip get home, because she was scared. That lie is what let the town forget. She says his name in the square, and the clock stops."),
+    ("The man in the yellow raincoat", "Dottie finally corners the man who has been standing in the background of everyone's stories. He knows her voice. He asks if they are still mad at each other. He is Pip."),
+    ("Inside the clock", "Pip leads Dottie, Mara and Gus inside the clock. The three monsters offer a deal: keep Pip and forget again, or give up every grudge in town."),
+    ("One real sorry", "The whole town gathers and has to mean it. The hardest apology is the smallest one. The monsters shrink, Pip steps out, and in the last line the Petty Meter ticks up by one."),
+]
+
+# Three clues lead up to each chapter. Dottie says them.
+CLUES = [
+    ["Sweet story. Nobody tells the other one. Ten years ago, three things came out of the dark and took little Pip.",
+     "You laughed. Pip used to laugh like that, right up until the lake went quiet.",
+     "Did you see him, back there in the yellow raincoat? No? Look again. He sees you."],
+    ["Something under our lake keeps what sinks. Last night it gave back a little red boot.",
+     "Never throw a wedding ring in Lake Pettyville. Old Murk counts them.",
+     "The lake is higher than yesterday. It has not rained in weeks."],
+    ["Our town clock struck thirteen again. Only one child ever asked me why.",
+     "Put your ear to the clock tower. That is not ticking. That is somebody tapping.",
+     "Gus went up to fix the clock. He says ten minutes. His beard says otherwise."],
+    ["I found a note in my own handwriting. It says, do not look behind the curtain.",
+     "There is a third one. I had its name a moment ago.",
+     "Count the people in this town. Now count the beds. Somebody made us forget."],
+    ["Have you noticed we all salute? Ask yourself who taught you.",
+     "Mara hides when the officers pass. She is the only one with all her memories. Almost all.",
+     "Badge Number One is missing from the station. It has been missing for ten years."],
+    ["Every time that meter goes up, my teacups shake.",
+     "Funny thing about grudges. Something out there finds them delicious.",
+     "Pip's town had no Petty Meter. Pip's town did not need one."],
+    ["I told a lie once. Just one. It was about a little boy getting home safe.",
+     "I know everybody's secrets. You should ask me about mine.",
+     "If I say his name in the square, the clock will hear me. I am going to say it."],
+    ["The man in the raincoat left footprints on my porch. They started out small.",
+     "He knows my name. He knows the song I used to hum. I never taught it to a grown man.",
+     "That raincoat was made for a child. So why does it still fit?"],
+    ["There is a door in the clock. It only opens when two people are fighting.",
+     "Three monsters, one deal. I do not like the price.",
+     "Pack light, they told me. Leave your grudges at the door."],
+    ["Everybody to the square tonight. Bring the person you are mad at.",
+     "The meter has never read zero. The three of them are very nervous.",
+     "I owe one apology. It is ten years late."],
+]
+
+
+def load():
+    try:
+        with open(STATE, encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return {"chapter": 0, "clue": 0, "last_case": None}
+
+
+def plan(slot, state):
+    """What tonight's video carries: a full chapter, a clue at the end, or neither."""
+    try:
+        when = datetime.strptime(slot or "", "%Y-%m-%d %H:%M")
+    except ValueError:
+        return {}
+    n = state["chapter"]
+    if when.strftime("%H:%M") != EVENING or n >= len(CHAPTERS):
+        return {}
+    if when.weekday() == CHAPTER_DAY:
+        return {"chapter": n}
+    if when.weekday() in CLUE_DAYS and state["clue"] < len(CLUES[n]):
+        return {"clue": CLUES[n][state["clue"]]}
+    return {}
+
+
+def advance(state, story):
+    """Remembers how far the town's secret has been told, and today's case for the next court session."""
+    if story.get("chapter") is not None:
+        return {**state, "chapter": story["chapter"] + 1, "clue": 0}
+    return {**state, "clue": state["clue"] + bool(story.get("clue")),
+            "last_case": {"name": story["case"], "guilty": story["petty"] >= 60} if story.get("case") else state["last_case"]}
+
+
+def returning(history, people, rng=None):
+    """Someone viewers met a few stories ago, so the town feels like one place."""
+    rng = rng or random.SystemRandom()
+    fresh = {n for h in history[-3:] for n in h.get("cast", [])}
+    seen = {n: h for h in history[-40:-3] for n in h.get("cast", []) if n in people and n not in fresh}
+    if not seen:
+        return None
+    name = rng.choice(sorted(seen))
+    return {"name": name, "title": seen[name]["title"], "last": f'"{seen[name]["title"]}": {seen[name].get("premise", "")}'}
+
+
+def level(score):
+    return next(name for top, name in LEVELS if score < top)
+
+
+def beat(speaker, text, scene, **more):
+    return {"speaker": speaker, "text": text, "scene": scene, "time": "night", "on_screen": [speaker], "emotions": {speaker: "neutral"},
+            "impact": False, "insert": None, **more}
+
+
+def ending(story, cfg, state, clue=None):
+    """Adds the court, the clue and the follow screen after the story."""
+    beats = story["beats"]
+    if story.get("petty") and cfg.get("court", True):
+        last = state.get("last_case")
+        old = f"Our last case, {last['name']}: {'guilty' if last['guilty'] else 'not guilty'}! " if last else ""
+        story["cast"].append({"id": "judge", **SPECIAL["Judge Crumb"]})
+        beats.append(beat("judge", f"Order! {old}Now, {story.get('case') or 'this one'}. Guilty, or not guilty? You be the judge.",
+                          "court", court=True, time="day", hold=1.0))
+    if clue:
+        story["clue"] = clue
+        story["cast"].append({"id": "dottie", **SPECIAL["Dottie"]})
+        beats.append(beat("dottie", clue, "clocktower", monster="all", hint=True, hold=.7, emotions={"dottie": "nervous"}))
+    line = "Follow, before this town forgets again." if story.get("chapter") is not None else cfg.get("outro_line")
+    if line:
+        beats.append({**beat("narrator", line, "outro"), "on_screen": [], "emotions": {}, "outro": True})
+    return story

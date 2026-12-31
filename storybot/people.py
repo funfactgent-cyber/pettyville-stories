@@ -173,7 +173,7 @@ def arm(c, side, elbow, hand, sleeve, skin, wob):
     shape(c, oval(s * hx, hy + wob, 45, 43), skin)
 
 
-def person(c, who, emotion, mouth, blink, t, look=0.0, seed=0):
+def person(c, who, emotion, mouth, blink, t, look=0.0, seed=0, act=None, since=9.0):
     tilt, lift, lid, curve, big, pose = FACE[emotion]
     skin, hair = rgb(SKINS[who["skin"]]), rgb(HAIR_COLORS[who["hair_color"]])
     cloth, dark = rgb(OUTFIT_COLORS[who["outfit_color"]]), rgb(OUTFIT_COLORS[who["outfit_color"]], .72)
@@ -195,7 +195,7 @@ def person(c, who, emotion, mouth, blink, t, look=0.0, seed=0):
     neck = skia.Path(); neck.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(-48, -70, 48, 70), 30, 30))
     shape(c, neck, rgb(SKINS[who["skin"]], .88))
     b = skia.Path(); b.moveTo(-62, 18)
-    b.cubicTo(-150, 34, -215, 60, -222, 170); b.lineTo(-205, 1100); b.lineTo(205, 1100); b.lineTo(222, 170)
+    b.cubicTo(-150, 34, -215, 60, -222, 170); b.lineTo(-205, 1100 if tall > .8 else 2000); b.lineTo(205, 1100 if tall > .8 else 2000); b.lineTo(222, 170)
     b.cubicTo(215, 60, 150, 34, 62, 18); b.quadTo(0, 86, -62, 18); b.close()
     shape(c, b, cloth)
     c.save(); c.clipPath(b, True)
@@ -219,7 +219,7 @@ def person(c, who, emotion, mouth, blink, t, look=0.0, seed=0):
         for s in (-1, 1):
             c.drawLine(s * 105, 180, s * 62, 20, line(INK, 26)); c.drawLine(s * 105, 180, s * 62, 20, line(rgb("#FFF6E3"), 12))
     elif out == "sweater":
-        for y in range(190, 1100, 120):
+        for y in range(190, 1100 if tall > .8 else 2000, 120):
             z = skia.Path(); z.moveTo(-240, y)
             for k in range(1, 13):
                 z.lineTo(-240 + k * 40, y + (26 if k % 2 else 0))
@@ -239,6 +239,8 @@ def person(c, who, emotion, mouth, blink, t, look=0.0, seed=0):
         for k in range(-4, 5):
             shape(c, oval(k * 17, 52 - k * k * 2.6 + 28, 11, 11), rgb("#FFF9EC"))
 
+    if acc == "officer":
+        shape(c, oval(108, 190, 32, 36), rgb("#F7C843")); c.drawCircle(108, 190, 12, fill(INK))
     if acc == "bowtie":
         for s in (-1, 1):
             t2 = skia.Path(); t2.moveTo(0, 66); t2.lineTo(s * 62, 34); t2.lineTo(s * 62, 100); t2.close(); shape(c, t2, rgb("#F7C843"))
@@ -344,6 +346,12 @@ def person(c, who, emotion, mouth, blink, t, look=0.0, seed=0):
         cut = skia.Path().addRect(skia.Rect.MakeLTRB(-260, -560, 260, -300))
         shape(c, skia.Op(head_path(26), cut, skia.PathOp.kIntersect_PathOp), rgb("#F58A3C"))
         br = skia.Path(); br.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(-168, -330, 168, -276), 24, 24)); shape(c, br, rgb("#D96F22"))
+    if acc == "officer":
+        cut = skia.Path().addRect(skia.Rect.MakeLTRB(-260, -560, 260, -318))
+        crown = skia.Path(); crown.moveTo(-158, -318); crown.cubicTo(-215, -400, -190, -470, 0, -476); crown.cubicTo(190, -470, 215, -400, 158, -318); crown.close(); shape(c, crown, rgb("#4A5578"))
+        band = skia.Path(); band.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(-160, -340, 160, -292), 14, 14)); shape(c, band, rgb("#262D47"))
+        brim = skia.Path(); brim.moveTo(-150, -294); brim.quadTo(0, -330, 150, -294); brim.quadTo(120, -252, 0, -258); brim.quadTo(-120, -252, -150, -294); brim.close(); shape(c, brim, rgb("#1B2036"))
+        eye = skia.Path(); eye.moveTo(-34, -388); eye.quadTo(0, -418, 34, -388); eye.quadTo(0, -358, -34, -388); eye.close(); shape(c, eye, rgb("#F7C843")); c.drawCircle(0, -388, 10, fill(INK))
     if acc == "hearing_aid":
         h = skia.Path(); h.moveTo(158, -228); h.quadTo(186, -205, 164, -168); c.drawPath(h, line(INK, 18)); c.drawPath(h, line(rgb("#F0687A"), 9))
     if acc == "glasses":
@@ -372,6 +380,10 @@ def person(c, who, emotion, mouth, blink, t, look=0.0, seed=0):
 
     c.scale(wide, 1)
     sides = ARMS[pose]
+    if act == "salute":                     # the hand snaps up to the brow
+        k = min(1, max(0, (since - .15) / .22)); k = 1 - (1 - k) ** 3; (e0, h0) = ARMS["idle"][1]
+        e1, h1 = (380, 60), (132, -262)
+        sides = (ARMS["idle"][0], (tuple(a + (b - a) * k for a, b in zip(e0, e1)), tuple(a + (b - a) * k for a, b in zip(h0, h1))))
     for s, (elbow, hand), ph in ((-1, sides[0], 0), (1, sides[1], 1.4)):
         arm(c, s, elbow, hand, cloth, skin, math.sin(t * (6 if mouth > .1 else 2.2) + ph + seed) * (9 if mouth > .1 else 4))
     c.restore()

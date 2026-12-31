@@ -15,6 +15,10 @@ PAL = {
     "store": [("#D6F0EE", "#9AD0CB"), ("#FDE3C0", "#F2BA7C")],
     "bedroom": [("#C8C3EA", "#9A92CC"), ("#F4C9D6", "#DB9AB0"), ("#BFDCE6", "#8DB9C9")],
     "backyard": [("#AEE3F5", "#86C06A"), ("#FFE0B5", "#9DBE62")],
+    "archive": [("#3C4660", "#252C42")],
+    "court": [("#8C5A3C", "#5C3A2E")],
+    "lake": [("#2C4A6E", "#1C2F4A")],
+    "clocktower": [("#7FA9C9", "#5A5866")],
     "hallway": [("#D9C9B4", "#B79F82"), ("#C3D3CB", "#94ADA0")],
 }
 
@@ -55,7 +59,7 @@ def draw(place, time, seed):
     pop = ["#E5484D", "#F58A3C", "#F7C843", "#3FA66B", "#3E7BDB", "#8A5BD1"]
     surf = skia.Surface(W, H); c = surf.getCanvas(); c.clear(rgb(wall))
     floor = 1180
-    if place in ("street", "backyard"):
+    if place in ("street", "backyard", "lake", "clocktower"):
         c.clear(rgb(sky if time != "day" else wall))
         c.drawCircle(840, 270, 85, fill(rgb("#FFF3C9" if time != "day" else "#FFE07A")))
         if time == "night":
@@ -141,6 +145,40 @@ def draw(place, time, seed):
         window(c, 620, 240, 960, 640, sky); frame(c, 140, 300, 400, 560, rnd.choice(pop))
         box(c, 40, 780, 860, floor + 200, "#7A4F35", 60); box(c, 90, 920, 430, 1090, "#FFFDF8", 50); box(c, 470, 920, 810, 1090, "#FFFDF8", 50)
         plant(c, 960, 900, 1.0)
+    elif place == "court":
+        for x in range(0, W, 180):
+            box(c, x + 8, 60, x + 172, floor, "#7A4C32", 8); box(c, x + 30, 90, x + 150, floor - 40, "#94613F", 6)
+        for x in (150, 930):
+            box(c, x - 46, 200, x + 46, floor, "#E9D9BE", 10); box(c, x - 70, 170, x + 70, 215, "#FFF6E3", 8)
+        c.drawCircle(540, 470, 150, fill(rgb("#F7C843"))); c.drawCircle(540, 470, 122, fill(rgb("#5C3A2E")))
+        c.drawLine(470, 420, 610, 420, line(rgb("#F7C843"), 12)); c.drawLine(540, 390, 540, 550, line(rgb("#F7C843"), 12))
+        for x in (470, 610):
+            p = skia.Path(); p.moveTo(x - 38, 480); p.lineTo(x + 38, 480); p.lineTo(x, 520); p.close(); c.drawPath(p, fill(rgb("#F7C843")))
+    elif place == "lake":
+        for k in range(-1, 9):
+            h = rnd.randint(260, 420); x = k * 140; p = skia.Path(); p.moveTo(x - 60, 860); p.lineTo(x + 70, 860 - h); p.lineTo(x + 200, 860); p.close(); c.drawPath(p, fill(rgb("#24402F" if time == "night" else "#3F7A55")))
+        box(c, 0, 840, W, H, wall, 0)
+        for _ in range(34):
+            x, y = rnd.randint(-40, W), rnd.randint(870, 1500); c.drawLine(x, y, x + rnd.randint(60, 200), y, line(rgb(wall, 1.25), 7))
+    elif place == "clocktower":
+        for x, w, h, col in ((-40, 330, 420, "#C9A7C7"), (290, 160, 330, "#8FA8C9"), (640, 170, 350, "#E3B96B"), (800, 330, 450, "#86AFA0")):
+            box(c, x, floor - h, x + w, floor, col, 0)
+            for wy in range(floor - h + 40, floor - 120, 120):
+                for wx in range(x + 30, x + w - 50, 80):
+                    box(c, wx, wy, wx + 44, wy + 66, "#FFE9A0" if time != "day" and rnd.random() < .5 else "#4A4E78" if time != "day" else "#EAF6FB", 4)
+        box(c, 400, 330, 680, floor, "#A86B52", 0); box(c, 380, 640, 700, 670, "#E9D9BE", 4)
+        p = skia.Path(); p.moveTo(370, 335); p.lineTo(540, 130); p.lineTo(710, 335); p.close(); c.drawPath(p, fill(rgb("#5C3A5E")))
+        c.drawCircle(540, 480, 122, fill(rgb("#5C3A2E"))); c.drawCircle(540, 480, 104, fill(rgb("#FFF3C9")))
+        c.drawLine(540, 480, 540, 402, line(rgb("#2B1B33"), 11)); c.drawLine(540, 480, 566, 428, line(rgb("#2B1B33"), 15))
+        box(c, 0, floor, W, H, low, 0); box(c, 0, floor, W, floor + 26, "#C9C3BD", 0)
+    elif place == "archive":
+        for row in range(9):
+            for k in range(6):
+                x, y = 12 + k * 178, 30 + row * 128
+                box(c, x, y, x + 166, y + 116, "#56637F", 8); box(c, x + 8, y + 8, x + 158, y + 108, "#6C7A99", 6)
+                box(c, x + 46, y + 24, x + 120, y + 52, "#FFF6E3", 4); c.drawCircle(x + 83, y + 80, 9, fill(rgb("#F7C843")))
+        for x in (270, 810):
+            lamp(c, x, 90, "#FFE9A0")
     elif place == "hallway":
         for x, n in [(70, "4A"), (620, "4B")]:
             col = rnd.choice(["#7A4F35", "#34426F", "#3F6B57", "#8E3B46"])

@@ -11,6 +11,9 @@ favorites = []
 outro_line = "Follow for more petty stories."
 outro_title = "Follow for more!"
 
+# The judge at the end of every story. Set to false to turn it off.
+court = true
+
 # What the stories are like. Plain English, edit freely.
 style = """
 Original, fictional, first-person workplace, family, roommate and neighbor drama
@@ -22,8 +25,8 @@ Dry, deadpan narrator. The payback is legal, safe to copy and never cruel, viole
 about someone's looks, health, money troubles or background.
 """
 
-min_words = 165
-max_words = 205
+min_words = 145          # the court and the clue add about 25 more
+max_words = 180
 min_seconds = 64         # TikTok only pays for videos of a minute or more
 voice_speed = 1.12
 music_volume = 0.16      # 0 turns music off

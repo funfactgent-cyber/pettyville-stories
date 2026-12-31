@@ -56,7 +56,7 @@ def narrate(story, cfg):
             a = np.interp(np.arange(0, len(a) - 1, p), np.arange(len(a)), a).astype(np.float32)
         a *= .12 / (np.sqrt(np.mean(a[np.abs(a) > .01] ** 2)) + 1e-6)     # same loudness for everyone
         nxt = story["beats"][i + 1] if i + 1 < len(story["beats"]) else None
-        pause = 2.4 if b.get("outro") else 1.9 if nxt is None or nxt.get("outro") else .34 if nxt["scene"] != b["scene"] or nxt["impact"] else .17
+        pause = b["hold"] if b.get("hold") else .6 if nxt and nxt.get("court") else 2.4 if b.get("outro") else 1.9 if nxt is None or nxt.get("outro") else .34 if nxt["scene"] != b["scene"] or nxt["impact"] else .17
         if b["insert"]:
             pause += .35                                                   # time to read it
         dur = len(a) / SR
@@ -121,6 +121,23 @@ def _ding():
     return _pluck(1318, .5, .3) + np.pad(_pluck(1760, .4, .3), (int(.1 * SR), 0))[:int(.5 * SR)]
 
 
+def _gavel():
+    t = np.arange(int(.22 * SR)) / SR
+    k = (np.sin(2 * np.pi * 310 * t) + .6 * np.sin(2 * np.pi * 790 * t)) * np.exp(-t * 38) + np.random.default_rng(3).standard_normal(len(t)) * np.exp(-t * 160) * .5
+    out = np.zeros(int(.7 * SR)); out[:len(k)] += k; out[int(.24 * SR):int(.24 * SR) + len(k)] += k
+    return out.astype(np.float32)
+
+
+def _dread(sec, tick=False):
+    """A low, slow hum for the monsters, with the clock ticking under it."""
+    t = np.arange(int(sec * SR)) / SR
+    y = (np.sin(2 * np.pi * 55 * t) + np.sin(2 * np.pi * 58.3 * t) + .5 * np.sin(2 * np.pi * 82.4 * t)) * .33 * np.minimum(1, np.minimum(t / .5, (sec - t) / .4))
+    n = int(.03 * SR); click = np.random.default_rng(5).standard_normal(n) * np.exp(-np.arange(n) / 90)
+    for k in range(int(sec * 2)) if tick else ():
+        i = int(k * .5 * SR); y[i:i + n] += click[:len(y[i:i + n])] * .5
+    return y.astype(np.float32)
+
+
 def mix(speech, beats, mood, volume, seed, path):
     n = len(speech)
     bed = music(n, mood, seed)
@@ -130,6 +147,10 @@ def mix(speech, beats, mood, volume, seed, path):
     for b in beats:
         if last and b["scene"] != last:
             _add(fx, b["start"] - .1, _whoosh(), .22)
+        if b.get("court"):
+            _add(fx, b["start"] - .5, _gavel(), .4)
+        if b.get("monster"):
+            _add(fx, b["start"], _dread(b["end"] - b["start"], b["monster"] in ("tock", "all")), .26)
         if b["impact"]:
             _add(fx, b["start"], _hit(), .5)
         if b["insert"] and b["insert"]["kind"] == "phone":

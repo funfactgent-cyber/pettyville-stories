@@ -34,19 +34,30 @@ def comeback(cfg, history):
 
 
 def make(cfg, story_file, stills):
-    from storybot import hashtags, sound, video, writer
+    from storybot import cast, hashtags, sound, town, video, writer
     os.makedirs("out", exist_ok=True)
     history = load(HISTORY)
-    story = writer.clean(load(story_file), {**cfg, "min_words": 60, "max_words": 400}) if story_file else writer.write_story(cfg, history, comeback(cfg, history))
+    place = town.load()
+    if story_file:
+        raw = load(story_file); tonight = {"clue": raw.get("clue")}
+        story = writer.clean(raw, {**cfg, "min_words": 60, "max_words": 400}, lore=raw.get("chapter") is not None)
+        if raw.get("chapter") is not None:
+            story["chapter"] = raw["chapter"]
+    else:
+        tonight, story = town.plan(os.environ.get("SLOT"), place), None
+        if "chapter" in tonight:
+            try:
+                story = writer.write_chapter(cfg, tonight["chapter"], history)
+            except writer.StoryError as e:
+                print("Telling an ordinary story tonight instead:", str(e)[:200])
+        story = story or writer.write_story(cfg, history, comeback(cfg, history), town.returning(history, cast.PEOPLE))
     print("Story:", story["title"])
     if not story_file:
-        save("state/last_story.json", story)          # kept so any video can be rebuilt
+        save("state/last_story.json", {**story, "clue": tonight.get("clue")})          # kept so any video can be rebuilt
     now = datetime.now(timezone.utc)
     sid = now.strftime("%Y%m%d-%H%M%S")
     seed = zlib.crc32(story["title"].encode())
-    if cfg.get("outro_line"):
-        story["beats"].append({"speaker": "narrator", "text": cfg["outro_line"], "scene": "outro", "time": "day",
-                               "on_screen": [], "emotions": {}, "impact": False, "insert": None, "outro": True})
+    town.ending(story, cfg, place, tonight.get("clue"))
     speech, beats = sound.narrate(story, cfg)
     want = cfg.get("min_seconds", 0)
     if beats[-1]["end"] < want and not (story_file and stills):   # a touch slower rather than a few seconds short
@@ -70,8 +81,9 @@ def make(cfg, story_file, stills):
                   "tags": {app: hashtags.tags(story, app, seed) for app in cfg["platforms"]}})
     if story_file in (None, "state/last_story.json") and story["title"] not in [h["title"] for h in history]:
         history.append({"date": now.strftime("%Y-%m-%d"), "title": story["title"], "premise": story["premise"],
-                        "cast": [c["name"] for c in story["cast"]]})
+                        "cast": [c["name"] for c in story["cast"] if c["name"] not in town.SPECIAL]})
         save(HISTORY, history)
+        save(town.STATE, town.advance(place, story))
     shutil.rmtree("site", ignore_errors=True); shutil.copytree("web", "site")
     shutil.copy(path, f"site/{sid}.mp4")
 

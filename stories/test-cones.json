@@ -1,0 +1,287 @@
+{
+ "title": "I threw my neighbor a fake birthday",
+ "premise": "Nia turns Hank's reserved parking spot into his surprise party.",
+ "mood": "bouncy",
+ "question": "Too far, or did Hank need it?",
+ "caption": "His birthday is in June. The whole street sang anyway.",
+ "topics": [
+  "neighbor",
+  "parking"
+ ],
+ "petty": 64,
+ "case": "the birthday cones",
+ "returning": {
+  "name": "Hank",
+  "title": "I ruined my neighbor's weekend smoker"
+ },
+ "clue": "Sweet story. Nobody tells the other one. Ten years ago, three things came out of the dark and took little Pip.",
+ "cast": [
+  {
+   "id": "me",
+   "name": "Nia"
+  },
+  {
+   "id": "hank",
+   "name": "Hank"
+  },
+  {
+   "id": "helen",
+   "name": "Helen"
+  }
+ ],
+ "beats": [
+  {
+   "speaker": "narrator",
+   "text": "My neighbor saved a parking spot with cones. So I threw him a birthday party in it.",
+   "scene": "street",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "hank"
+   ],
+   "emotions": {
+    "me": "smug",
+    "hank": "angry"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "This is Hank. Hank believes he owns our street.",
+   "scene": "street",
+   "time": "day",
+   "on_screen": [
+    "hank"
+   ],
+   "emotions": {
+    "hank": "angry"
+   }
+  },
+  {
+   "speaker": "hank",
+   "text": "Those cones mean reserved!",
+   "scene": "street",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "hank"
+   ],
+   "emotions": {
+    "me": "suspicious",
+    "hank": "angry"
+   }
+  },
+  {
+   "speaker": "me",
+   "text": "Reserved for who?",
+   "scene": "street",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "hank"
+   ],
+   "emotions": {
+    "me": "suspicious",
+    "hank": "angry"
+   }
+  },
+  {
+   "speaker": "hank",
+   "text": "For me! I have a bad knee and eleven bags of charcoal.",
+   "scene": "street",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "hank"
+   ],
+   "emotions": {
+    "me": "neutral",
+    "hank": "sad"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "Honestly? Fair point. But the rest of us circled the block for an hour every night.",
+   "scene": "living_room",
+   "time": "evening",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "sad"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "Then I looked at his sign.",
+   "scene": "street",
+   "time": "evening",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "suspicious"
+   },
+   "insert": {
+    "kind": "note",
+    "heading": "RESERVED",
+    "lines": [
+     "for Hank"
+    ]
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "And I finished the sentence for him.",
+   "scene": "living_room",
+   "time": "evening",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "smug"
+   },
+   "insert": {
+    "kind": "note",
+    "heading": "RESERVED",
+    "lines": [
+     "for Hank's",
+     "surprise birthday party!",
+     "Everyone welcome"
+    ]
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "By six, forty people were standing in his parking spot. Singing.",
+   "scene": "street",
+   "time": "evening",
+   "on_screen": [
+    "me",
+    "helen"
+   ],
+   "emotions": {
+    "me": "happy",
+    "helen": "happy"
+   }
+  },
+  {
+   "speaker": "helen",
+   "text": "Happy birthday, Hank! You don't look a day over grumpy.",
+   "scene": "street",
+   "time": "evening",
+   "on_screen": [
+    "helen",
+    "hank"
+   ],
+   "emotions": {
+    "helen": "laughing",
+    "hank": "shocked"
+   }
+  },
+  {
+   "speaker": "hank",
+   "text": "My birthday is in June!",
+   "scene": "street",
+   "time": "evening",
+   "on_screen": [
+    "helen",
+    "hank"
+   ],
+   "emotions": {
+    "helen": "happy",
+    "hank": "shocked"
+   },
+   "impact": true
+  },
+  {
+   "speaker": "me",
+   "text": "Then it really is a surprise.",
+   "scene": "street",
+   "time": "evening",
+   "on_screen": [
+    "me",
+    "hank"
+   ],
+   "emotions": {
+    "me": "smug",
+    "hank": "shocked"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "You can't tell forty happy people to go home. So he lit the grill.",
+   "scene": "backyard",
+   "time": "evening",
+   "on_screen": [
+    "hank",
+    "helen"
+   ],
+   "emotions": {
+    "hank": "nervous",
+    "helen": "happy"
+   }
+  },
+  {
+   "speaker": "hank",
+   "text": "Fine. But nobody touches my tongs.",
+   "scene": "backyard",
+   "time": "evening",
+   "on_screen": [
+    "hank",
+    "helen"
+   ],
+   "emotions": {
+    "hank": "angry",
+    "helen": "laughing"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "He cooked until midnight. Somebody gave him a knee pillow. I think he cried.",
+   "scene": "backyard",
+   "time": "night",
+   "on_screen": [
+    "hank"
+   ],
+   "emotions": {
+    "hank": "happy"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "In the morning, the cones were gone.",
+   "scene": "street",
+   "time": "day",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "happy"
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "A week later, they were back. With a new sign.",
+   "scene": "street",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "hank"
+   ],
+   "emotions": {
+    "me": "shocked",
+    "hank": "smug"
+   },
+   "impact": true,
+   "insert": {
+    "kind": "note",
+    "heading": "RESERVED",
+    "lines": [
+     "Hank's party",
+     "Every Friday",
+     "Bring a chair"
+    ]
+   }
+  }
+ ]
+}
