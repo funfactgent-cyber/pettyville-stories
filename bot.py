@@ -39,7 +39,7 @@ def make(cfg, story_file, stills):
     history = load(HISTORY)
     place = town.load()
     if story_file:
-        raw = load(story_file); tonight = {"clue": raw.get("clue")}
+        raw = load(story_file); tonight = {"clue": raw.get("clue"), "soon": raw.get("soon")}
         story = writer.clean(raw, {**cfg, "min_words": 60, "max_words": 400}, lore=raw.get("chapter") is not None)
         if raw.get("chapter") is not None:
             story["chapter"] = raw["chapter"]
@@ -50,14 +50,18 @@ def make(cfg, story_file, stills):
                 story = writer.write_chapter(cfg, tonight["chapter"], history)
             except writer.StoryError as e:
                 print("Telling an ordinary story tonight instead:", str(e)[:200])
-        story = story or writer.write_story(cfg, history, comeback(cfg, history), town.returning(history, cast.PEOPLE))
+        story = story or writer.write_story(cfg, history, comeback(cfg, history), town.returning(history, cast.PEOPLE),
+                                          town.hint_rules(tonight["hint"], place) if "hint" in tonight else "")
+        if "hint" in tonight:
+            tonight["clue"] = town.tidy_hint(story.get("hint"), place, tonight["hint"])
+            print("Tonight's hint:", tonight["clue"])
     print("Story:", story["title"])
     if not story_file:
-        save("state/last_story.json", {**story, "clue": tonight.get("clue")})          # kept so any video can be rebuilt
+        save("state/last_story.json", {**story, "clue": tonight.get("clue"), "soon": tonight.get("soon")})          # kept so any video can be rebuilt
     now = datetime.now(timezone.utc)
     sid = now.strftime("%Y%m%d-%H%M%S")
     seed = zlib.crc32(story["title"].encode())
-    town.ending(story, cfg, place, tonight.get("clue"))
+    town.ending(story, cfg, place, tonight.get("clue"), tonight.get("soon"))
     speech, beats = sound.narrate(story, cfg)
     want = cfg.get("min_seconds", 0)
     if beats[-1]["end"] < want and not (story_file and stills):   # a touch slower rather than a few seconds short

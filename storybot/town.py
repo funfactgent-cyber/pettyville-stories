@@ -1,13 +1,13 @@
 """Everything that ties Pettyville together: returning residents, the Petty Meter, the court, Dottie's clues and the lore.
 
-The town's big secret is told slowly. Monday, Wednesday and Friday evening videos end on a clue from Dottie, the town
-gossip. Sunday evening's video is a full chapter. The place we have reached is kept in state/town.json."""
+The town's big secret is told slowly. Every normal video ends on one small hint from Dottie, the town gossip.
+Sunday evening's video is a full chapter. The place we have reached is kept in state/town.json."""
 import json, random
 from datetime import datetime
 
 STATE = "state/town.json"
 LEVELS = [(25, "Mildly Petty"), (50, "Certified Petty"), (75, "Seriously Petty"), (92, "Dangerously Petty"), (101, "Mayor of Pettyville")]
-CLUE_DAYS, CHAPTER_DAY, EVENING = (0, 2, 4), 6, "19:15"
+CHAPTER_DAY, EVENING = 6, "19:15"
 
 
 def _p(name, voice, pitch, hair, hc, skin, outfit, oc, acc, build, height, age):
@@ -52,7 +52,7 @@ CHAPTERS = [
     ("One real sorry", "The whole town gathers and has to mean it. The hardest apology is the smallest one. The monsters shrink, Pip steps out, and in the last line the Petty Meter ticks up by one."),
 ]
 
-# Three clues lead up to each chapter. Dottie says them.
+# What Dottie knows before each chapter. The writer builds its hints from these, and they are the spares if one is unusable.
 CLUES = [
     ["Sweet story. Nobody tells the other one. Ten years ago, three things came out of the dark and took little Pip.",
      "You laughed. Pip used to laugh like that, right up until the lake went quiet.",
@@ -96,26 +96,51 @@ def load():
 
 
 def plan(slot, state):
-    """What tonight's video carries: a full chapter, a clue at the end, or neither."""
+    """Sunday evening is a full chapter. Every other video ends on one small hint that leads up to it."""
+    n = state["chapter"]
+    if n >= len(CHAPTERS):
+        return {}
     try:
         when = datetime.strptime(slot or "", "%Y-%m-%d %H:%M")
     except ValueError:
-        return {}
-    n = state["chapter"]
-    if when.strftime("%H:%M") != EVENING or n >= len(CHAPTERS):
-        return {}
-    if when.weekday() == CHAPTER_DAY:
+        return {"hint": n}
+    sunday = when.weekday() == CHAPTER_DAY
+    if sunday and when.strftime("%H:%M") == EVENING:
         return {"chapter": n}
-    if when.weekday() in CLUE_DAYS and state["clue"] < len(CLUES[n]):
-        return {"clue": CLUES[n][state["clue"]]}
-    return {}
+    return {"hint": n, "soon": f"Chapter {n + 1}: {'tonight' if sunday else 'Sunday night'}"}
+
+
+def hint_rules(n, state):
+    """What the writer may use for tonight's hint. Later parts of the secret are left out on purpose."""
+    facts = "\n".join(f"- {x}" for part in CLUES[:n + 1] for x in part)
+    used = "\n".join(f"- {x}" for x in state.get("hints", [])[-30:]) or "- (none yet)"
+    return f"""After the story, Dottie, the old town gossip, leans in and drops ONE small spooky hint about the town's secret.
+It leads viewers to the next big episode, "{CHAPTERS[n][0]}". Put it in "hint".
+- 8 to 18 words, one or two short sentences, in Dottie's voice, first person.
+- Start from something that really was in tonight's story, then turn it strange. Good, for a party story:
+  "Forty guests at that party. I counted forty-one. He was wearing a yellow raincoat."
+- Use only these facts, never explain them, never add new ones:
+{facts}
+- Hints already used, do not repeat or reword them:
+{used}
+- Eerie, never gory. Pip is never described hurt. The story itself never mentions the secret."""
+
+
+def tidy_hint(text, state, n):
+    """The writer's hint if it is usable, otherwise the next one written by hand."""
+    t = " ".join(str(text or "").split()).strip('"')
+    old = [x.lower() for x in state.get("hints", [])]
+    if 5 <= len(t.split()) <= 24 and t.lower() not in old:
+        return t
+    return next((x for x in CLUES[n] if x.lower() not in old), CLUES[n][state["clue"] % len(CLUES[n])])
 
 
 def advance(state, story):
     """Remembers how far the town's secret has been told, and today's case for the next court session."""
     if story.get("chapter") is not None:
         return {**state, "chapter": story["chapter"] + 1, "clue": 0}
-    return {**state, "clue": state["clue"] + bool(story.get("clue")),
+    said = [story["clue"]] if story.get("clue") else []
+    return {**state, "clue": state["clue"] + len(said), "hints": (state.get("hints", []) + said)[-60:],
             "last_case": {"name": story["case"], "guilty": story["petty"] >= 60} if story.get("case") else state["last_case"]}
 
 
@@ -139,7 +164,7 @@ def beat(speaker, text, scene, **more):
             "impact": False, "insert": None, **more}
 
 
-def ending(story, cfg, state, clue=None):
+def ending(story, cfg, state, clue=None, soon=None):
     """Adds the court, the clue and the follow screen after the story."""
     beats = story["beats"]
     if story.get("petty") and cfg.get("court", True):
@@ -151,7 +176,8 @@ def ending(story, cfg, state, clue=None):
     if clue:
         story["clue"] = clue
         story["cast"].append({"id": "dottie", **SPECIAL["Dottie"]})
-        beats.append(beat("dottie", clue, "clocktower", monster="all", hint=True, hold=.7, emotions={"dottie": "nervous"}))
+        beats.append(beat("dottie", clue, "clocktower", hint=True, hold=.9,
+                          monster=("murk", "tock", "hush", "all")[state["clue"] % 4], soon=soon, emotions={"dottie": "nervous"}))
     line = "Follow, before this town forgets again." if story.get("chapter") is not None else cfg.get("outro_line")
     if line:
         beats.append({**beat("narrator", line, "outro"), "on_screen": [], "emotions": {}, "outro": True})

@@ -60,6 +60,7 @@ SHAPE = """{
  "caption": "one funny sentence for the post, no hashtags",
  "topics": ["the 1 or 2 that best describe what the story is about"],
  "petty": "a whole number 20 to 99, how petty the payback was, honest and varied",
+ "hint": "only if asked for below, otherwise null",
  "case": "a funny 2 to 5 word name for this story as a court case, such as the singing fish or the birthday cones",
  "cast": [{"id":"me","name":"a name from the people list"},{"id":"boss","name":"another name from the list"}],
  "beats": [{"speaker":"narrator or a cast id","text":"...","scene":"...","time":"...",
@@ -71,7 +72,7 @@ insert, when used, is {"kind":"phone","from":"Name","lines":["short text","short
 or {"kind":"note","heading":"...","lines":["...","..."]}."""
 
 
-def write_story(cfg, history, star=None, back=None):
+def write_story(cfg, history, star=None, back=None, secret=""):
     recent = "\n".join(f"- {h['title']}: {h.get('premise', '')}" for h in history[-150:]) or "(none yet)"
     models = cfg["gemini_models"]
     star = star or back
@@ -129,7 +130,8 @@ Rules:
   medicine, fuel, fire, chemicals, spying in private places, or getting an innocent person hurt or fired.
   The narrator wins with wit, patience, rules or the other person's own words. A script that breaks this is unsafe.
 - It is fiction: never claim it really happened. No slurs, sex, self-harm, weapons, violence,
-  medical claims, politics, religion jokes, real people or real companies."""
+  medical claims, politics, religion jokes, real people or real companies.
+{secret}"""
     draft = ask("You write sharp, funny short-form scripts.\n" + base, models, 1.0)
 
     problem = ""
@@ -241,6 +243,7 @@ def clean(s, cfg, history=(), lore=False):
         out["petty"] = min(99, max(15, int(float(s.get("petty")))))
     except (TypeError, ValueError):
         out["petty"] = None
+    out["hint"] = str(s.get("hint") or "").strip()[:160] or None
     out["case"] = re.sub(r"[^\w' -]", "", str(s.get("case") or "")).strip()[:32]
     if isinstance(s.get("returning"), dict):
         out["returning"] = s["returning"]
@@ -298,7 +301,7 @@ def clean(s, cfg, history=(), lore=False):
     if not cfg["min_words"] * .96 <= words <= cfg["max_words"] * 1.15:
         raise StoryError(f"it has {words} spoken words; it needs {cfg['min_words']} to {cfg['max_words']}")
     everything = " ".join([out["title"], out["caption"], out["question"]] + [b["text"] for b in beats] +
-                          [l for b in beats if b["insert"] for l in b["insert"]["lines"] + [b["insert"]["heading"]]])
+                          [out["hint"] or "", out["case"]] + [l for b in beats if b["insert"] for l in b["insert"]["lines"] + [b["insert"]["heading"]]])
     hit = BLOCKED.search(everything)
     if hit:
         raise StoryError(f'it uses "{hit.group()}", which is not allowed')

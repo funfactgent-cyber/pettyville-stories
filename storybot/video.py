@@ -133,6 +133,8 @@ class Film:
             self.people(c, b, shot, t, local, f, prev, moved)
         if b.get("coat"):
             monsters.raincoat(c, 540, 1500, 1.15, t, True)
+        if b.get("soon") and local > .5:
+            self.label(c, b["soon"], 1690, max(.01, pop((local - .5) / .3)), 54, "#F2C230", 1)
         if b.get("court"):
             self.bench(c, local)
         c.restore()
