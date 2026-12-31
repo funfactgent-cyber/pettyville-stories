@@ -1,7 +1,9 @@
 """The three original monsters of Pettyville, and the man in the yellow raincoat."""
-import math
+import math, os
 import skia
 from .people import INK, fill, line, oval, rgb, shape
+
+FONT = os.path.join(os.path.dirname(__file__), "..", "fonts", "ArchivoBlack-Regular.ttf")
 
 
 def glow(c, x, y, r, col, a=.55):
@@ -121,4 +123,42 @@ def raincoat(c, x, y, s, t, near=False):
         c.drawPath(oval(k * 32, -690, 11, 13 if t % 3.7 > .13 else 2), fill(rgb("#FFF6E3")))
     if near:
         m = skia.Path(); m.moveTo(-26, -640); m.quadTo(0, -626, 26, -640); c.drawPath(m, line(rgb("#FFF6E3"), 6))
+    c.restore()
+
+
+def trace(c, kind, x, y, t):
+    """A subtle hint: one odd little thing in the background. Nobody mentions it."""
+    c.save(); c.translate(x, y)
+    if kind == "boot":                                    # Pip's other red boot, on a ledge
+        c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(-78, 42, 78, 58), 5, 5), fill(rgb("#7A4F35")))
+        p = skia.Path(); p.moveTo(-34, -52); p.lineTo(14, -52); p.lineTo(16, 0); p.cubicTo(60, 0, 62, 40, 58, 42); p.lineTo(-36, 42); p.close(); shape(c, p, rgb("#E5484D"))
+        c.drawLine(-34, -36, 13, -36, line(rgb("#FFF6E3"), 7))
+        for k in range(2):
+            d = (t * .7 + k * .5) % 1; c.drawCircle(-20 + k * 55, 60 + d * 70, 5 * (1 - d) + 2, fill(rgb("#6FA8D6")))
+    elif kind == "drawing":                               # a child's crayon drawing of three shapes and a small one
+        c.rotate(-5); c.drawRect(skia.Rect.MakeLTRB(-82, -62, 82, 62), fill(rgb("#FFFDF3"))); c.drawRect(skia.Rect.MakeLTRB(-22, -74, 22, -52), fill(rgb("#F2D98A")))
+        m = skia.Path(); m.moveTo(-70, 44); m.quadTo(-44, -34, -14, 44); c.drawPath(m, line(rgb("#3FA66B"), 7))
+        for k in (-52, -42, -32):
+            c.drawCircle(k, 16, 4, fill(rgb("#3FA66B")))
+        c.drawCircle(12, -20, 15, line(rgb("#C98A2B"), 6)); c.drawLine(12, -4, 12, 44, line(rgb("#C98A2B"), 7)); c.drawLine(12, -20, 19, -28, line(rgb("#C98A2B"), 4))
+        h = skia.Path(); h.moveTo(38, 44); h.lineTo(44, -34); h.lineTo(62, -34); h.lineTo(70, 44); h.lineTo(60, 32); h.lineTo(53, 44); h.lineTo(46, 32); h.close(); c.drawPath(h, line(rgb("#7A5BC9"), 6))
+        c.drawCircle(-6, 22, 6, line(rgb("#E5484D"), 4)); c.drawLine(-6, 28, -6, 44, line(rgb("#E5484D"), 5))
+    elif kind == "clock":                                 # a wall clock with one hour too many
+        shape(c, oval(0, 0, 76, 76), rgb("#5C3A2E")); c.drawPath(oval(0, 0, 63, 63), fill(rgb("#FFF6E3")))
+        f = skia.Font(skia.Typeface.MakeFromFile(FONT), 19)
+        for k in range(1, 14):
+            a = k * 2 * math.pi / 13; w = f.measureText(str(k)); c.drawString(str(k), math.sin(a) * 49 - w / 2, -math.cos(a) * 49 + 7, f, fill(rgb("#C93A3F") if k == 13 else INK))
+        c.drawLine(0, 0, 0, -34, line(INK, 5)); c.drawLine(0, 0, -3, -24, line(INK, 8)); c.drawCircle(0, 0, 6, fill(INK))
+    elif kind == "steps":                                 # small wet footprints walking up the wall
+        wet = fill(rgb("#4F7FA8")); wet.setAlphaf(.62)
+        for k in range(5):
+            c.save(); c.translate((-24 if k % 2 else 24) + k * 7, 72 - k * 40); c.rotate(6)
+            c.drawPath(oval(0, 0, 11, 17), wet)
+            for j in range(4):
+                c.drawCircle(-10 + j * 7, -23 - (2 if j in (1, 2) else 0), 3.6, wet)
+            c.restore()
+    elif kind == "eyes":                                  # there and gone
+        d = fill(rgb("#0D0A1C")); d.setAlphaf(.55); d.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 16)); c.drawPath(oval(0, 0, 86, 46), d)
+        for k in (-1, 0, 1):
+            eye(c, k * 42, -12 if k == 0 else 6, 15, "#C8FF7A", 1.0, 0)
     c.restore()

@@ -81,6 +81,12 @@ class Film:
             if k is not None:
                 self.seen = (beats[k]["start"] + .15, back)
 
+        # Something odd in the background, in a different scene from the raincoat man and clear of the cards on top.
+        free = [k for k in range(1, self.told) if self.shots[k] == "wide" and k != self.lurk and beats[k]["start"] > 2.9 and beats[k]["scene"] in places.SPOT
+                and beats[k]["on_screen"] and len(beats[k]["on_screen"]) < 3 and not beats[k]["impact"] and beats[k]["end"] - beats[k]["start"] > 1.3
+                and not (self.seen and beats[k]["start"] < self.seen[0] + 2.6 and beats[k]["end"] > self.seen[0])]
+        self.spot = rnd.choice(free) if free and story.get("small") else None
+
     def climb(self):
         """How full the Petty Meter is after each beat: it creeps, then jumps at the big moments."""
         n, step = self.told, []
@@ -114,6 +120,10 @@ class Film:
         z = 1.08 + .02 * min(local, 4) + (.05 * (1 - ease(local / .25)) if not moved else 0) + (.22 if shot == "close" else 0)
         c.save(); c.translate(W / 2, 800); c.scale(z, z); c.translate(-W / 2, -800)
         c.drawImageRect(self.back(b), skia.Rect.MakeWH(W, H), skia.SamplingOptions(skia.FilterMode.kLinear))
+        if i == self.spot:
+            x, y = places.SPOT[b["scene"]]
+            if self.s["small"] != "eyes" or abs(local - (b["end"] - b["start"]) / 2) < .55:
+                monsters.trace(c, self.s["small"], x, y, t)
         if i == self.lurk:
             self.lurker(c, b, t)
         if b.get("monster"):

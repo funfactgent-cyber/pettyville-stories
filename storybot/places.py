@@ -22,6 +22,10 @@ PAL = {
     "hallway": [("#D9C9B4", "#B79F82"), ("#C3D3CB", "#94ADA0")],
 }
 
+# A clear bit of wall above everyone's heads, where something odd can sit.
+SPOT = {"office": (525, 420), "kitchen": (545, 640), "living_room": (675, 330), "restaurant": (510, 560), "wedding": (540, 470), "street": (540, 560),
+        "classroom": (540, 560), "store": (540, 170), "bedroom": (540, 380), "backyard": (640, 610), "hallway": (540, 330)}
+
 
 def box(c, l, t, r, b, col, rad=10):
     c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(l, t, r, b), rad, rad), fill(rgb(col)))

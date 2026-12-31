@@ -39,7 +39,7 @@ def make(cfg, story_file, stills):
     history = load(HISTORY)
     place = town.load()
     if story_file:
-        raw = load(story_file); tonight = {"clue": raw.get("clue"), "soon": raw.get("soon")}
+        raw = load(story_file); tonight = {"clue": raw.get("clue"), "soon": raw.get("soon"), "small": raw.get("small")}
         story = writer.clean(raw, {**cfg, "min_words": 60, "max_words": 400}, lore=raw.get("chapter") is not None)
         if raw.get("chapter") is not None:
             story["chapter"] = raw["chapter"]
@@ -56,10 +56,14 @@ def make(cfg, story_file, stills):
             print("Tonight's hint:", tonight["clue"])
     print("Story:", story["title"])
     if not story_file:
-        save("state/last_story.json", {**story, "clue": tonight.get("clue"), "soon": tonight.get("soon")})          # kept so any video can be rebuilt
+        save("state/last_story.json", {**story, "clue": tonight.get("clue"), "soon": tonight.get("soon"),
+                                       "small": tonight.get("small")})          # kept so any video can be rebuilt
     now = datetime.now(timezone.utc)
     sid = now.strftime("%Y%m%d-%H%M%S")
     seed = zlib.crc32(story["title"].encode())
+    if tonight.get("small") and story.get("chapter") is None:
+        story["small"] = tonight["small"]
+        print("Hidden in the background:", story["small"])
     town.ending(story, cfg, place, tonight.get("clue"), tonight.get("soon"))
     speech, beats = sound.narrate(story, cfg)
     want = cfg.get("min_seconds", 0)

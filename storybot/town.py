@@ -1,6 +1,7 @@
 """Everything that ties Pettyville together: returning residents, the Petty Meter, the court, Dottie's clues and the lore.
 
-The town's big secret is told slowly. Every normal video ends on one small hint from Dottie, the town gossip.
+The town's big secret is told slowly. The rhythm is two videos with a subtle hint (something odd in the
+background that nobody mentions), then a slightly bigger one the next morning, said by Dottie, the town gossip.
 Sunday evening's video is a full chapter. The place we have reached is kept in state/town.json."""
 import json, random
 from datetime import datetime
@@ -9,7 +10,8 @@ from difflib import SequenceMatcher
 STATE = "state/town.json"
 EXAMPLE = "Forty guests at that party. I counted forty-one. He was wearing a yellow raincoat."
 LEVELS = [(25, "Mildly Petty"), (50, "Certified Petty"), (75, "Seriously Petty"), (92, "Dangerously Petty"), (101, "Mayor of Pettyville")]
-CHAPTER_DAY, EVENING = 6, "19:15"
+CHAPTER_DAY, MORNING, EVENING = 6, "09:15", "19:15"
+SMALL = ["boot", "drawing", "steps", "clock", "eyes"]        # the subtle ones, in turn
 
 
 def _p(name, voice, pitch, hair, hc, skin, outfit, oc, acc, build, height, age):
@@ -100,7 +102,7 @@ def load():
 
 
 def plan(slot, state):
-    """Sunday evening is a full chapter. Every other video ends on one small hint that leads up to it."""
+    """Sunday evening is a full chapter. Mornings get the bigger hint, the other videos a subtle one."""
     n = state["chapter"]
     if n >= len(CHAPTERS):
         return {}
@@ -111,6 +113,8 @@ def plan(slot, state):
     sunday = when.weekday() == CHAPTER_DAY
     if sunday and when.strftime("%H:%M") == EVENING:
         return {"chapter": n}
+    if when.strftime("%H:%M") != MORNING:
+        return {"small": SMALL[state.get("small", 0) % len(SMALL)]}
     return {"hint": n, "soon": f"Chapter {n + 1}: {'tonight' if sunday else 'Sunday night'}"}
 
 
@@ -147,7 +151,7 @@ def advance(state, story):
     if story.get("chapter") is not None:
         return {**state, "chapter": story["chapter"] + 1, "clue": 0}
     said = [story["clue"]] if story.get("clue") else []
-    return {**state, "clue": state["clue"] + len(said), "hints": (state.get("hints", []) + said)[-60:],
+    return {**state, "small": state.get("small", 0) + bool(story.get("small")), "clue": state["clue"] + len(said), "hints": (state.get("hints", []) + said)[-60:],
             "last_case": {"name": story["case"], "guilty": story["petty"] >= 60} if story.get("case") else state["last_case"]}
 
 
@@ -184,7 +188,7 @@ def ending(story, cfg, state, clue=None, soon=None):
         story["clue"] = clue
         story["cast"].append({"id": "dottie", **SPECIAL["Dottie"]})
         beats.append(beat("dottie", clue, "clocktower", hint=True, hold=.9,
-                          monster=("murk", "tock", "hush", "all")[state["clue"] % 4], soon=soon, emotions={"dottie": "nervous"}))
+                          monster="all" if "tonight" in (soon or "") else ("murk", "tock", "hush")[state["clue"] % 3], soon=soon, emotions={"dottie": "nervous"}))
     line = "Follow, before this town forgets again." if story.get("chapter") is not None else cfg.get("outro_line")
     if line:
         beats.append({**beat("narrator", line, "outro"), "on_screen": [], "emotions": {}, "outro": True})

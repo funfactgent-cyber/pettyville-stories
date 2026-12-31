@@ -62,6 +62,6 @@ Never put a key in a file. The repository is public; secrets are not.
 ## The town and its secret
 
 Every story shares one town (`storybot/town.py`): someone from an earlier story returns, the Petty Meter climbs, Judge Crumb
-asks for a verdict, a man in a yellow raincoat hides in one scene, and Dottie ends on a small hint. On Sunday evenings the
+asks for a verdict, a man in a yellow raincoat hides in one scene, and there is a hint about the secret: subtle (hidden in the background) at 2:15 pm and 7:15 pm, slightly bigger (Dottie) at 9:15 am. On Sunday evenings the
 video is a chapter of the secret instead, from `stories/chapter-1.json` to `chapter-10.json`. `state/town.json` keeps the place.
 Set `court = false` in `settings.toml` to drop the judge.
