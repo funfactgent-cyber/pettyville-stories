@@ -18,7 +18,36 @@
   "dialogue": 0.5,
   "last_line": "By morning, his SUV was tucked tight against his own garage wall.",
   "seconds": null,
-  "slot": "2026-12-29 (first post)"
+  "slot": "2026-12-29 (first post)",
+  "numbers": {
+   "tiktok": [
+    {
+     "at": "2026-12-31T21:17Z",
+     "reactions": 4,
+     "comments": 0,
+     "engagementRate": 5.17,
+     "views": 116,
+     "shares": 2,
+     "reach": 111,
+     "totalTimeWatched": 23.77,
+     "averageTimeWatched": 18.28
+    }
+   ],
+   "instagram": [
+    {
+     "at": "2026-12-31T21:17Z",
+     "reactions": 47,
+     "comments": 0,
+     "engagementRate": 3.95,
+     "views": 1748,
+     "shares": 0,
+     "saves": 3,
+     "totalTimeWatched": 731.19,
+     "averageTimeWatched": 34.54,
+     "reach": 1266
+    }
+   ]
+  }
  },
  "My roommate weaponized dish duty against me": {
   "hook": "My roommate rigged our dish schedule, so I trapped her in her own kitchen math.",
@@ -42,7 +71,36 @@
   "dialogue": 0.44,
   "last_line": "Math doesn't lie, Priya.",
   "seconds": null,
-  "slot": "2026-12-29 19:15"
+  "slot": "2026-12-29 19:15",
+  "numbers": {
+   "tiktok": [
+    {
+     "at": "2026-12-31T21:17Z",
+     "reactions": 5,
+     "comments": 0,
+     "engagementRate": 3.94,
+     "views": 127,
+     "shares": 0,
+     "reach": 115,
+     "totalTimeWatched": 27.57,
+     "averageTimeWatched": 21.21
+    }
+   ],
+   "instagram": [
+    {
+     "at": "2026-12-31T21:17Z",
+     "reactions": 37,
+     "comments": 0,
+     "engagementRate": 3.5,
+     "views": 1234,
+     "shares": 0,
+     "saves": 1,
+     "totalTimeWatched": 745.34,
+     "averageTimeWatched": 41.18,
+     "reach": 1086
+    }
+   ]
+  }
  },
  "I made my entitled roommate buy her gown": {
   "hook": "I turned my roommate’s borrowed gala dress into an unreturnable six-hundred-dollar purchase overnight.",
@@ -70,7 +128,36 @@
   "dialogue": 0.5,
   "last_line": "Enjoy your lovely new six-hundred-dollar gown, roommate.",
   "seconds": null,
-  "slot": "2026-12-30 09:15"
+  "slot": "2026-12-30 09:15",
+  "numbers": {
+   "tiktok": [
+    {
+     "at": "2026-12-31T21:17Z",
+     "reactions": 2,
+     "comments": 0,
+     "engagementRate": 4.55,
+     "views": 44,
+     "shares": 0,
+     "reach": 44,
+     "totalTimeWatched": 11.42,
+     "averageTimeWatched": 14.27
+    }
+   ],
+   "instagram": [
+    {
+     "at": "2026-12-31T21:17Z",
+     "reactions": 15,
+     "comments": 0,
+     "engagementRate": 1.59,
+     "views": 1271,
+     "shares": 0,
+     "saves": 3,
+     "totalTimeWatched": 563.94,
+     "averageTimeWatched": 30,
+     "reach": 1135
+    }
+   ]
+  }
  },
  "How I cured my neighbor's fake deafness": {
   "hook": "I cured my neighbor's selective deafness with a single, battery-powered novelty singing fish.",
@@ -96,7 +183,36 @@
   "dialogue": 0.4,
   "last_line": "Wonderful news. It seems your selective hearing is completely cured.",
   "seconds": null,
-  "slot": "2026-12-30 14:15"
+  "slot": "2026-12-30 14:15",
+  "numbers": {
+   "tiktok": [
+    {
+     "at": "2026-12-31T21:17Z",
+     "reactions": 2,
+     "comments": 0,
+     "engagementRate": 2,
+     "views": 100,
+     "shares": 0,
+     "reach": 85,
+     "totalTimeWatched": 36.17,
+     "averageTimeWatched": 20.67
+    }
+   ],
+   "instagram": [
+    {
+     "at": "2026-12-31T21:17Z",
+     "reactions": 31,
+     "comments": 0,
+     "engagementRate": 3.21,
+     "views": 1131,
+     "shares": 0,
+     "saves": 1,
+     "totalTimeWatched": 532.17,
+     "averageTimeWatched": 31.27,
+     "reach": 998
+    }
+   ]
+  }
  },
  "I ruined my neighbor's weekend smoker": {
   "hook": "I turned my neighbor's prized barbecue into rubber using my smart watch.",
@@ -122,7 +238,36 @@
   "dialogue": 0.44,
   "last_line": "Must be that public curb cross-breeze, Hank. Barbecue physics.",
   "seconds": null,
-  "slot": "2026-12-30 19:15"
+  "slot": "2026-12-30 19:15",
+  "numbers": {
+   "tiktok": [
+    {
+     "at": "2026-12-31T21:17Z",
+     "reactions": 0,
+     "comments": 0,
+     "engagementRate": 0,
+     "views": 57,
+     "shares": 0,
+     "reach": 0,
+     "totalTimeWatched": 14.02,
+     "averageTimeWatched": 13.57
+    }
+   ],
+   "instagram": [
+    {
+     "at": "2026-12-31T21:17Z",
+     "reactions": 1,
+     "comments": 0,
+     "engagementRate": 0.9,
+     "views": 125,
+     "shares": 0,
+     "saves": 0,
+     "totalTimeWatched": 40.33,
+     "averageTimeWatched": 21.23,
+     "reach": 111
+    }
+   ]
+  }
  },
  "I outsmarted my neighbor's fake reservation": {
   "hook": "I bought my neighbor's diner booth reservation for a single dollar.",
@@ -148,6 +293,67 @@
   "dialogue": 0.56,
   "last_line": "You can buy your reservation back, but it costs two.",
   "seconds": null,
-  "slot": "2026-12-31 09:15"
+  "slot": "2026-12-31 09:15",
+  "numbers": {
+   "tiktok": [
+    {
+     "at": "2026-12-31T21:17Z",
+     "reactions": 2,
+     "comments": 0,
+     "engagementRate": 2.67,
+     "views": 75,
+     "shares": 0,
+     "reach": 0,
+     "totalTimeWatched": 11.48,
+     "averageTimeWatched": 8.84
+    }
+   ],
+   "instagram": [
+    {
+     "at": "2026-12-31T21:17Z",
+     "reactions": 2,
+     "comments": 0,
+     "engagementRate": 1.72,
+     "views": 119,
+     "shares": 0,
+     "saves": 0,
+     "totalTimeWatched": 27.89,
+     "averageTimeWatched": 14.3,
+     "reach": 116
+    }
+   ]
+  }
+ },
+ "I Made My Neighbor's Lawn Talk": {
+  "slot": "2026-12-31 14:15",
+  "hook": "My neighbor stole my lawn gear for a contest, so I grew a public confession.",
+  "premise": "When Victor wins Lawn of the Month using my aerator and insults my garden, I reveal the micro-clover seeds I planted in his turf.",
+  "question": "Did the clover go too far?",
+  "topics": [
+   "neighbor",
+   "friends"
+  ],
+  "mood": "sneaky",
+  "petty": 92,
+  "case": "The Clover Confession",
+  "chapter": null,
+  "hint": "boot",
+  "returning": "Victor",
+  "voices": {
+   "Sanjay": "Duke",
+   "Victor": "Jax",
+   "Gloria": "Stella"
+  },
+  "places": [
+   "backyard",
+   "living_room",
+   "restaurant",
+   "street"
+  ],
+  "beats": 12,
+  "words": 140,
+  "dialogue": 0.58,
+  "last_line": "Consider it Pettyville’s first self-crediting lawn.",
+  "seconds": 63
  }
 }

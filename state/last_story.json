@@ -1,63 +1,63 @@
 {
- "title": "I outsmarted my neighbor's fake reservation",
- "premise": "Ingrid uses diner lost-and-found policy to buy the scarf an entitled neighbor uses to hog the best booth.",
- "question": "Who was wrong about the diner booth?",
- "caption": "Administrative neutrality beats an internationally recognized reservation every time.",
+ "title": "I Made My Neighbor's Lawn Talk",
+ "premise": "When Victor wins Lawn of the Month using my aerator and insults my garden, I reveal the micro-clover seeds I planted in his turf.",
+ "question": "Did the clover go too far?",
+ "caption": "Always check the seed hopper before you decide to brag.",
  "mood": "sneaky",
- "petty": 86,
- "case": "the one dollar scarf",
+ "petty": 92,
+ "case": "The Clover Confession",
  "cast": [
   {
    "id": "me",
-   "name": "Ingrid",
-   "voice": "bf_lily",
-   "pitch": 0.99,
-   "hair": "braids",
-   "hair_color": "blonde",
-   "skin": "1",
-   "outfit": "sweater",
-   "outfit_color": "blue",
-   "accessory": "none",
-   "build": "broad",
-   "height": 1.04,
-   "age": "adult"
-  },
-  {
-   "id": "beatrice",
-   "name": "Beatrice",
-   "voice": "bf_alice",
-   "pitch": 0.93,
-   "hair": "bun",
-   "hair_color": "white",
-   "skin": "1",
-   "outfit": "dress",
-   "outfit_color": "grey",
-   "accessory": "pearls",
-   "build": "slim",
-   "height": 0.93,
+   "name": "Sanjay",
+   "voice": "bm_lewis",
+   "pitch": 0.98,
+   "hair": "short",
+   "hair_color": "grey",
+   "skin": "4",
+   "outfit": "shirt",
+   "outfit_color": "orange",
+   "accessory": "mustache",
+   "build": "average",
+   "height": 0.96,
    "age": "older"
   },
   {
-   "id": "simone",
-   "name": "Simone",
-   "voice": "af_kore",
-   "pitch": 1.02,
-   "hair": "afro",
-   "hair_color": "darkbrown",
-   "skin": "5",
+   "id": "victor",
+   "name": "Victor",
+   "voice": "am_fenrir",
+   "pitch": 0.97,
+   "hair": "balding",
+   "hair_color": "grey",
+   "skin": "1",
    "outfit": "suit",
-   "outfit_color": "pink",
-   "accessory": "none",
+   "outfit_color": "navy",
+   "accessory": "mustache",
    "build": "average",
-   "height": 1.03,
-   "age": "adult"
+   "height": 1.02,
+   "age": "older"
+  },
+  {
+   "id": "gloria",
+   "name": "Gloria",
+   "voice": "bf_isabella",
+   "pitch": 0.95,
+   "hair": "curly",
+   "hair_color": "grey",
+   "skin": "4",
+   "outfit": "dress",
+   "outfit_color": "purple",
+   "accessory": "pearls",
+   "build": "broad",
+   "height": 0.94,
+   "age": "older"
   }
  ],
  "beats": [
   {
    "speaker": "narrator",
-   "text": "I bought my neighbor's diner booth reservation for a single dollar.",
-   "scene": "restaurant",
+   "text": "My neighbor stole my lawn gear for a contest, so I grew a public confession.",
+   "scene": "street",
    "time": "day",
    "on_screen": [
     "me"
@@ -70,83 +70,34 @@
    "insert": null
   },
   {
-   "speaker": "narrator",
-   "text": "Every dawn, Beatrice drops her lavender scarf across Rosa's prime booth, then disappears.",
-   "scene": "restaurant",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "beatrice"
-   ],
-   "emotions": {
-    "me": "neutral",
-    "beatrice": "smug"
-   },
-   "poses": {},
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "narrator",
-   "text": "Commuters queue out the door while Beatrice takes a two-hour stroll around Lake Pettyville.",
-   "scene": "street",
-   "time": "day",
-   "on_screen": [
-    "beatrice"
-   ],
-   "emotions": {
-    "beatrice": "happy"
-   },
-   "poses": {},
-   "impact": false,
-   "insert": null
-  },
-  {
    "speaker": "me",
-   "text": "Beatrice, people are waiting outside in the cold while you hold four empty seats.",
-   "scene": "street",
+   "text": "Victor, you need to return my aerator before the grass gets too tall.",
+   "scene": "backyard",
    "time": "day",
    "on_screen": [
     "me",
-    "beatrice"
-   ],
-   "emotions": {
-    "me": "angry",
-    "beatrice": "smug"
-   },
-   "poses": {},
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "beatrice",
-   "text": "Rosa knows my bad hip requires twenty minutes of morning sunshine after my walk.",
-   "scene": "street",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "beatrice"
+    "victor"
    ],
    "emotions": {
     "me": "neutral",
-    "beatrice": "smug"
+    "victor": "smug"
    },
    "poses": {},
    "impact": false,
    "insert": null
   },
   {
-   "speaker": "beatrice",
-   "text": "Besides, an unattended garment is an internationally recognized reservation, Ingrid.",
-   "scene": "street",
+   "speaker": "victor",
+   "text": "A true artist uses whatever is lying around, Sanjay. My stripes are immaculate.",
+   "scene": "backyard",
    "time": "day",
    "on_screen": [
     "me",
-    "beatrice"
+    "victor"
    ],
    "emotions": {
     "me": "suspicious",
-    "beatrice": "smug"
+    "victor": "smug"
    },
    "poses": {},
    "impact": false,
@@ -154,89 +105,67 @@
   },
   {
    "speaker": "narrator",
-   "text": "After exposing my old boss's pastry theft, I strictly respect posted procedure.",
-   "scene": "hallway",
+   "text": "He won the Lawn of the Month award and hit Rosa’s Diner to flaunt it.",
+   "scene": "restaurant",
    "time": "day",
    "on_screen": [
-    "me"
+    "victor",
+    "gloria"
    ],
    "emotions": {
-    "me": "smug"
+    "victor": "happy",
+    "gloria": "neutral"
    },
    "poses": {},
    "impact": false,
    "insert": null
   },
   {
-   "speaker": "narrator",
-   "text": "Rosa's official diner lost-and-found rules hung right beside the coat hooks.",
-   "scene": "hallway",
-   "time": "day",
-   "on_screen": [
-    "me"
-   ],
-   "emotions": {
-    "me": "neutral"
-   },
-   "poses": {},
-   "impact": false,
-   "insert": {
-    "kind": "note",
-    "from": "",
-    "heading": "Rosa's Policy",
-    "lines": [
-     "Unattended items are lost.",
-     "Moved to clearance bin.",
-     "Sold immediately for $1."
-    ]
-   }
-  },
-  {
-   "speaker": "me",
-   "text": "Simone, someone abandoned this purple scarf unattended in booth one.",
-   "scene": "hallway",
+   "speaker": "victor",
+   "text": "Some grow weed soup. Winners like me cultivate pure, thick Kentucky bluegrass.",
+   "scene": "restaurant",
    "time": "day",
    "on_screen": [
     "me",
-    "simone"
+    "victor"
    ],
    "emotions": {
     "me": "neutral",
-    "simone": "neutral"
+    "victor": "smug"
    },
    "poses": {},
    "impact": false,
    "insert": null
   },
   {
-   "speaker": "simone",
-   "text": "Clearance bin instantly. House rules are house rules.",
-   "scene": "hallway",
+   "speaker": "victor",
+   "text": "Besides, you never labeled the machine, so it’s fair game for anyone.",
+   "scene": "restaurant",
    "time": "day",
    "on_screen": [
     "me",
-    "simone"
+    "victor"
    ],
    "emotions": {
-    "me": "smug",
-    "simone": "neutral"
+    "me": "neutral",
+    "victor": "smug"
    },
    "poses": {},
    "impact": false,
    "insert": null
   },
   {
-   "speaker": "me",
-   "text": "Ring it up, Simone. Here is my one dollar.",
-   "scene": "hallway",
+   "speaker": "gloria",
+   "text": "Victor, the last time you stole credit, those pastries really exposed you.",
+   "scene": "restaurant",
    "time": "day",
    "on_screen": [
-    "me",
-    "simone"
+    "victor",
+    "gloria"
    ],
    "emotions": {
-    "me": "smug",
-    "simone": "smug"
+    "victor": "nervous",
+    "gloria": "smug"
    },
    "poses": {},
    "impact": false,
@@ -244,8 +173,8 @@
   },
   {
    "speaker": "narrator",
-   "text": "I sat in the sunny booth, ordered pancakes, and wore my new purchase.",
-   "scene": "restaurant",
+   "text": "Two weeks later, the neighborhood group chat blew up.",
+   "scene": "living_room",
    "time": "day",
    "on_screen": [
     "me"
@@ -255,37 +184,60 @@
    },
    "poses": {},
    "impact": false,
+   "insert": {
+    "kind": "phone",
+    "from": "Gloria",
+    "heading": "",
+    "lines": [
+     "Victor is screaming.",
+     "Check his front yard!"
+    ]
+   }
+  },
+  {
+   "speaker": "narrator",
+   "text": "I’d loaded quick-sprouting micro-clover into the hopper before I lent it out.",
+   "scene": "living_room",
+   "time": "day",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "smug"
+   },
+   "poses": {},
+   "impact": false,
    "insert": null
   },
   {
    "speaker": "narrator",
-   "text": "Beatrice swept in two hours later, saw me, and froze.",
-   "scene": "restaurant",
+   "text": "The leaves blend in, but the white blooms don’t lie.",
+   "scene": "street",
    "time": "day",
    "on_screen": [
     "me",
-    "beatrice"
+    "victor"
    ],
    "emotions": {
-    "me": "neutral",
-    "beatrice": "shocked"
+    "me": "laughing",
+    "victor": "shocked"
    },
    "poses": {},
    "impact": true,
    "insert": null
   },
   {
-   "speaker": "beatrice",
-   "text": "You are in my booth, and you stole my handmade scarf!",
-   "scene": "restaurant",
+   "speaker": "gloria",
+   "text": "It’s actually quite poetic, Victor. It spells 'BORROWED MOWER' in flowers.",
+   "scene": "street",
    "time": "day",
    "on_screen": [
-    "me",
-    "beatrice"
+    "victor",
+    "gloria"
    ],
    "emotions": {
-    "me": "neutral",
-    "beatrice": "angry"
+    "victor": "angry",
+    "gloria": "laughing"
    },
    "poses": {},
    "impact": false,
@@ -293,47 +245,31 @@
   },
   {
    "speaker": "me",
-   "text": "Bought it legally for one dollar, Beatrice. Cash only.",
-   "scene": "restaurant",
+   "text": "Consider it Pettyville’s first self-crediting lawn.",
+   "scene": "street",
    "time": "day",
    "on_screen": [
     "me",
-    "beatrice"
+    "victor"
    ],
    "emotions": {
     "me": "smug",
-    "beatrice": "shocked"
+    "victor": "angry"
    },
    "poses": {},
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "me",
-   "text": "You can buy your reservation back, but it costs two.",
-   "scene": "restaurant",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "beatrice"
-   ],
-   "emotions": {
-    "me": "smug",
-    "beatrice": "angry"
-   },
-   "poses": {},
-   "impact": false,
+   "impact": true,
    "insert": null
   }
  ],
  "topics": [
-  "restaurant",
-  "neighbor"
+  "neighbor",
+  "friends"
  ],
  "returning": {
-  "name": "Ingrid",
+  "name": "Victor",
   "title": "I Trapped My Credit-Stealing Boss"
  },
- "clue": "That lavender scarf belonged to Pip. Three things took him from the dark water.",
- "soon": "Chapter 1: Sunday night"
+ "clue": null,
+ "soon": null,
+ "small": "boot"
 }
