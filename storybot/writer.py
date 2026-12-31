@@ -12,7 +12,7 @@ class StoryError(Exception):
     pass
 
 
-def ask(prompt, models, temperature=1.0, tries=4, patience=180):
+def ask(prompt, models, temperature=1.0, tries=2, patience=150):
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
         raise StoryError("GEMINI_API_KEY is missing. Add it as a repository secret (see README).")

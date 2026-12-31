@@ -58,3 +58,10 @@ Never put a key in a file. The repository is public; secrets are not.
 - A blocked-word list stops violent or sexual words and "true story" claims. It is basic, not perfect.
 - Posts carry each platform's AI label, and captions say the story is fiction.
 - If one platform fails, the others still post, and the run shows as failed so GitHub emails you.
+
+## The town and its secret
+
+Every story shares one town (`storybot/town.py`): someone from an earlier story returns, the Petty Meter climbs, Judge Crumb
+asks for a verdict, a man in a yellow raincoat hides in one scene, and Dottie ends on a small hint. On Sunday evenings the
+video is a chapter of the secret instead, from `stories/chapter-1.json` to `chapter-10.json`. `state/town.json` keeps the place.
+Set `court = false` in `settings.toml` to drop the judge.
