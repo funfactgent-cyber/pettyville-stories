@@ -1,0 +1,153 @@
+{
+ "My neighbor blocked our shared driveway": {
+  "hook": "My neighbor Trent started parking his giant SUV diagonally across our shared driveway.",
+  "premise": "A neighbor parks his SUV diagonally to guard his doors with motion sensors, so the narrator draws a hopscotch grid right beside it.",
+  "question": "Would you jump on square seven?",
+  "topics": [],
+  "mood": "sneaky",
+  "petty": null,
+  "case": null,
+  "chapter": null,
+  "hint": null,
+  "returning": null,
+  "places": [
+   "street"
+  ],
+  "beats": 14,
+  "words": 166,
+  "dialogue": 0.5,
+  "last_line": "By morning, his SUV was tucked tight against his own garage wall.",
+  "seconds": null,
+  "slot": "2026-12-29 (first post)"
+ },
+ "My roommate weaponized dish duty against me": {
+  "hook": "My roommate rigged our dish schedule, so I trapped her in her own kitchen math.",
+  "premise": "Andre uses miniature dollhouse pans to beat Priya's automated dish-cleaning algorithm.",
+  "question": "Who crossed the line: Priya or Andre?",
+  "topics": [],
+  "mood": "sneaky",
+  "petty": null,
+  "case": null,
+  "chapter": null,
+  "hint": null,
+  "returning": null,
+  "places": [
+   "bedroom",
+   "hallway",
+   "kitchen",
+   "living_room"
+  ],
+  "beats": 16,
+  "words": 195,
+  "dialogue": 0.44,
+  "last_line": "Math doesn't lie, Priya.",
+  "seconds": null,
+  "slot": "2026-12-29 19:15"
+ },
+ "I made my entitled roommate buy her gown": {
+  "hook": "I turned my roommate’s borrowed gala dress into an unreturnable six-hundred-dollar purchase overnight.",
+  "premise": "Tasha stops her roommate from turning their closet into a fraudulent luxury showroom by locking a price tag in plain sight.",
+  "question": "Did I trap her, or did she deserve it?",
+  "topics": [
+   "roommate",
+   "relationships"
+  ],
+  "mood": "sneaky",
+  "petty": null,
+  "case": null,
+  "chapter": null,
+  "hint": null,
+  "returning": null,
+  "places": [
+   "bedroom",
+   "hallway",
+   "kitchen",
+   "living_room",
+   "store"
+  ],
+  "beats": 18,
+  "words": 204,
+  "dialogue": 0.5,
+  "last_line": "Enjoy your lovely new six-hundred-dollar gown, roommate.",
+  "seconds": null,
+  "slot": "2026-12-30 09:15"
+ },
+ "How I cured my neighbor's fake deafness": {
+  "hook": "I cured my neighbor's selective deafness with a single, battery-powered novelty singing fish.",
+  "premise": "Nia uses a motion-activated singing novelty fish to stop her neighbor Helen from hoarding her misdelivered packages under the guise of poor hearing.",
+  "question": "Did the disco fish go too far?",
+  "topics": [
+   "neighbor"
+  ],
+  "mood": "sneaky",
+  "petty": null,
+  "case": null,
+  "chapter": null,
+  "hint": null,
+  "returning": null,
+  "places": [
+   "bedroom",
+   "hallway",
+   "living_room",
+   "street"
+  ],
+  "beats": 15,
+  "words": 204,
+  "dialogue": 0.4,
+  "last_line": "Wonderful news. It seems your selective hearing is completely cured.",
+  "seconds": null,
+  "slot": "2026-12-30 14:15"
+ },
+ "I ruined my neighbor's weekend smoker": {
+  "hook": "I turned my neighbor's prized barbecue into rubber using my smart watch.",
+  "premise": "Hank smoked brisket into Marcus's intake vent, so Marcus remotely set his Bluetooth smoker to room temp.",
+  "question": "Was Marcus wrong to ruin the brisket?",
+  "topics": [
+   "neighbor",
+   "food"
+  ],
+  "mood": "sneaky",
+  "petty": null,
+  "case": null,
+  "chapter": null,
+  "hint": null,
+  "returning": null,
+  "places": [
+   "kitchen",
+   "living_room",
+   "street"
+  ],
+  "beats": 18,
+  "words": 203,
+  "dialogue": 0.44,
+  "last_line": "Must be that public curb cross-breeze, Hank. Barbecue physics.",
+  "seconds": null,
+  "slot": "2026-12-30 19:15"
+ },
+ "I outsmarted my neighbor's fake reservation": {
+  "hook": "I bought my neighbor's diner booth reservation for a single dollar.",
+  "premise": "Ingrid uses diner lost-and-found policy to buy the scarf an entitled neighbor uses to hog the best booth.",
+  "question": "Who was wrong about the diner booth?",
+  "topics": [
+   "restaurant",
+   "neighbor"
+  ],
+  "mood": "sneaky",
+  "petty": 86,
+  "case": "the one dollar scarf",
+  "chapter": null,
+  "hint": "That lavender scarf belonged to Pip. Three things took him from the dark water.",
+  "returning": "Ingrid",
+  "places": [
+   "hallway",
+   "restaurant",
+   "street"
+  ],
+  "beats": 16,
+  "words": 179,
+  "dialogue": 0.56,
+  "last_line": "You can buy your reservation back, but it costs two.",
+  "seconds": null,
+  "slot": "2026-12-31 09:15"
+ }
+}

@@ -6,6 +6,7 @@ import argparse, json, os, shutil, sys, time, tomllib, zlib
 from datetime import datetime, timezone
 
 HISTORY, POSTED, LATEST, STATS = "state/history.json", "state/posted.json", "out/latest.json", "state/stats.json"
+VIDEOS = "state/videos.json"          # what each video was made of and how it did over time
 
 
 def load(p):
@@ -21,9 +22,10 @@ def save(p, x):
 def comeback(cfg, history):
     """Looks up how recent stories did, then maybe brings a favourite back. Never stops a video being made."""
     from storybot import favorites, poster
-    stats = load(STATS)
+    stats, videos = load(STATS), load(VIDEOS)
     try:
-        save(STATS, favorites.refresh(stats, history, load(POSTED), poster.call))
+        save(STATS, favorites.refresh(stats, history, load(POSTED), poster.call, log=videos))
+        save(VIDEOS, videos)
     except Exception as e:
         print("Could not read the latest numbers, carrying on without them:", str(e)[:200])
     print("Viewer favourites so far:", ", ".join(favorites.ranking(stats, history)) or "not enough views yet")
@@ -31,6 +33,16 @@ def comeback(cfg, history):
     if star:
         print("Bringing back:", star["name"])
     return star
+
+
+def recipe(story, seconds=None):
+    """The ingredients of a story, for working out later what the popular ones have in common."""
+    told = [b for b in story["beats"] if not (b.get("outro") or b.get("court") or b.get("hint"))]
+    return {"hook": told[0]["text"], "premise": story["premise"], "question": story["question"], "topics": story.get("topics", []),
+            "mood": story["mood"], "petty": story.get("petty"), "case": story.get("case"), "chapter": story.get("chapter"),
+            "hint": story.get("clue") or story.get("small"), "returning": (story.get("returning") or {}).get("name"),
+            "places": sorted({b["scene"] for b in told}), "beats": len(told), "words": sum(len(b["text"].split()) for b in told),
+            "dialogue": round(sum(b["speaker"] != "narrator" for b in told) / len(told), 2), "last_line": told[-1]["text"], "seconds": seconds}
 
 
 def make(cfg, story_file, stills):
@@ -90,6 +102,9 @@ def make(cfg, story_file, stills):
         history.append({"date": now.strftime("%Y-%m-%d"), "title": story["title"], "premise": story["premise"],
                         "cast": [c["name"] for c in story["cast"] if c["name"] not in town.SPECIAL]})
         save(HISTORY, history)
+        videos = load(VIDEOS)
+        videos.setdefault(story["title"], {}).update(slot=os.environ.get("SLOT", ""), **recipe(story, round(beats[-1]["end"])))
+        save(VIDEOS, videos)
         save(town.STATE, town.advance(place, story))
     shutil.rmtree("site", ignore_errors=True); shutil.copytree("web", "site")
     shutil.copy(path, f"site/{sid}.mp4")
