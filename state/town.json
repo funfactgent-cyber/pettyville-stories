@@ -1,5 +1,11 @@
 {
  "chapter": 0,
- "clue": 0,
- "last_case": null
+ "clue": 1,
+ "last_case": {
+  "name": "the one dollar scarf",
+  "guilty": true
+ },
+ "hints": [
+  "That lavender scarf belonged to Pip. Three things took him from the dark water."
+ ]
 }

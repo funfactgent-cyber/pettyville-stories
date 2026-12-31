@@ -1,227 +1,161 @@
 {
- "title": "I ruined my neighbor's weekend smoker",
- "premise": "Hank smoked brisket into Marcus's intake vent, so Marcus remotely set his Bluetooth smoker to room temp.",
- "question": "Was Marcus wrong to ruin the brisket?",
- "caption": "Never boast about your passwordless Bluetooth grill to the neighbors you are smoking out.",
+ "title": "I outsmarted my neighbor's fake reservation",
+ "premise": "Ingrid uses diner lost-and-found policy to buy the scarf an entitled neighbor uses to hog the best booth.",
+ "question": "Who was wrong about the diner booth?",
+ "caption": "Administrative neutrality beats an internationally recognized reservation every time.",
  "mood": "sneaky",
+ "petty": 86,
+ "case": "the one dollar scarf",
  "cast": [
   {
    "id": "me",
-   "name": "Marcus",
-   "voice": "am_michael",
-   "pitch": 0.95,
-   "hair": "flat_top",
-   "hair_color": "black",
-   "skin": "6",
+   "name": "Ingrid",
+   "voice": "bf_lily",
+   "pitch": 0.99,
+   "hair": "braids",
+   "hair_color": "blonde",
+   "skin": "1",
    "outfit": "sweater",
-   "outfit_color": "yellow",
+   "outfit_color": "blue",
    "accessory": "none",
    "build": "broad",
-   "height": 1.05,
+   "height": 1.04,
    "age": "adult"
   },
   {
-   "id": "Hank",
-   "name": "Hank",
-   "voice": "am_onyx",
-   "pitch": 0.94,
-   "hair": "bald",
-   "hair_color": "brown",
+   "id": "beatrice",
+   "name": "Beatrice",
+   "voice": "bf_alice",
+   "pitch": 0.93,
+   "hair": "bun",
+   "hair_color": "white",
    "skin": "1",
-   "outfit": "apron",
-   "outfit_color": "red",
-   "accessory": "beard",
-   "build": "broad",
-   "height": 1.04,
+   "outfit": "dress",
+   "outfit_color": "grey",
+   "accessory": "pearls",
+   "build": "slim",
+   "height": 0.93,
    "age": "older"
   },
   {
-   "id": "Yuki",
-   "name": "Yuki",
-   "voice": "af_sky",
-   "pitch": 0.98,
-   "hair": "ponytail",
-   "hair_color": "black",
-   "skin": "2",
-   "outfit": "shirt",
-   "outfit_color": "grey",
+   "id": "simone",
+   "name": "Simone",
+   "voice": "af_kore",
+   "pitch": 1.02,
+   "hair": "afro",
+   "hair_color": "darkbrown",
+   "skin": "5",
+   "outfit": "suit",
+   "outfit_color": "pink",
    "accessory": "none",
-   "build": "slim",
-   "height": 0.95,
+   "build": "average",
+   "height": 1.03,
    "age": "adult"
   }
  ],
  "beats": [
   {
    "speaker": "narrator",
-   "text": "I turned my neighbor's prized barbecue into rubber using my smart watch.",
-   "scene": "street",
+   "text": "I bought my neighbor's diner booth reservation for a single dollar.",
+   "scene": "restaurant",
    "time": "day",
    "on_screen": [
-    "me",
-    "Hank"
+    "me"
    ],
    "emotions": {
-    "me": "smug",
-    "Hank": "shocked"
+    "me": "smug"
    },
+   "poses": {},
    "impact": false,
    "insert": null
   },
   {
    "speaker": "narrator",
-   "text": "Every Saturday, Hank parked his smoker right in front of our air intake.",
-   "scene": "living_room",
+   "text": "Every dawn, Beatrice drops her lavender scarf across Rosa's prime booth, then disappears.",
+   "scene": "restaurant",
    "time": "day",
    "on_screen": [
     "me",
-    "Yuki"
+    "beatrice"
    ],
    "emotions": {
     "me": "neutral",
-    "Yuki": "angry"
+    "beatrice": "smug"
    },
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "Yuki",
-   "text": "Marcus, our living room smells like thick charcoal smoke again.",
-   "scene": "living_room",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "Yuki"
-   ],
-   "emotions": {
-    "me": "sad",
-    "Yuki": "angry"
-   },
+   "poses": {},
    "impact": false,
    "insert": null
   },
   {
    "speaker": "narrator",
-   "text": "I went outside and politely asked Hank to move it five feet down.",
+   "text": "Commuters queue out the door while Beatrice takes a two-hour stroll around Lake Pettyville.",
    "scene": "street",
    "time": "day",
    "on_screen": [
-    "me",
-    "Hank"
+    "beatrice"
    ],
    "emotions": {
-    "me": "neutral",
-    "Hank": "neutral"
+    "beatrice": "happy"
    },
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "Hank",
-   "text": "The curb has the best breeze in the zip code, Marcus. Barbecue physics.",
-   "scene": "street",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "Hank"
-   ],
-   "emotions": {
-    "me": "neutral",
-    "Hank": "smug"
-   },
+   "poses": {},
    "impact": false,
    "insert": null
   },
   {
    "speaker": "me",
-   "text": "The smoke goes straight into our bedroom intake vent, Hank.",
+   "text": "Beatrice, people are waiting outside in the cold while you hold four empty seats.",
    "scene": "street",
    "time": "day",
    "on_screen": [
     "me",
-    "Hank"
+    "beatrice"
    ],
    "emotions": {
     "me": "angry",
-    "Hank": "smug"
+    "beatrice": "smug"
    },
+   "poses": {},
    "impact": false,
    "insert": null
   },
   {
-   "speaker": "Hank",
-   "text": "It is a public street, son. Close your blinds and enjoy the aroma.",
+   "speaker": "beatrice",
+   "text": "Rosa knows my bad hip requires twenty minutes of morning sunshine after my walk.",
    "scene": "street",
    "time": "day",
    "on_screen": [
     "me",
-    "Hank"
+    "beatrice"
    ],
    "emotions": {
-    "me": "angry",
-    "Hank": "smug"
+    "me": "neutral",
+    "beatrice": "smug"
    },
+   "poses": {},
    "impact": false,
    "insert": null
   },
   {
-   "speaker": "narrator",
-   "text": "Hank loud-talked about his brand new wireless Bluetooth smoker while walking away.",
-   "scene": "living_room",
+   "speaker": "beatrice",
+   "text": "Besides, an unattended garment is an internationally recognized reservation, Ingrid.",
+   "scene": "street",
    "time": "day",
    "on_screen": [
     "me",
-    "Yuki"
+    "beatrice"
    ],
    "emotions": {
     "me": "suspicious",
-    "Yuki": "angry"
+    "beatrice": "smug"
    },
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "Yuki",
-   "text": "He is monitoring a fire from his couch while our curtains turn grey?",
-   "scene": "living_room",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "Yuki"
-   ],
-   "emotions": {
-    "me": "suspicious",
-    "Yuki": "angry"
-   },
+   "poses": {},
    "impact": false,
    "insert": null
   },
   {
    "speaker": "narrator",
-   "text": "In the kitchen, my smart watch detected an unencrypted Bluetooth signal.",
-   "scene": "kitchen",
-   "time": "day",
-   "on_screen": [
-    "me"
-   ],
-   "emotions": {
-    "me": "suspicious"
-   },
-   "impact": false,
-   "insert": {
-    "kind": "phone",
-    "from": "Bluetooth",
-    "heading": "",
-    "lines": [
-     "SmokeMaster 9000",
-     "Pairing... Connected!"
-    ]
-   }
-  },
-  {
-   "speaker": "narrator",
-   "text": "Hank forgot to set a password on his grill gauge.",
-   "scene": "kitchen",
+   "text": "After exposing my old boss's pastry theft, I strictly respect posted procedure.",
+   "scene": "hallway",
    "time": "day",
    "on_screen": [
     "me"
@@ -229,35 +163,89 @@
    "emotions": {
     "me": "smug"
    },
+   "poses": {},
    "impact": false,
    "insert": null
   },
   {
    "speaker": "narrator",
-   "text": "I dropped his cooking temp down to seventy degrees.",
-   "scene": "kitchen",
+   "text": "Rosa's official diner lost-and-found rules hung right beside the coat hooks.",
+   "scene": "hallway",
    "time": "day",
    "on_screen": [
     "me"
    ],
    "emotions": {
-    "me": "smug"
+    "me": "neutral"
    },
+   "poses": {},
    "impact": false,
    "insert": {
-    "kind": "phone",
-    "from": "Grill App",
-    "heading": "",
+    "kind": "note",
+    "from": "",
+    "heading": "Rosa's Policy",
     "lines": [
-     "Target Temp: 225 F",
-     "New Target: 75 F (Rest)"
+     "Unattended items are lost.",
+     "Moved to clearance bin.",
+     "Sold immediately for $1."
     ]
    }
   },
   {
+   "speaker": "me",
+   "text": "Simone, someone abandoned this purple scarf unattended in booth one.",
+   "scene": "hallway",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "simone"
+   ],
+   "emotions": {
+    "me": "neutral",
+    "simone": "neutral"
+   },
+   "poses": {},
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "simone",
+   "text": "Clearance bin instantly. House rules are house rules.",
+   "scene": "hallway",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "simone"
+   ],
+   "emotions": {
+    "me": "smug",
+    "simone": "neutral"
+   },
+   "poses": {},
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "me",
+   "text": "Ring it up, Simone. Here is my one dollar.",
+   "scene": "hallway",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "simone"
+   ],
+   "emotions": {
+    "me": "smug",
+    "simone": "smug"
+   },
+   "poses": {},
+   "impact": false,
+   "insert": null
+  },
+  {
    "speaker": "narrator",
-   "text": "For eight hours, his prime beef rested gently in the lukewarm shade.",
-   "scene": "kitchen",
+   "text": "I sat in the sunny booth, ordered pancakes, and wore my new purchase.",
+   "scene": "restaurant",
    "time": "day",
    "on_screen": [
     "me"
@@ -265,96 +253,87 @@
    "emotions": {
     "me": "happy"
    },
+   "poses": {},
    "impact": false,
    "insert": null
   },
   {
    "speaker": "narrator",
-   "text": "At six, the entire block gathered outside for Hank's grand feast.",
-   "scene": "street",
-   "time": "evening",
+   "text": "Beatrice swept in two hours later, saw me, and froze.",
+   "scene": "restaurant",
+   "time": "day",
    "on_screen": [
     "me",
-    "Hank",
-    "Yuki"
+    "beatrice"
    ],
    "emotions": {
     "me": "neutral",
-    "Hank": "happy",
-    "Yuki": "neutral"
+    "beatrice": "shocked"
    },
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "Hank",
-   "text": "Behold, neighbors! Twelve hours of pure pitmaster magic!",
-   "scene": "street",
-   "time": "evening",
-   "on_screen": [
-    "me",
-    "Hank"
-   ],
-   "emotions": {
-    "me": "neutral",
-    "Hank": "happy"
-   },
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "narrator",
-   "text": "Hank sliced down, and his knife bounced right off the cold raw meat.",
-   "scene": "street",
-   "time": "evening",
-   "on_screen": [
-    "me",
-    "Hank",
-    "Yuki"
-   ],
-   "emotions": {
-    "me": "smug",
-    "Hank": "shocked",
-    "Yuki": "laughing"
-   },
+   "poses": {},
    "impact": true,
    "insert": null
   },
   {
-   "speaker": "Hank",
-   "text": "What happened? My app says it has been cooking all day!",
-   "scene": "street",
-   "time": "evening",
+   "speaker": "beatrice",
+   "text": "You are in my booth, and you stole my handmade scarf!",
+   "scene": "restaurant",
+   "time": "day",
    "on_screen": [
     "me",
-    "Hank"
+    "beatrice"
    ],
    "emotions": {
-    "me": "smug",
-    "Hank": "shocked"
+    "me": "neutral",
+    "beatrice": "angry"
    },
+   "poses": {},
    "impact": false,
    "insert": null
   },
   {
    "speaker": "me",
-   "text": "Must be that public curb cross-breeze, Hank. Barbecue physics.",
-   "scene": "street",
-   "time": "evening",
+   "text": "Bought it legally for one dollar, Beatrice. Cash only.",
+   "scene": "restaurant",
+   "time": "day",
    "on_screen": [
     "me",
-    "Hank"
+    "beatrice"
    ],
    "emotions": {
     "me": "smug",
-    "Hank": "angry"
+    "beatrice": "shocked"
    },
+   "poses": {},
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "me",
+   "text": "You can buy your reservation back, but it costs two.",
+   "scene": "restaurant",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "beatrice"
+   ],
+   "emotions": {
+    "me": "smug",
+    "beatrice": "angry"
+   },
+   "poses": {},
    "impact": false,
    "insert": null
   }
  ],
  "topics": [
-  "neighbor",
-  "food"
- ]
+  "restaurant",
+  "neighbor"
+ ],
+ "returning": {
+  "name": "Ingrid",
+  "title": "I Trapped My Credit-Stealing Boss"
+ },
+ "clue": "That lavender scarf belonged to Pip. Three things took him from the dark water.",
+ "soon": "Chapter 1: Sunday night"
 }
