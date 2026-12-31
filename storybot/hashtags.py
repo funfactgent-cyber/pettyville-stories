@@ -28,6 +28,8 @@ def topics(story, wanted=()):
 
 
 def tags(story, app, seed):
+    if story.get("chapter") is not None:                 # the town's secret is a mystery, not a comedy
+        return [FIRST[app], ALWAYS, "#mystery", "#scarystories", "#animation"]
     own = [TOPICS[t][0] for t in story.get("topics", [])]
     middle = random.Random(f"{seed}{app}").choice(ROTATE)
     return list(dict.fromkeys([FIRST[app], ALWAYS, middle] + own + SPARE))[:5]
