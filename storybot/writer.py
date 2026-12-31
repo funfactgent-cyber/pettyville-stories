@@ -1,7 +1,7 @@
 """Writes one original story as JSON: pitch ideas, write the best one, then edit it critically."""
 import json, os, re, time, urllib.error, urllib.request
 from difflib import SequenceMatcher
-from . import options as O, town
+from . import options as O, play, town
 from .cast import PEOPLE, draw_names
 from .hashtags import TOPICS, topics
 
@@ -77,11 +77,23 @@ insert, when used, is {"kind":"phone","from":"Name","lines":["short text","short
 or {"kind":"note","heading":"...","lines":["...","..."]}."""
 
 
-def write_story(cfg, history, star=None, back=None):
+PART_TWO = """SPECIAL FORMAT. This is part two of "{title}". Part one, which stopped right before the payback, was:
+{script}
+The narrator now decides to: {choice}. (Not this: {other}.)
+The hook must make sense to someone who never saw part one. Beats two to four retell the problem quickly, in new words. Then
+show the choice and what it really led to, with a result nobody expects. Keep the same people, roles and facts, use at least the
+narrator and the other person, and give it a new title."""
+
+
+def write_story(cfg, history, star=None, back=None, mode=None, part=None):
     recent = "\n".join(f"- {h['title']}: {h.get('premise', '')}" for h in history[-150:]) or "(none yet)"
     models = cfg["gemini_models"]
-    star = star or back
-    names = draw_names(history, star=star and star["name"])
+    special = {"decide": play.DECIDE, "liar": play.LIAR}.get(mode, "")
+    star = None if part else star or back
+    names = part["cast"] if part else draw_names(history, star=star and star["name"])
+    if part:
+        history = [h for h in history if h["title"] != part["title"]]
+        special = PART_TWO.format(title=part["title"], script="\n".join(part["script"]), choice=part[part["letter"]], other=part["b" if part["letter"] == "a" else "a"])
     people = "\n".join(f"- {n}: {PEOPLE[n]['trait']}" + (" (older)" if PEOPLE[n]["age"] == "older" else "") for n in names)
     met = {n: h["title"] for h in history[-60:] for n in h.get("cast", [])}
     known = [f'{n} was in "{met[n]}"' for n in names if n in met]
@@ -90,7 +102,7 @@ def write_story(cfg, history, star=None, back=None):
         people += (f"\n{star['name']} is making a comeback and must be a main character. "
                    f"Last seen in {star['last'] or 'an earlier story'}. Tell a brand new story with a different situation and "
                    "payback. At most one short nod to the past, and it must make sense to someone who never saw it.")
-    ideas = ask(f"""You are head writer for a short animated comedy-drama channel.
+    ideas = {"ideas": [{"premise": f"Part two of {part['title']}: the narrator decides to {part[part['letter']]}"}]} if part else ask(f"""You are head writer for a short animated comedy-drama channel.
 House style: {cfg['style']}
 Already used, do not repeat these premises, settings, jobs, twists or structures:
 {recent}
@@ -104,6 +116,7 @@ Everyone scrolling must get the setup in two seconds and instantly pick a side. 
 simple enough to explain in one sentence. Reject ideas that need background knowledge.
 Most ideas should split the audience: the payback is clever, but the other person has a real point too,
 so half the viewers say "deserved it" and half say "too far". Nobody is purely evil or purely innocent.
+{special}
 Judge them honestly and pick the funniest, most relatable one with a payoff people do not expect.
 Return JSON: {{"ideas":[{{"premise":"...","twist":"...","side_a":"why the narrator was right","side_b":"why it went too far","score":1-10}}],"best":index}}""", models, 1.2)
     best = ideas["ideas"][int(ideas.get("best", 0)) % len(ideas["ideas"])]
@@ -136,7 +149,8 @@ Rules:
   Nobody takes or swipes anything that is not theirs, not even food, and not through a pet or a friend.
   The narrator wins with wit, patience, rules or the other person's own words. A script that breaks this is unsafe.
 - It is fiction: never claim it really happened. No slurs, sex, self-harm, weapons, violence,
-  medical claims, politics, religion jokes, real people or real companies."""
+  medical claims, politics, religion jokes, real people or real companies.
+{special}"""
     draft = ask("You write sharp, funny short-form scripts.\n" + base, models, 1.0)
 
     problem = ""
@@ -171,11 +185,21 @@ SCRIPT: {json.dumps(draft)}""", models, 0.7)
             weak.append(("cast", f"{star['name']} must be in the cast"))
         if not story["petty"] or not story["case"]:
             weak.append(("petty or case", "fill in both the petty number and the court case name"))
+        if mode == "decide" and not all(2 <= len(str(final.get(k) or "").split()) <= 9 for k in ("choice_a", "choice_b")):
+            weak.append(("choice_a and choice_b", "give two options of 3 to 7 words, each starting with a verb"))
+        if mode == "liar" and (len(story["cast"]) != 4 or final.get("liar") not in [c["name"] for c in story["cast"] if c["id"] != "me"] or not 3 <= len(str(final.get("giveaway") or "").split()) <= 18):
+            weak.append(("the whodunit", "cast exactly 4 people, name the liar exactly, and explain the giveaway in 14 words"))
         if weak:
             problem, draft = "; ".join(f"{k} is too weak: {fix}" for k, fix in weak), final
             continue
         if star and star.get("title"):
             story["returning"] = {"name": star["name"], "title": star["title"]}
+        tidy = lambda k: BLOCKED.sub("", re.sub(r"[^\w' ,-]", "", str(final.get(k) or ""))).strip()
+        if mode == "decide":
+            a, b = [tidy(k)[:1].lower() + tidy(k)[1:] for k in ("choice_a", "choice_b")]
+            story["extra"] = {"a": a, "b": b}
+        if mode == "liar":
+            story["extra"] = {"liar": final["liar"], "giveaway": tidy("giveaway")}
         return story
     raise StoryError(f"No story was good enough this time, so this video was skipped. Last issue: {problem}")
 

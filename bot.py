@@ -38,22 +38,23 @@ def comeback(cfg, history):
 def recipe(story, seconds=None):
     """The ingredients of a story, for working out later what the popular ones have in common."""
     from storybot.cast import PEOPLE
-    told = [b for b in story["beats"] if not (b.get("outro") or b.get("court") or b.get("hint"))]
+    told = [b for b in story["beats"] if not (b.get("outro") or b.get("court") or b.get("hint") or b.get("play"))]
     return {"hook": told[0]["text"], "premise": story["premise"], "question": story["question"], "topics": story.get("topics", []),
             "mood": story["mood"], "petty": story.get("petty"), "case": story.get("case"), "chapter": story.get("chapter"),
             "hint": story.get("clue") or story.get("small"), "returning": (story.get("returning") or {}).get("name"),
             "voices": {c["name"]: c["voice"] for c in story["cast"] if c["name"] in PEOPLE},
+            "play": [story["play"]["watch"], story["play"]["talk"]] if story.get("play") else None,
             "places": sorted({b["scene"] for b in told}), "beats": len(told), "words": sum(len(b["text"].split()) for b in told),
             "dialogue": round(sum(b["speaker"] != "narrator" for b in told) / len(told), 2), "last_line": told[-1]["text"], "seconds": seconds}
 
 
 def make(cfg, story_file, stills):
-    from storybot import cast, hashtags, sound, town, video, voices, writer
+    from storybot import cast, hashtags, play, sound, town, video, voices, writer
     os.makedirs("out", exist_ok=True)
     history = load(HISTORY)
     place = town.load()
     if story_file:
-        raw = load(story_file); tonight = {"clue": raw.get("clue"), "soon": raw.get("soon"), "small": raw.get("small")}
+        raw = load(story_file); tonight = {"clue": raw.get("clue"), "soon": raw.get("soon"), "small": raw.get("small"), "play": raw.get("play")}
         story = writer.clean(raw, {**cfg, "min_words": 60, "max_words": 400}, lore=raw.get("chapter") is not None)
         if raw.get("chapter") is not None:
             story["chapter"] = raw["chapter"]
@@ -64,21 +65,43 @@ def make(cfg, story_file, stills):
                 story = writer.chapter(cfg, tonight["chapter"])
             except (writer.StoryError, OSError) as e:
                 print("Telling an ordinary story tonight instead:", str(e)[:200])
-        story = story or writer.write_story(cfg, history, comeback(cfg, history), town.returning(history, cast.PEOPLE))
+        if not story:
+            star, back = comeback(cfg, history), town.returning(history, cast.PEOPLE)
+            game, part, turn = play.choose(place), play.part_two(place), play.star(place)
+            if turn:                                     # the answer to "who gets it next?"
+                star = {"name": turn, "last": ""}; game["star"] = turn
+            for mode, two in dict.fromkeys([(game["talk"], bool(part)), ("viewer" if game["talk"] in ("decide", "liar") else game["talk"], False)]):
+                try:
+                    story = writer.write_story(cfg, history, star, back, mode=mode, part=part if two else None)
+                    break
+                except writer.StoryError as e:
+                    if (mode, two) == (game["talk"], False) and mode not in ("decide", "liar"):
+                        raise
+                    print("That format did not work out, trying a plain story:", str(e)[:200])
+            if not story:
+                raise writer.StoryError("no story was good enough this time")
+            game["talk"] = mode
+            if two:
+                game.pop("star", None)
+                game["part_two"] = f"Part 2: {'you chose' if part['voted'] else 'I chose'} {part['letter'].upper()}"
+            tonight["play"] = {**game, **story.pop("extra", {})}
+            print("Games:", game)
         if "hint" in tonight:
             tonight["clue"] = writer.write_hint(cfg, story, tonight["hint"], place)
             print("Tonight's hint:", tonight["clue"])
     print("Story:", story["title"])
     if not story_file:
         save("state/last_story.json", {**story, "clue": tonight.get("clue"), "soon": tonight.get("soon"),
-                                       "small": tonight.get("small")})          # kept so any video can be rebuilt
+                                       "small": tonight.get("small"), "play": tonight.get("play")})          # kept so any video can be rebuilt
     now = datetime.now(timezone.utc)
     sid = now.strftime("%Y%m%d-%H%M%S")
     seed = zlib.crc32(story["title"].encode())
     if tonight.get("small") and story.get("chapter") is None:
         story["small"] = tonight["small"]
         print("Hidden in the background:", story["small"])
-    town.ending(story, cfg, place, tonight.get("clue"), tonight.get("soon"))
+    if tonight.get("play") and story.get("chapter") is None:
+        story["play"] = dict(tonight["play"])
+    town.ending(story, cfg, place, tonight.get("clue"), tonight.get("soon"), load(VIDEOS))
     tired = [n for t, v in list(load(VIDEOS).items())[-3:] if t != story["title"] for n in v.get("voices", {}).values()]
     voices.draw(story["cast"], seed, tired)
     print("Voices:", ", ".join(f"{c['name']}: {c['voice']}" for c in story["cast"]))

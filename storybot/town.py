@@ -111,11 +111,12 @@ def plan(slot, state):
     except ValueError:
         return {"hint": n}
     sunday = when.weekday() == CHAPTER_DAY
+    sign = f"Chapter {n + 1}: {'tonight' if sunday else 'Sunday night'}"
     if sunday and when.strftime("%H:%M") == EVENING:
         return {"chapter": n}
     if when.strftime("%H:%M") != MORNING:
-        return {"small": SMALL[state.get("small", 0) % len(SMALL)]}
-    return {"hint": n, "soon": f"Chapter {n + 1}: {'tonight' if sunday else 'Sunday night'}"}
+        return {"small": SMALL[state.get("small", 0) % len(SMALL)], "soon": sign}
+    return {"hint": n, "soon": sign}
 
 
 def hint_rules(n, state):
@@ -147,12 +148,19 @@ def spare_hint(state, n):
 
 
 def advance(state, story):
-    """Remembers how far the town's secret has been told, and today's case for the next court session."""
+    """Remembers how far the secret has been told, what was asked, and tonight's case if viewers were the jury."""
+    from . import play
+    state = play.remember(state, story)
     if story.get("chapter") is not None:
         return {**state, "chapter": story["chapter"] + 1, "clue": 0}
-    said = [story["clue"]] if story.get("clue") else []
-    return {**state, "small": state.get("small", 0) + bool(story.get("small")), "clue": state["clue"] + len(said), "hints": (state.get("hints", []) + said)[-60:],
-            "last_case": {"name": story["case"], "guilty": story["petty"] >= 60} if story.get("case") else state["last_case"]}
+    said, p = [story["clue"]] if story.get("clue") else [], story.get("play") or {"talk": "jury"}
+    case, votes = state.get("last_case"), dict(state.get("votes", {}))
+    if p.get("told_case"):
+        case = None; votes.pop("jury", None)
+    if p["talk"] == "jury" and story.get("case"):
+        case = {"name": story["case"], "guilty": story["petty"] >= 60}
+    return {**state, "small": state.get("small", 0) + bool(story.get("small")), "clue": state["clue"] + len(said),
+            "hints": (state.get("hints", []) + said)[-60:], "last_case": case, "votes": votes}
 
 
 def returning(history, people, rng=None):
@@ -175,20 +183,47 @@ def beat(speaker, text, scene, **more):
             "impact": False, "insert": None, **more}
 
 
-def ending(story, cfg, state, clue=None, soon=None):
-    """Adds the court, the clue and the follow screen after the story."""
-    beats = story["beats"]
-    if story.get("petty") and cfg.get("court", True):
-        last = state.get("last_case")
-        old = f"Our last case, {last['name']}: {'guilty' if last['guilty'] else 'not guilty'}! " if last else ""
+def court(story, state):
+    """Judge Crumb: news about earlier cases, then tonight's. Only on jury nights does he ask viewers for a verdict."""
+    p, wait, votes = story.get("play") or {"talk": "jury", "watch": None}, state.get("waiting", {}), state.get("votes", {})
+    say, last = "Order! ", state.get("last_case")
+    if wait.get("liar"):
+        p["told_liar"] = True
+        say += f"The liar in {wait['liar']['case']} was {wait['liar']['name']}! {wait['liar']['giveaway'].rstrip('.')}. "
+    elif last:
+        real = votes.get("jury")
+        verdict = real if real in ("guilty", "not guilty") else "guilty" if last["guilty"] else "not guilty"
+        p["told_case"] = True
+        say += f"{last['name'][:1].upper() + last['name'][1:]}: {'you voted ' if real else ''}{verdict}! "
+    case = story.get("case") or "this one"
+    if p["talk"] == "jury":
+        return say + f"Now, {case}. Guilty, or not guilty? You be the judge."
+    if p["watch"] == "meter":
+        return say + f"And the final petty score is {story['petty']}. Did you get it?"
+    return say + f"And {case} scores {story['petty']}. {'Guilty' if story['petty'] >= 60 else 'Not guilty'}!"
+
+
+def ending(story, cfg, state, clue=None, soon=None, videos=None):
+    """Adds the court, the games, the clue and the follow screen after the story."""
+    from . import play
+    beats, p = story["beats"], story.get("play")
+    if p:
+        play.during(story)
+    if story.get("petty") and cfg.get("court", True) and not (p and p["talk"] in ("decide", "liar")):
         story["cast"].append({"id": "judge", **SPECIAL["Judge Crumb"]})
-        beats.append(beat("judge", f"Order! {old}Now, {story.get('case') or 'this one'}. Guilty, or not guilty? You be the judge.",
-                          "court", court=True, time="day", hold=1.0))
+        beats.append(beat("judge", court(story, state), "court", court=True, time="day", jury=not p or p["talk"] == "jury",
+                          hold=1.2 if not p or p["talk"] == "jury" else .5))
+    if p:
+        beats += play.closing(story, state)
     if clue:
         story["clue"] = clue
         story["cast"].append({"id": "dottie", **SPECIAL["Dottie"]})
-        beats.append(beat("dottie", clue, "clocktower", hint=True, hold=.9,
+        beats.append(beat("dottie", clue, "clocktower", hint=True, hold=.5,
                           monster="all" if "tonight" in (soon or "") else ("murk", "tock", "hush")[state["clue"] % 3], soon=soon, emotions={"dottie": "nervous"}))
+    if p:
+        beats += play.save_pip(state, soon)
+    if story.get("chapter") == 0:
+        beats += play.thanks(videos or {})
     line = "Follow, before this town forgets again." if story.get("chapter") is not None else cfg.get("outro_line")
     if line:
         beats.append({**beat("narrator", line, "outro"), "on_screen": [], "emotions": {}, "outro": True})
