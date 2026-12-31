@@ -43,7 +43,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: main
+          ref: town-test
       - id: check
         run: python3 storybot/clock.py check | tee -a "$GITHUB_OUTPUT"
         env:
@@ -56,16 +56,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 150
     concurrency:
-      group: story-bot
+      group: private-test
       cancel-in-progress: false
     env:
       SLOT: ${{ needs.clock.outputs.slot }}
-    environment:
-      name: github-pages
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: main
+          ref: town-test
       - name: Make sure nobody else made this one meanwhile
         id: still
         run: python3 storybot/clock.py still | tee -a "$GITHUB_OUTPUT"
@@ -93,7 +91,22 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
       - name: Write the story and make the video
         if: steps.still.outputs.go == 'yes'
-        run: python bot.py make $REUSE
+        run: |
+          python - <<'P'
+          import json, tomllib
+          from storybot import writer, town, play
+          from storybot.cast import PEOPLE
+          cfg = tomllib.load(open("settings.toml", "rb")); h = json.load(open("state/history.json"))
+          def go(name, f):
+              try: x = f()
+              except Exception as e: x = {"failed": repr(e)}
+              print("RESULT", name, json.dumps(x), flush=True); return x
+          d = go("decide", lambda: writer.write_story(cfg, h, None, town.returning(h, PEOPLE), mode="decide"))
+          go("liar", lambda: writer.write_story(cfg, h, None, None, mode="liar"))
+          if "extra" in d:
+              part = {"title": d["title"], **d["extra"], "letter": "b", "cast": [c["name"] for c in d["cast"]], "script": [b["speaker"] + ": " + b["text"] for b in d["beats"]]}
+              go("part2", lambda: writer.write_story(cfg, h, part=part))
+          P
         env:
           REUSE: ${{ inputs.reuse_last == true && '--story state/last_story.json' || '' }}
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
