@@ -1,63 +1,186 @@
 {
- "title": "I Made My Neighbor's Lawn Talk",
- "premise": "When Victor wins Lawn of the Month using my aerator and insults my garden, I reveal the micro-clover seeds I planted in his turf.",
- "question": "Did the clover go too far?",
- "caption": "Always check the seed hopper before you decide to brag.",
+ "title": "I trapped a town gentleman with a shawl",
+ "premise": "Peggy uses Clarence's strict gentleman code against him by reserving the town's only shaded bench with a bright pink shawl.",
+ "question": "Was Peggy wrong to trap Clarence?",
+ "caption": "Chivalry is alive, well, and sweating in ninety-degree heat.",
  "mood": "sneaky",
- "petty": 92,
- "case": "The Clover Confession",
+ "petty": 88,
+ "case": "the pink shawl embargo",
  "cast": [
   {
    "id": "me",
-   "name": "Sanjay",
-   "voice": "bm_lewis",
-   "pitch": 0.98,
+   "name": "Peggy",
+   "voice": "bf_isabella",
+   "pitch": 1.03,
+   "hair": "curly",
+   "hair_color": "pink",
+   "skin": "1",
+   "outfit": "dress",
+   "outfit_color": "teal",
+   "accessory": "sunglasses",
+   "build": "average",
+   "height": 0.93,
+   "age": "older"
+  },
+  {
+   "id": "clarence",
+   "name": "Clarence",
+   "voice": "bm_george",
+   "pitch": 1.02,
    "hair": "short",
-   "hair_color": "grey",
-   "skin": "4",
-   "outfit": "shirt",
-   "outfit_color": "orange",
-   "accessory": "mustache",
+   "hair_color": "white",
+   "skin": "5",
+   "outfit": "suit",
+   "outfit_color": "purple",
+   "accessory": "bowtie",
+   "build": "slim",
+   "height": 1.01,
+   "age": "older"
+  },
+  {
+   "id": "fatima",
+   "name": "Fatima",
+   "voice": "af_river",
+   "pitch": 1.0,
+   "hair": "headscarf",
+   "hair_color": "teal",
+   "skin": "3",
+   "outfit": "dress",
+   "outfit_color": "navy",
+   "accessory": "none",
    "build": "average",
    "height": 0.96,
-   "age": "older"
-  },
-  {
-   "id": "victor",
-   "name": "Victor",
-   "voice": "am_fenrir",
-   "pitch": 0.97,
-   "hair": "balding",
-   "hair_color": "grey",
-   "skin": "1",
-   "outfit": "suit",
-   "outfit_color": "navy",
-   "accessory": "mustache",
-   "build": "average",
-   "height": 1.02,
-   "age": "older"
-  },
-  {
-   "id": "gloria",
-   "name": "Gloria",
-   "voice": "bf_isabella",
-   "pitch": 0.95,
-   "hair": "curly",
-   "hair_color": "grey",
-   "skin": "4",
-   "outfit": "dress",
-   "outfit_color": "purple",
-   "accessory": "pearls",
-   "build": "broad",
-   "height": 0.94,
-   "age": "older"
+   "age": "adult"
   }
  ],
  "beats": [
   {
    "speaker": "narrator",
-   "text": "My neighbor stole my lawn gear for a contest, so I grew a public confession.",
+   "text": "I trapped Pettyville’s biggest gentleman in ninety-degree heat with a hot-pink shawl.",
    "scene": "street",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "clarence"
+   ],
+   "emotions": {
+    "me": "smug",
+    "clarence": "angry"
+   },
+   "poses": {},
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "Every morning, Clarence reserved our town’s only shaded bench with a tiny handkerchief.",
+   "scene": "store",
+   "time": "day",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "neutral"
+   },
+   "poses": {},
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "He strolled away for hours while I roasted on my scooter.",
+   "scene": "street",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "clarence"
+   ],
+   "emotions": {
+    "me": "angry",
+    "clarence": "happy"
+   },
+   "poses": {},
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "He even pinned notes claiming public furniture.",
+   "scene": "street",
+   "time": "day",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "suspicious"
+   },
+   "poses": {},
+   "impact": false,
+   "insert": {
+    "kind": "note",
+    "from": "",
+    "heading": "BENCH RESERVED",
+    "lines": [
+     "Gentleman walking.",
+     "Do not touch."
+    ]
+   }
+  },
+  {
+   "speaker": "me",
+   "text": "Clarence, benches aren't private property just because you dropped linen on them.",
+   "scene": "street",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "clarence"
+   ],
+   "emotions": {
+    "me": "angry",
+    "clarence": "smug"
+   },
+   "poses": {},
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "clarence",
+   "text": "Etiquette forbids moving a gentleman's mark, Peggy.",
+   "scene": "street",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "clarence"
+   ],
+   "emotions": {
+    "me": "neutral",
+    "clarence": "smug"
+   },
+   "poses": {},
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "clarence",
+   "text": "My bad knees ache in direct sun, so I reserve shade early.",
+   "scene": "street",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "clarence"
+   ],
+   "emotions": {
+    "me": "neutral",
+    "clarence": "sad"
+   },
+   "poses": {},
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "Ever since I made our condo secretary jog for my mail, excuses don't work on me.",
+   "scene": "store",
    "time": "day",
    "on_screen": [
     "me"
@@ -70,206 +193,156 @@
    "insert": null
   },
   {
-   "speaker": "me",
-   "text": "Victor, you need to return my aerator before the grass gets too tall.",
-   "scene": "backyard",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "victor"
-   ],
-   "emotions": {
-    "me": "neutral",
-    "victor": "smug"
-   },
-   "poses": {},
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "victor",
-   "text": "A true artist uses whatever is lying around, Sanjay. My stripes are immaculate.",
-   "scene": "backyard",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "victor"
-   ],
-   "emotions": {
-    "me": "suspicious",
-    "victor": "smug"
-   },
-   "poses": {},
-   "impact": false,
-   "insert": null
-  },
-  {
    "speaker": "narrator",
-   "text": "He won the Lawn of the Month award and hit Rosa’s Diner to flaunt it.",
-   "scene": "restaurant",
-   "time": "day",
-   "on_screen": [
-    "victor",
-    "gloria"
-   ],
-   "emotions": {
-    "victor": "happy",
-    "gloria": "neutral"
-   },
-   "poses": {},
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "victor",
-   "text": "Some grow weed soup. Winners like me cultivate pure, thick Kentucky bluegrass.",
-   "scene": "restaurant",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "victor"
-   ],
-   "emotions": {
-    "me": "neutral",
-    "victor": "smug"
-   },
-   "poses": {},
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "victor",
-   "text": "Besides, you never labeled the machine, so it’s fair game for anyone.",
-   "scene": "restaurant",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "victor"
-   ],
-   "emotions": {
-    "me": "neutral",
-    "victor": "smug"
-   },
-   "poses": {},
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "gloria",
-   "text": "Victor, the last time you stole credit, those pastries really exposed you.",
-   "scene": "restaurant",
-   "time": "day",
-   "on_screen": [
-    "victor",
-    "gloria"
-   ],
-   "emotions": {
-    "victor": "nervous",
-    "gloria": "smug"
-   },
-   "poses": {},
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "narrator",
-   "text": "Two weeks later, the neighborhood group chat blew up.",
-   "scene": "living_room",
+   "text": "I knew Clarence's code forbade him from touching an unattended lady's wrap.",
+   "scene": "store",
    "time": "day",
    "on_screen": [
     "me"
    ],
    "emotions": {
-    "me": "happy"
+    "me": "smug"
+   },
+   "poses": {},
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "While he walked, I draped a giant hot-pink shawl across the whole seat.",
+   "scene": "street",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "clarence"
+   ],
+   "emotions": {
+    "me": "smug",
+    "clarence": "neutral"
+   },
+   "poses": {},
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "Then I rolled into Rosa’s Diner for cherry pie.",
+   "scene": "restaurant",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "fatima"
+   ],
+   "emotions": {
+    "me": "happy",
+    "fatima": "neutral"
+   },
+   "poses": {},
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "fatima",
+   "text": "Peggy, Clarence is staring at your shawl in total agony.",
+   "scene": "restaurant",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "fatima"
+   ],
+   "emotions": {
+    "me": "happy",
+    "fatima": "laughing"
+   },
+   "poses": {},
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "Fatima texted me live updates from the window.",
+   "scene": "restaurant",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "fatima"
+   ],
+   "emotions": {
+    "me": "smug",
+    "fatima": "laughing"
    },
    "poses": {},
    "impact": false,
    "insert": {
     "kind": "phone",
-    "from": "Gloria",
+    "from": "Fatima",
     "heading": "",
     "lines": [
-     "Victor is screaming.",
-     "Check his front yard!"
+     "He won't touch it!",
+     "Pacing in full sun!"
     ]
    }
   },
   {
    "speaker": "narrator",
-   "text": "I’d loaded quick-sprouting micro-clover into the hopper before I lent it out.",
-   "scene": "living_room",
-   "time": "day",
-   "on_screen": [
-    "me"
-   ],
-   "emotions": {
-    "me": "smug"
-   },
-   "poses": {},
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "narrator",
-   "text": "The leaves blend in, but the white blooms don’t lie.",
+   "text": "Clarence stood sweating in direct heat for two hours, refusing to move a lady's wrap.",
    "scene": "street",
    "time": "day",
    "on_screen": [
     "me",
-    "victor"
+    "clarence"
    ],
    "emotions": {
-    "me": "laughing",
-    "victor": "shocked"
+    "me": "smug",
+    "clarence": "shocked"
    },
    "poses": {},
    "impact": true,
-   "insert": null
-  },
-  {
-   "speaker": "gloria",
-   "text": "It’s actually quite poetic, Victor. It spells 'BORROWED MOWER' in flowers.",
-   "scene": "street",
-   "time": "day",
-   "on_screen": [
-    "victor",
-    "gloria"
-   ],
-   "emotions": {
-    "victor": "angry",
-    "gloria": "laughing"
-   },
-   "poses": {},
-   "impact": false,
    "insert": null
   },
   {
    "speaker": "me",
-   "text": "Consider it Pettyville’s first self-crediting lawn.",
+   "text": "Lovely weather for a stand, Clarence.",
    "scene": "street",
    "time": "day",
    "on_screen": [
     "me",
-    "victor"
+    "clarence"
    ],
    "emotions": {
     "me": "smug",
-    "victor": "angry"
+    "clarence": "angry"
    },
    "poses": {},
-   "impact": true,
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "clarence",
+   "text": "A gentleman never moves a woman's shawl, Peggy. So I waited.",
+   "scene": "street",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "clarence"
+   ],
+   "emotions": {
+    "me": "laughing",
+    "clarence": "neutral"
+   },
+   "poses": {},
+   "impact": false,
    "insert": null
   }
  ],
  "topics": [
-  "neighbor",
-  "friends"
+  "neighbor"
  ],
  "returning": {
-  "name": "Victor",
-  "title": "I Trapped My Credit-Stealing Boss"
+  "name": "Peggy",
+  "title": "I made our condo secretary jog for my mail"
  },
  "clue": null,
  "soon": null,
- "small": "boot"
+ "small": "drawing"
 }
