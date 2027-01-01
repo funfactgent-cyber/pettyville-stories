@@ -1,0 +1,24 @@
+name: Petty score trial
+on:
+  push:
+    branches: [petty-test]
+permissions:
+  contents: write
+jobs:
+  trial:
+    if: github.actor != 'story-bot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: python trial.py 2>&1 | tee trial.txt
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GEMJNI_API_KEY }}
+      - if: always()
+        run: |
+          git config user.name "story-bot"
+          git config user.email "story-bot@users.noreply.github.com"
+          git add -f trial.txt && git commit -qm "Trial result [skip ci]" && git push -q

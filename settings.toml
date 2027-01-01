@@ -39,6 +39,13 @@ disclosure = "Original fictional story, made with AI."
 # Tried in order; if Google retires one, the next is used.
 gemini_models = ["gemini-3.8-flash", "gemini-3.5-flash", "gemini-3.1-flash-lite"]
 
+# How often each kind of Petty Meter score comes up. Bigger number = more often, 0 = never.
+# low (4 to 28): the narrator is barely petty. high (88 to 99): the narrator looks bad.
+[petty]
+low = 35
+middle = 25
+high = 40
+
 [handles]
 TikTok = "pettyvillestories"
 YouTube = "pettyvillestories12"

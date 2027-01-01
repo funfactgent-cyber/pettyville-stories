@@ -1,7 +1,7 @@
 """Writes one original story as JSON: pitch ideas, write the best one, then edit it critically."""
 import json, os, re, time, urllib.error, urllib.request
 from difflib import SequenceMatcher
-from . import options as O, town
+from . import options as O, petty, town
 from .cast import PEOPLE, draw_names
 from .hashtags import TOPICS, topics
 
@@ -65,7 +65,6 @@ SHAPE = """{
  "question": "makes viewers pick a side in this exact story, under 40 characters",
  "caption": "one funny sentence for the post, no hashtags",
  "topics": ["the 1 or 2 that best describe what the story is about"],
- "petty": "a whole number 20 to 99, how petty the payback was, honest and varied",
  "case": "a funny 2 to 5 word name for this story as a court case, such as the singing fish or the birthday cones",
  "cast": [{"id":"me","name":"a name from the people list"},{"id":"boss","name":"another name from the list"}],
  "beats": [{"speaker":"narrator or a cast id","text":"...","scene":"...","time":"...",
@@ -77,7 +76,9 @@ insert, when used, is {"kind":"phone","from":"Name","lines":["short text","short
 or {"kind":"note","heading":"...","lines":["...","..."]}."""
 
 
-def write_story(cfg, history, star=None, back=None):
+def write_story(cfg, history, star=None, back=None, score=None):
+    score = score or petty.roll([], cfg.get("petty"))
+    kind, tone = petty.band(score), petty.brief(score)
     recent = "\n".join(f"- {h['title']}: {h.get('premise', '')}" for h in history[-150:]) or "(none yet)"
     models = cfg["gemini_models"]
     star = star or back
@@ -102,13 +103,14 @@ Pitch 6 very different story ideas, each starring 2 to 4 of those people. Let th
 planted early that the viewer will not see coming. No real people, brands, or retold internet posts.
 Everyone scrolling must get the setup in two seconds and instantly pick a side. The payoff must be
 simple enough to explain in one sentence. Reject ideas that need background knowledge.
-Most ideas should split the audience: the payback is clever, but the other person has a real point too,
-so half the viewers say "deserved it" and half say "too far". Nobody is purely evil or purely innocent.
+{tone}
+Every idea must fit that score. Nobody is purely evil or purely innocent.
 Judge them honestly and pick the funniest, most relatable one with a payoff people do not expect.
-Return JSON: {{"ideas":[{{"premise":"...","twist":"...","side_a":"why the narrator was right","side_b":"why it went too far","score":1-10}}],"best":index}}""", models, 1.2)
+Return JSON: {{"ideas":[{{"premise":"...","twist":"...","side_a":"the case for the narrator","side_b":"the case against","score":1-10}}],"best":index}}""", models, 1.2)
     best = ideas["ideas"][int(ideas.get("best", 0)) % len(ideas["ideas"])]
 
     base = f"""House style: {cfg['style']}
+{tone}
 Idea: {json.dumps(best)}
 People you may cast (use these exact names, 2 to 4 of them, one of them is "me"):
 {people}
@@ -122,7 +124,8 @@ Rules:
 - The first beat is the hook, 16 words at most, and it opens on the payback, not the background. Say what the
   narrator did or how badly it went, and leave out how. Good: "My boss stole my pastries. So I hid a trap in the
   frosting." Bad: "Victor had been taking credit for my baking." Beat two then goes back to the start.
-- Give the other person one honest line that makes viewers wonder if they had a point.
+- Give the other person one honest line that shows their side.
+- Never say the score or the words "Petty Meter" in the script.
 - "me" is the narrator and must be in the cast. Use speaker "narrator" for voice-over, "me" when
   that character talks out loud in the scene. 2 to 4 cast members.
 - Tell a third to a half of it through actual dialogue. Short, natural, spoken sentences.
@@ -134,16 +137,17 @@ Rules:
 - The payback never involves stealing, damaging or draining property, tampering with cars, food, drink or
   medicine, fuel, fire, chemicals, spying in private places, or getting an innocent person hurt or fired.
   Nobody takes or swipes anything that is not theirs, not even food, and not through a pet or a friend.
-  The narrator wins with wit, patience, rules or the other person's own words. A script that breaks this is unsafe.
+  The narrator only ever uses wit, patience, rules or the other person's own words. A script that breaks this is unsafe.
 - It is fiction: never claim it really happened. No slurs, sex, self-harm, weapons, violence,
   medical claims, politics, religion jokes, real people or real companies."""
     draft = ask("You write sharp, funny short-form scripts.\n" + base, models, 1.0)
 
-    problem = ""
-    for _ in range(4):
+    problem, spare = "", None
+    for _ in range(5):
         final = ask(f"""You are a ruthless script editor. Improve this script and return the full corrected
 JSON in the same shape, plus "quality", "hook" (would a stranger stop scrolling
-in two seconds?) and "debate" (would the comments argue?), each 1-10 and honest, and "unsafe" (true if it breaks a content rule).
+in two seconds?) and "debate" (would the comments argue?) and "fits" (does the narrator's behaviour deserve {score} out of 100 on the Petty Meter,
+as described above?), each 1-10 and honest, and "unsafe" (true if it breaks a content rule).
 Cut filler, sharpen jokes, make the setup for the twist visible early, fix logic holes.
 {('Must fix: ' + problem) if problem else ''}
 {base}
@@ -163,20 +167,27 @@ SCRIPT: {json.dumps(draft)}""", models, 0.7)
         weak = [(k, fix) for k, least, fix in (
             ("quality", 7, "make it funnier and less predictable"),
             ("hook", 7, "open on the payback in 16 words or fewer, with something concrete and surprising"),
-            ("debate", 6, "give the other person a fair point so viewers disagree about who was right"))
+            ("debate", petty.DEBATE[kind], "give the other person a fair point so viewers disagree about who was right"))
             if float(final.get(k) or 0) < least]
         if len(story["beats"][0]["text"].split()) > 20:
             weak.append(("hook", "the first beat is too long, keep it to 16 words"))
         if star and star["name"] not in [c["name"] for c in story["cast"]]:
             weak.append(("cast", f"{star['name']} must be in the cast"))
-        if not story["petty"] or not story["case"]:
-            weak.append(("petty or case", "fill in both the petty number and the court case name"))
+        if not story["case"]:
+            weak.append(("case", "fill in the court case name"))
+        story["petty"] = score
+        if star and star.get("title"):
+            story["returning"] = {"name": star["name"], "title": star["title"]}
+        if not weak and float(final.get("fits") or 0) < 7:
+            spare = story                   # good, just not quite on the score: better than no video
+            weak.append(("fits", f"the narrator must deserve {score} out of 100. " + petty.GUIDE[kind]))
         if weak:
             problem, draft = "; ".join(f"{k} is too weak: {fix}" for k, fix in weak), final
             continue
-        if star and star.get("title"):
-            story["returning"] = {"name": star["name"], "title": star["title"]}
         return story
+    if spare:
+        print("Using a good script that is a little off its petty score.")
+        return spare
     raise StoryError(f"No story was good enough this time, so this video was skipped. Last issue: {problem}")
 
 
@@ -219,7 +230,7 @@ def clean(s, cfg, history=(), lore=False):
     if not out["title"]:
         raise StoryError("the title is missing")
     try:
-        out["petty"] = min(99, max(15, int(float(s.get("petty")))))
+        out["petty"] = min(99, max(1, int(float(s.get("petty")))))
     except (TypeError, ValueError):
         out["petty"] = None
     out["case"] = re.sub(r"[^\w' -]", "", str(s.get("case") or "")).strip()[:32]
