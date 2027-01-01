@@ -33,8 +33,8 @@ music_volume = 0.16      # 0 turns music off
 
 # Hashtags are picked per app and per story in storybot/hashtags.py.
 
-# Added to every caption so nobody is misled.
-disclosure = "Original fictional story, made with AI."
+# Added to every caption. The apps' own AI label is set separately when posting.
+disclosure = "Original fictional story."
 
 # Tried in order; if Google retires one, the next is used.
 gemini_models = ["gemini-3.8-flash", "gemini-3.5-flash", "gemini-3.1-flash-lite"]
