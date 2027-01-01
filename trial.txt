@@ -1,0 +1,53 @@
+===== 11
+  writer: gemini-3.8-flash said 503 after 22s
+  writer: gemini-3.8-flash answered in 130s
+  writer: gemini-3.8-flash said 429 after 0s
+  writer: gemini-3.8-flash TimeoutError after 150s
+  writer: gemini-3.5-flash answered in 45s
+  writer: gemini-3.8-flash said 429 after 0s
+  writer: gemini-3.8-flash said 429 after 0s
+  writer: gemini-3.5-flash answered in 30s
+11 I cured my friend's fifty dollar excuse | Leo keeps using a fifty-dollar bill to avoid paying for his pastries, so Mateo breaks it with rolls of laundry change. | Was change in nickels fair payback? | the laundry change exchange
+  narrator: I finally cured my cheap friend's fifty-dollar bill excuse using five pounds of wrapped coin rolls. 
+  narrator: Every Friday, Leo meets me at Ruby's Bakery and orders an expensive pastry. 
+  narrator: Then he pulls out a crisp fifty-dollar bill with a big, fake sigh. 
+  leo: I really want to pay, but nobody can break a fifty this early. 
+  narrator: Then he asks me to spot him three dollars, four weeks in a row. 
+  narrator: So last night, I raided my laundry stash for forty-seven dollars in nickels. 
+  narrator: I tagged the bag so I would not forget my mission. ['$47 IN NICKELS', "FOR LEO'S FIFTY"]
+  narrator: This morning at the counter, Leo pulled his usual big bill stunt. 
+  leo: Dang, only a fifty! Mateo, can you spot me three bucks? 
+  me: Actually, Leo, I can break your fifty today! 
+  narrator: I took his bill and dropped forty-seven dollars of heavy coin rolls into his hands. 
+  brenda: That is exact change! You are all squared up. 
+  leo: Are you serious? My coat pockets are dragging on the floor! 
+  me: Just helping a good friend pay his own way. 
+  narrator: He clunked toward Hector's apartment building sounding like a vending machine. 
+===== 96
+  writer: gemini-3.8-flash said 429 after 0s
+  writer: gemini-3.8-flash said 429 after 0s
+  writer: gemini-3.5-flash said 503 after 3s
+  writer: gemini-3.5-flash answered in 21s
+  writer: gemini-3.8-flash said 429 after 0s
+  writer: gemini-3.8-flash said 429 after 0s
+  writer: gemini-3.5-flash TimeoutError after 150s
+  writer: gemini-3.5-flash answered in 58s
+  writer: gemini-3.8-flash said 429 after 0s
+  writer: gemini-3.8-flash said 429 after 0s
+  writer: gemini-3.5-flash answered in 40s
+96 I taught our stubborn baker a lesson | Barry hand-stamps 500 vintage loyalty cards to demand 50 sourdough loaves during Ruby's rush, only to be forced to haul them home on a toddler's tricycle. | Was Barry right or totally unhinged? | the sourdough stampede
+  narrator: I pedaled fifty sourdough loaves through heavy rain just to prove a point to Ruby. 
+  narrator: On Tuesday, Ruby refused to swap a muffin I took one tiny bite of. 
+  baker: You bit it, Barry! I cannot resell a chewed muffin. 
+  me: It was the wrong flavor! Toss my receipt, and you will regret it! 
+  narrator: I spent three days hand-stamping five hundred vintage bakery punch cards from two thousand fourteen. ['10 Stamps = 1 Free Sourdough Loaf', 'No Expiration Date!']
+  me: My hand is cramping, but principle matters more than eighty cents! 
+  narrator: I marched into her bakery Saturday morning during her busiest rush. 
+  me: I am redeeming fifty sourdough loaves right now, Ruby! 
+  baker: You hand-stamped five hundred vintage cards over an eighty-cent muffin? 
+  me: Every stamp is valid! Hand over the sourdough! 
+  friend: Barry, this is unhinged. Fine print says bulk redemptions require pedal transport. 
+  me: I refuse to forfeit! Load all fifty loaves onto this tricycle! 
+  friend: You are pedaling fifty soggy loaves home in a downpour, Barry. 
+  narrator: Earl texted me as I pedaled frantically down Main Street. ['You spent $40 on stamps', 'To win 80 cents?']
+  narrator: Drenched, cramping, and steering fifty soggy loaves on a toddler bike, I stood victorious. 
