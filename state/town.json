@@ -1,12 +1,13 @@
 {
  "chapter": 0,
- "clue": 1,
+ "clue": 2,
  "last_case": {
-  "name": "the pink shawl embargo",
-  "guilty": true
+  "name": "The Child Proof Hot Sauce",
+  "guilty": false
  },
  "hints": [
-  "That lavender scarf belonged to Pip. Three things took him from the dark water."
+  "That lavender scarf belonged to Pip. Three things took him from the dark water.",
+  "That clock broke ten years ago, just when the dark took little Pip away."
  ],
  "small": 2
 }

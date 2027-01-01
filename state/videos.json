@@ -42,6 +42,17 @@
      "reach": 111,
      "totalTimeWatched": 23.77,
      "averageTimeWatched": 18.28
+    },
+    {
+     "at": "2027-01-01T16:31Z",
+     "reactions": 4,
+     "comments": 0,
+     "engagementRate": 5.17,
+     "views": 116,
+     "shares": 2,
+     "reach": 111,
+     "totalTimeWatched": 23.77,
+     "averageTimeWatched": 18.28
     }
    ],
    "instagram": [
@@ -59,6 +70,18 @@
     },
     {
      "at": "2027-01-01T02:10Z",
+     "reactions": 47,
+     "comments": 0,
+     "engagementRate": 3.95,
+     "views": 1748,
+     "shares": 0,
+     "saves": 3,
+     "totalTimeWatched": 731.19,
+     "averageTimeWatched": 34.54,
+     "reach": 1266
+    },
+    {
+     "at": "2027-01-01T16:31Z",
      "reactions": 47,
      "comments": 0,
      "engagementRate": 3.95,
@@ -118,6 +141,17 @@
      "reach": 115,
      "totalTimeWatched": 27.57,
      "averageTimeWatched": 21.21
+    },
+    {
+     "at": "2027-01-01T16:31Z",
+     "reactions": 5,
+     "comments": 0,
+     "engagementRate": 3.94,
+     "views": 127,
+     "shares": 0,
+     "reach": 115,
+     "totalTimeWatched": 27.57,
+     "averageTimeWatched": 21.21
     }
    ],
    "instagram": [
@@ -135,6 +169,18 @@
     },
     {
      "at": "2027-01-01T02:10Z",
+     "reactions": 37,
+     "comments": 0,
+     "engagementRate": 3.5,
+     "views": 1234,
+     "shares": 0,
+     "saves": 1,
+     "totalTimeWatched": 745.34,
+     "averageTimeWatched": 41.18,
+     "reach": 1086
+    },
+    {
+     "at": "2027-01-01T16:31Z",
      "reactions": 37,
      "comments": 0,
      "engagementRate": 3.5,
@@ -198,6 +244,17 @@
      "reach": 44,
      "totalTimeWatched": 11.42,
      "averageTimeWatched": 14.27
+    },
+    {
+     "at": "2027-01-01T16:31Z",
+     "reactions": 2,
+     "comments": 0,
+     "engagementRate": 4.55,
+     "views": 44,
+     "shares": 0,
+     "reach": 44,
+     "totalTimeWatched": 11.42,
+     "averageTimeWatched": 14.27
     }
    ],
    "instagram": [
@@ -215,6 +272,18 @@
     },
     {
      "at": "2027-01-01T02:10Z",
+     "reactions": 15,
+     "comments": 0,
+     "engagementRate": 1.59,
+     "views": 1271,
+     "shares": 0,
+     "saves": 3,
+     "totalTimeWatched": 563.94,
+     "averageTimeWatched": 30,
+     "reach": 1135
+    },
+    {
+     "at": "2027-01-01T16:31Z",
      "reactions": 15,
      "comments": 0,
      "engagementRate": 1.59,
@@ -276,6 +345,17 @@
      "reach": 85,
      "totalTimeWatched": 36.17,
      "averageTimeWatched": 20.67
+    },
+    {
+     "at": "2027-01-01T16:31Z",
+     "reactions": 2,
+     "comments": 0,
+     "engagementRate": 2,
+     "views": 100,
+     "shares": 0,
+     "reach": 85,
+     "totalTimeWatched": 36.17,
+     "averageTimeWatched": 20.67
     }
    ],
    "instagram": [
@@ -293,6 +373,18 @@
     },
     {
      "at": "2027-01-01T02:10Z",
+     "reactions": 31,
+     "comments": 0,
+     "engagementRate": 3.2,
+     "views": 1132,
+     "shares": 0,
+     "saves": 1,
+     "totalTimeWatched": 532.22,
+     "averageTimeWatched": 31.25,
+     "reach": 1001
+    },
+    {
+     "at": "2027-01-01T16:31Z",
      "reactions": 31,
      "comments": 0,
      "engagementRate": 3.2,
@@ -354,6 +446,17 @@
      "reach": 0,
      "totalTimeWatched": 14.02,
      "averageTimeWatched": 13.57
+    },
+    {
+     "at": "2027-01-01T16:31Z",
+     "reactions": 0,
+     "comments": 0,
+     "engagementRate": 0,
+     "views": 57,
+     "shares": 0,
+     "reach": 0,
+     "totalTimeWatched": 14.02,
+     "averageTimeWatched": 13.57
     }
    ],
    "instagram": [
@@ -371,6 +474,18 @@
     },
     {
      "at": "2027-01-01T02:10Z",
+     "reactions": 1,
+     "comments": 0,
+     "engagementRate": 0.9,
+     "views": 125,
+     "shares": 0,
+     "saves": 0,
+     "totalTimeWatched": 40.33,
+     "averageTimeWatched": 21.23,
+     "reach": 111
+    },
+    {
+     "at": "2027-01-01T16:31Z",
      "reactions": 1,
      "comments": 0,
      "engagementRate": 0.9,
@@ -432,6 +547,17 @@
      "reach": 0,
      "totalTimeWatched": 11.48,
      "averageTimeWatched": 8.84
+    },
+    {
+     "at": "2027-01-01T16:31Z",
+     "reactions": 2,
+     "comments": 0,
+     "engagementRate": 2.67,
+     "views": 75,
+     "shares": 0,
+     "reach": 0,
+     "totalTimeWatched": 11.48,
+     "averageTimeWatched": 8.84
     }
    ],
    "instagram": [
@@ -449,6 +575,18 @@
     },
     {
      "at": "2027-01-01T02:10Z",
+     "reactions": 2,
+     "comments": 0,
+     "engagementRate": 1.72,
+     "views": 119,
+     "shares": 0,
+     "saves": 0,
+     "totalTimeWatched": 27.89,
+     "averageTimeWatched": 14.3,
+     "reach": 116
+    },
+    {
+     "at": "2027-01-01T16:31Z",
      "reactions": 2,
      "comments": 0,
      "engagementRate": 1.72,
@@ -505,11 +643,34 @@
      "reach": 0,
      "totalTimeWatched": 0,
      "averageTimeWatched": 0
+    },
+    {
+     "at": "2027-01-01T16:31Z",
+     "reactions": 0,
+     "comments": 0,
+     "engagementRate": 0,
+     "views": 0,
+     "shares": 0,
+     "reach": 0,
+     "totalTimeWatched": 0,
+     "averageTimeWatched": 0
     }
    ],
    "instagram": [
     {
      "at": "2027-01-01T02:10Z",
+     "reactions": 0,
+     "comments": 0,
+     "engagementRate": 0,
+     "views": 0,
+     "shares": 0,
+     "saves": 0,
+     "totalTimeWatched": 0,
+     "averageTimeWatched": 0,
+     "reach": 0
+    },
+    {
+     "at": "2027-01-01T16:31Z",
      "reactions": 0,
      "comments": 0,
      "engagementRate": 0,
@@ -551,6 +712,52 @@
   "words": 174,
   "dialogue": 0.38,
   "last_line": "A gentleman never moves a woman's shawl, Peggy. So I waited.",
-  "seconds": 76
+  "seconds": 76,
+  "numbers": {
+   "tiktok": [
+    {
+     "at": "2027-01-01T16:31Z",
+     "reactions": 0,
+     "comments": 0,
+     "engagementRate": 0,
+     "views": 0,
+     "shares": 0,
+     "reach": 0,
+     "totalTimeWatched": 0,
+     "averageTimeWatched": 0
+    }
+   ]
+  }
+ },
+ "I gave a gym bro a child-proof hot sauce": {
+  "slot": "2027-01-01 09:15",
+  "hook": "I trapped a gym bro in an endless battle against my lunch bottle.",
+  "premise": "Andre swaps his hot sauce cap with a child-proof medicine lid after Trent repeatedly grabs it to show off his grip.",
+  "question": "Is swapping your own cap fair or petty?",
+  "topics": [
+   "restaurant",
+   "food"
+  ],
+  "mood": "sneaky",
+  "petty": 7,
+  "case": "The Child Proof Hot Sauce",
+  "chapter": null,
+  "hint": "That clock broke ten years ago, just when the dark took little Pip away.",
+  "returning": "Andre",
+  "voices": {
+   "Andre": "Frank",
+   "Trent": "Leon",
+   "Wendy": "Nina"
+  },
+  "places": [
+   "kitchen",
+   "restaurant",
+   "street"
+  ],
+  "beats": 15,
+  "words": 179,
+  "dialogue": 0.47,
+  "last_line": "Never interrupt a man during his personal record.",
+  "seconds": 81
  }
 }

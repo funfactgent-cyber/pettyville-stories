@@ -1,71 +1,71 @@
 {
- "title": "I trapped a town gentleman with a shawl",
- "premise": "Peggy uses Clarence's strict gentleman code against him by reserving the town's only shaded bench with a bright pink shawl.",
- "question": "Was Peggy wrong to trap Clarence?",
- "caption": "Chivalry is alive, well, and sweating in ninety-degree heat.",
+ "title": "I gave a gym bro a child-proof hot sauce",
+ "premise": "Andre swaps his hot sauce cap with a child-proof medicine lid after Trent repeatedly grabs it to show off his grip.",
+ "question": "Is swapping your own cap fair or petty?",
+ "caption": "Forearm day at Rosa's diner got a little too intense.",
  "mood": "sneaky",
- "petty": 88,
- "case": "the pink shawl embargo",
+ "petty": 7,
+ "case": "The Child Proof Hot Sauce",
  "cast": [
   {
    "id": "me",
-   "name": "Peggy",
-   "voice": "bf_isabella",
-   "pitch": 1.03,
-   "hair": "curly",
-   "hair_color": "pink",
-   "skin": "1",
-   "outfit": "dress",
-   "outfit_color": "teal",
-   "accessory": "sunglasses",
-   "build": "average",
-   "height": 0.93,
-   "age": "older"
-  },
-  {
-   "id": "clarence",
-   "name": "Clarence",
-   "voice": "bm_george",
-   "pitch": 1.02,
-   "hair": "short",
-   "hair_color": "white",
+   "name": "Andre",
+   "voice": "am_echo",
+   "pitch": 0.97,
+   "hair": "locs",
+   "hair_color": "black",
    "skin": "5",
-   "outfit": "suit",
-   "outfit_color": "purple",
-   "accessory": "bowtie",
-   "build": "slim",
-   "height": 1.01,
-   "age": "older"
-  },
-  {
-   "id": "fatima",
-   "name": "Fatima",
-   "voice": "af_river",
-   "pitch": 1.0,
-   "hair": "headscarf",
-   "hair_color": "teal",
-   "skin": "3",
-   "outfit": "dress",
-   "outfit_color": "navy",
+   "outfit": "shirt",
+   "outfit_color": "yellow",
    "accessory": "none",
    "build": "average",
-   "height": 0.96,
+   "height": 1.03,
+   "age": "adult"
+  },
+  {
+   "id": "trent",
+   "name": "Trent",
+   "voice": "am_eric",
+   "pitch": 0.95,
+   "hair": "slick",
+   "hair_color": "brown",
+   "skin": "2",
+   "outfit": "shirt",
+   "outfit_color": "navy",
+   "accessory": "sunglasses",
+   "build": "broad",
+   "height": 1.05,
+   "age": "adult"
+  },
+  {
+   "id": "wendy",
+   "name": "Wendy",
+   "voice": "af_alloy",
+   "pitch": 0.95,
+   "hair": "ponytail",
+   "hair_color": "brown",
+   "skin": "3",
+   "outfit": "shirt",
+   "outfit_color": "blue",
+   "accessory": "hearing_aid",
+   "build": "average",
+   "height": 1.0,
    "age": "adult"
   }
  ],
  "beats": [
   {
    "speaker": "narrator",
-   "text": "I trapped Pettyville’s biggest gentleman in ninety-degree heat with a hot-pink shawl.",
-   "scene": "street",
+   "text": "I trapped a gym bro in an endless battle against my lunch bottle.",
+   "scene": "restaurant",
    "time": "day",
    "on_screen": [
     "me",
-    "clarence"
+    "trent"
    ],
    "emotions": {
     "me": "smug",
-    "clarence": "angry"
+    "trent": "neutral"
    },
    "poses": {},
    "impact": false,
@@ -73,8 +73,55 @@
   },
   {
    "speaker": "narrator",
-   "text": "Every morning, Clarence reserved our town’s only shaded bench with a tiny handkerchief.",
-   "scene": "store",
+   "text": "I was eating lunch at Rosa's diner with my personal hot sauce.",
+   "scene": "restaurant",
+   "time": "day",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "happy"
+   },
+   "poses": {},
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "Trent sat next to me and grabbed my bottle without asking.",
+   "scene": "restaurant",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "trent"
+   ],
+   "emotions": {
+    "me": "suspicious",
+    "trent": "smug"
+   },
+   "poses": {},
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "Every pour came with aggressive forearm flexing to show off his veins.",
+   "scene": "restaurant",
+   "time": "day",
+   "on_screen": [
+    "trent"
+   ],
+   "emotions": {
+    "trent": "smug"
+   },
+   "poses": {},
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "Ever since I outsmarted Priya's dish algorithm with dollhouse pans, I prefer peaceful solutions.",
+   "scene": "kitchen",
    "time": "day",
    "on_screen": [
     "me"
@@ -87,91 +134,32 @@
    "insert": null
   },
   {
-   "speaker": "narrator",
-   "text": "He strolled away for hours while I roasted on my scooter.",
-   "scene": "street",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "clarence"
-   ],
-   "emotions": {
-    "me": "angry",
-    "clarence": "happy"
-   },
-   "poses": {},
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "narrator",
-   "text": "He even pinned notes claiming public furniture.",
-   "scene": "street",
-   "time": "day",
-   "on_screen": [
-    "me"
-   ],
-   "emotions": {
-    "me": "suspicious"
-   },
-   "poses": {},
-   "impact": false,
-   "insert": {
-    "kind": "note",
-    "from": "",
-    "heading": "BENCH RESERVED",
-    "lines": [
-     "Gentleman walking.",
-     "Do not touch."
-    ]
-   }
-  },
-  {
    "speaker": "me",
-   "text": "Clarence, benches aren't private property just because you dropped linen on them.",
-   "scene": "street",
+   "text": "Trent, please stop grabbing my sauce. That is three times now.",
+   "scene": "restaurant",
    "time": "day",
    "on_screen": [
     "me",
-    "clarence"
+    "trent"
    ],
    "emotions": {
-    "me": "angry",
-    "clarence": "smug"
+    "me": "neutral",
+    "trent": "smug"
    },
    "poses": {},
    "impact": false,
    "insert": null
   },
   {
-   "speaker": "clarence",
-   "text": "Etiquette forbids moving a gentleman's mark, Peggy.",
-   "scene": "street",
+   "speaker": "trent",
+   "text": "Displaying peak wrist strength while seasoning food is basically a compliment, Andre.",
+   "scene": "restaurant",
    "time": "day",
    "on_screen": [
-    "me",
-    "clarence"
+    "trent"
    ],
    "emotions": {
-    "me": "neutral",
-    "clarence": "smug"
-   },
-   "poses": {},
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "clarence",
-   "text": "My bad knees ache in direct sun, so I reserve shade early.",
-   "scene": "street",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "clarence"
-   ],
-   "emotions": {
-    "me": "neutral",
-    "clarence": "sad"
+    "trent": "happy"
    },
    "poses": {},
    "impact": false,
@@ -179,8 +167,8 @@
   },
   {
    "speaker": "narrator",
-   "text": "Ever since I made our condo secretary jog for my mail, excuses don't work on me.",
-   "scene": "store",
+   "text": "I walked into the diner kitchen and swapped caps with an empty vitamin bottle.",
+   "scene": "kitchen",
    "time": "day",
    "on_screen": [
     "me"
@@ -194,141 +182,124 @@
   },
   {
    "speaker": "narrator",
-   "text": "I knew Clarence's code forbade him from touching an unattended lady's wrap.",
-   "scene": "store",
-   "time": "day",
-   "on_screen": [
-    "me"
-   ],
-   "emotions": {
-    "me": "smug"
-   },
-   "poses": {},
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "narrator",
-   "text": "While he walked, I draped a giant hot-pink shawl across the whole seat.",
-   "scene": "street",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "clarence"
-   ],
-   "emotions": {
-    "me": "smug",
-    "clarence": "neutral"
-   },
-   "poses": {},
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "narrator",
-   "text": "Then I rolled into Rosa’s Diner for cherry pie.",
+   "text": "Trent grabbed it again and twisted with all his might. Nothing happened.",
    "scene": "restaurant",
    "time": "day",
    "on_screen": [
     "me",
-    "fatima"
+    "trent"
    ],
    "emotions": {
-    "me": "happy",
-    "fatima": "neutral"
+    "me": "smug",
+    "trent": "shocked"
    },
    "poses": {},
    "impact": false,
    "insert": null
   },
   {
-   "speaker": "fatima",
-   "text": "Peggy, Clarence is staring at your shawl in total agony.",
+   "speaker": "trent",
+   "text": "The threads are locked, so I am utilizing isometric grip training right now.",
    "scene": "restaurant",
    "time": "day",
    "on_screen": [
-    "me",
-    "fatima"
+    "trent"
    ],
    "emotions": {
-    "me": "happy",
-    "fatima": "laughing"
+    "trent": "nervous"
    },
    "poses": {},
    "impact": false,
    "insert": null
   },
   {
-   "speaker": "narrator",
-   "text": "Fatima texted me live updates from the window.",
+   "speaker": "wendy",
+   "text": "You have been gripping one plastic condiment bottle for ten straight minutes, Trent.",
    "scene": "restaurant",
    "time": "day",
    "on_screen": [
-    "me",
-    "fatima"
+    "wendy",
+    "trent"
    ],
    "emotions": {
-    "me": "smug",
-    "fatima": "laughing"
-   },
-   "poses": {},
-   "impact": false,
-   "insert": {
-    "kind": "phone",
-    "from": "Fatima",
-    "heading": "",
-    "lines": [
-     "He won't touch it!",
-     "Pacing in full sun!"
-    ]
-   }
-  },
-  {
-   "speaker": "narrator",
-   "text": "Clarence stood sweating in direct heat for two hours, refusing to move a lady's wrap.",
-   "scene": "street",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "clarence"
-   ],
-   "emotions": {
-    "me": "smug",
-    "clarence": "shocked"
+    "wendy": "laughing",
+    "trent": "angry"
    },
    "poses": {},
    "impact": true,
    "insert": null
   },
   {
-   "speaker": "me",
-   "text": "Lovely weather for a stand, Clarence.",
-   "scene": "street",
+   "speaker": "trent",
+   "text": "My forearm hypertrophy requires continuous tension until failure, Wendy!",
+   "scene": "restaurant",
    "time": "day",
    "on_screen": [
-    "me",
-    "clarence"
+    "wendy",
+    "trent"
    ],
    "emotions": {
-    "me": "smug",
-    "clarence": "angry"
+    "wendy": "laughing",
+    "trent": "nervous"
    },
    "poses": {},
    "impact": false,
    "insert": null
   },
   {
-   "speaker": "clarence",
-   "text": "A gentleman never moves a woman's shawl, Peggy. So I waited.",
+   "speaker": "narrator",
+   "text": "Wendy and I finished our meals and walked out past the broken town clock.",
    "scene": "street",
    "time": "day",
    "on_screen": [
     "me",
-    "clarence"
+    "wendy"
    ],
    "emotions": {
-    "me": "laughing",
-    "clarence": "neutral"
+    "me": "happy",
+    "wendy": "happy"
+   },
+   "poses": {},
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "wendy",
+   "text": "Should we tell him child-proof caps open when you push down?",
+   "scene": "street",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "wendy"
+   ],
+   "emotions": {
+    "me": "smug",
+    "wendy": "laughing"
+   },
+   "poses": {},
+   "impact": false,
+   "insert": {
+    "kind": "phone",
+    "from": "Trent",
+    "heading": "",
+    "lines": [
+     "Grip set almost done",
+     "Bottle won't budge"
+    ]
+   }
+  },
+  {
+   "speaker": "me",
+   "text": "Never interrupt a man during his personal record.",
+   "scene": "street",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "wendy"
+   ],
+   "emotions": {
+    "me": "smug",
+    "wendy": "laughing"
    },
    "poses": {},
    "impact": false,
@@ -336,13 +307,14 @@
   }
  ],
  "topics": [
-  "neighbor"
+  "restaurant",
+  "food"
  ],
  "returning": {
-  "name": "Peggy",
-  "title": "I made our condo secretary jog for my mail"
+  "name": "Andre",
+  "title": "My roommate weaponized dish duty against me"
  },
- "clue": null,
- "soon": null,
- "small": "drawing"
+ "clue": "That clock broke ten years ago, just when the dark took little Pip away.",
+ "soon": "Chapter 1: Sunday night",
+ "small": null
 }
