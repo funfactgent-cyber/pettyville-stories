@@ -26,9 +26,12 @@ def band(score):
     return min(BANDS, key=lambda b: max(BANDS[b][0] - score, score - BANDS[b][1], 0))
 
 
-def roll(recent, weights=None, rng=None):
-    """A random score, never the same kind three videos in a row. `recent` is the earlier scores, oldest first."""
+def roll(recent, weights=None, rng=None, ask=None):
+    """A random score, never the same kind three videos in a row. `recent` is the earlier scores, oldest first.
+    `ask` picks the kind for one video only: put "next_petty": "middle" in state/town.json."""
     rng = rng or random.SystemRandom()
+    if ask in BANDS:
+        return rng.randint(*BANDS[ask])
     odds = {b: max(0, (weights or {}).get(b, WEIGHTS[b])) for b in BANDS}
     last = [band(x) for x in recent if x][-2:]
     if len(last) == 2 and last[0] == last[1] and sum(odds.values()) > odds[last[0]]:

@@ -66,7 +66,7 @@ def make(cfg, story_file, stills):
                 print("Telling an ordinary story tonight instead:", str(e)[:200])
         if not story:
             star = comeback(cfg, history)
-            score = petty.roll([v.get("petty") for v in load(VIDEOS).values()], cfg.get("petty"))
+            score = petty.roll([v.get("petty") for v in load(VIDEOS).values()], cfg.get("petty"), ask=place.get("next_petty"))
             print(f"Tonight's Petty Meter: {score} ({petty.band(score)})")
             story = writer.write_story(cfg, history, star, town.returning(history, cast.PEOPLE), score)
         if "hint" in tonight:
@@ -114,7 +114,10 @@ def make(cfg, story_file, stills):
         videos = load(VIDEOS)
         videos.setdefault(story["title"], {}).update(slot=os.environ.get("SLOT", ""), **recipe(story, round(beats[-1]["end"])))
         save(VIDEOS, videos)
-        save(town.STATE, town.advance(place, story))
+        place = town.advance(place, story)
+        if story.get("petty"):
+            place.pop("next_petty", None)                # a one-time request, used up now
+        save(town.STATE, place)
     shutil.rmtree("site", ignore_errors=True); shutil.copytree("web", "site")
     shutil.copy(path, f"site/{sid}.mp4")
 
