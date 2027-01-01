@@ -123,5 +123,15 @@
    "Trent",
    "Wendy"
   ]
+ },
+ {
+  "date": "2027-01-01",
+  "title": "I locked my neighbor out of my cooler",
+  "premise": "Diego borrowed Marcus's expensive cooler and ghosted him, so Marcus locked it at the softball tournament with the promised return date as the combination.",
+  "cast": [
+   "Marcus",
+   "Diego",
+   "Earl"
+  ]
  }
 ]

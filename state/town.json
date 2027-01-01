@@ -2,13 +2,12 @@
  "chapter": 0,
  "clue": 2,
  "last_case": {
-  "name": "The Child Proof Hot Sauce",
+  "name": "the championship cooler",
   "guilty": false
  },
  "hints": [
   "That lavender scarf belonged to Pip. Three things took him from the dark water.",
   "That clock broke ten years ago, just when the dark took little Pip away."
  ],
- "small": 2,
- "next_petty": "middle"
+ "small": 3
 }

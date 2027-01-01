@@ -1,174 +1,63 @@
 {
- "title": "I gave a gym bro a child-proof hot sauce",
- "premise": "Andre swaps his hot sauce cap with a child-proof medicine lid after Trent repeatedly grabs it to show off his grip.",
- "question": "Is swapping your own cap fair or petty?",
- "caption": "Forearm day at Rosa's diner got a little too intense.",
+ "title": "I locked my neighbor out of my cooler",
+ "premise": "Diego borrowed Marcus's expensive cooler and ghosted him, so Marcus locked it at the softball tournament with the promised return date as the combination.",
+ "question": "Was locking the team cooler too far?",
+ "caption": "Never flaunt someone else's cooler in ninety-degree heat.",
  "mood": "sneaky",
- "petty": 7,
- "case": "The Child Proof Hot Sauce",
+ "petty": 44,
+ "case": "the championship cooler",
  "cast": [
   {
    "id": "me",
-   "name": "Andre",
-   "voice": "am_echo",
-   "pitch": 0.97,
-   "hair": "locs",
+   "name": "Marcus",
+   "voice": "am_michael",
+   "pitch": 0.95,
+   "hair": "flat_top",
    "hair_color": "black",
-   "skin": "5",
-   "outfit": "shirt",
+   "skin": "6",
+   "outfit": "sweater",
    "outfit_color": "yellow",
    "accessory": "none",
-   "build": "average",
-   "height": 1.03,
-   "age": "adult"
-  },
-  {
-   "id": "trent",
-   "name": "Trent",
-   "voice": "am_eric",
-   "pitch": 0.95,
-   "hair": "slick",
-   "hair_color": "brown",
-   "skin": "2",
-   "outfit": "shirt",
-   "outfit_color": "navy",
-   "accessory": "sunglasses",
    "build": "broad",
    "height": 1.05,
    "age": "adult"
   },
   {
-   "id": "wendy",
-   "name": "Wendy",
-   "voice": "af_alloy",
-   "pitch": 0.95,
-   "hair": "ponytail",
-   "hair_color": "brown",
+   "id": "diego",
+   "name": "Diego",
+   "voice": "am_eric",
+   "pitch": 1.02,
+   "hair": "slick",
+   "hair_color": "black",
    "skin": "3",
    "outfit": "shirt",
    "outfit_color": "blue",
-   "accessory": "hearing_aid",
+   "accessory": "goatee",
    "build": "average",
    "height": 1.0,
    "age": "adult"
+  },
+  {
+   "id": "earl",
+   "name": "Earl",
+   "voice": "am_onyx",
+   "pitch": 1.02,
+   "hair": "bald",
+   "hair_color": "grey",
+   "skin": "6",
+   "outfit": "sweater",
+   "outfit_color": "navy",
+   "accessory": "glasses",
+   "build": "average",
+   "height": 0.99,
+   "age": "older"
   }
  ],
  "beats": [
   {
    "speaker": "narrator",
-   "text": "I trapped a gym bro in an endless battle against my lunch bottle.",
+   "text": "Diego ghosted me after borrowing my gear, so I locked his whole team out.",
    "scene": "restaurant",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "trent"
-   ],
-   "emotions": {
-    "me": "smug",
-    "trent": "neutral"
-   },
-   "poses": {},
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "narrator",
-   "text": "I was eating lunch at Rosa's diner with my personal hot sauce.",
-   "scene": "restaurant",
-   "time": "day",
-   "on_screen": [
-    "me"
-   ],
-   "emotions": {
-    "me": "happy"
-   },
-   "poses": {},
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "narrator",
-   "text": "Trent sat next to me and grabbed my bottle without asking.",
-   "scene": "restaurant",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "trent"
-   ],
-   "emotions": {
-    "me": "suspicious",
-    "trent": "smug"
-   },
-   "poses": {},
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "narrator",
-   "text": "Every pour came with aggressive forearm flexing to show off his veins.",
-   "scene": "restaurant",
-   "time": "day",
-   "on_screen": [
-    "trent"
-   ],
-   "emotions": {
-    "trent": "smug"
-   },
-   "poses": {},
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "narrator",
-   "text": "Ever since I outsmarted Priya's dish algorithm with dollhouse pans, I prefer peaceful solutions.",
-   "scene": "kitchen",
-   "time": "day",
-   "on_screen": [
-    "me"
-   ],
-   "emotions": {
-    "me": "neutral"
-   },
-   "poses": {},
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "me",
-   "text": "Trent, please stop grabbing my sauce. That is three times now.",
-   "scene": "restaurant",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "trent"
-   ],
-   "emotions": {
-    "me": "neutral",
-    "trent": "smug"
-   },
-   "poses": {},
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "trent",
-   "text": "Displaying peak wrist strength while seasoning food is basically a compliment, Andre.",
-   "scene": "restaurant",
-   "time": "day",
-   "on_screen": [
-    "trent"
-   ],
-   "emotions": {
-    "trent": "happy"
-   },
-   "poses": {},
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "narrator",
-   "text": "I walked into the diner kitchen and swapped caps with an empty vitamin bottle.",
-   "scene": "kitchen",
    "time": "day",
    "on_screen": [
     "me"
@@ -182,65 +71,56 @@
   },
   {
    "speaker": "narrator",
-   "text": "Trent grabbed it again and twisted with all his might. Nothing happened.",
-   "scene": "restaurant",
+   "text": "Three weeks ago, Diego borrowed my bear-proof cooler for a weekend lake trip.",
+   "scene": "kitchen",
    "time": "day",
    "on_screen": [
     "me",
-    "trent"
+    "diego"
    ],
    "emotions": {
-    "me": "smug",
-    "trent": "shocked"
+    "me": "neutral",
+    "diego": "happy"
    },
    "poses": {},
    "impact": false,
    "insert": null
   },
   {
-   "speaker": "trent",
-   "text": "The threads are locked, so I am utilizing isometric grip training right now.",
-   "scene": "restaurant",
+   "speaker": "diego",
+   "text": "You will have it back Tuesday at noon sharp, Marcus. Promise.",
+   "scene": "kitchen",
    "time": "day",
    "on_screen": [
-    "trent"
+    "me",
+    "diego"
    ],
    "emotions": {
-    "trent": "nervous"
+    "me": "neutral",
+    "diego": "happy"
    },
    "poses": {},
    "impact": false,
-   "insert": null
+   "insert": {
+    "kind": "phone",
+    "from": "Diego",
+    "heading": "",
+    "lines": [
+     "Dropping cooler Tuesday noon!",
+     "You're a lifesaver Marcus"
+    ]
+   }
   },
   {
-   "speaker": "wendy",
-   "text": "You have been gripping one plastic condiment bottle for ten straight minutes, Trent.",
-   "scene": "restaurant",
+   "speaker": "narrator",
+   "text": "Tuesday passed. Diego ignored every text and vanished.",
+   "scene": "living_room",
    "time": "day",
    "on_screen": [
-    "wendy",
-    "trent"
+    "me"
    ],
    "emotions": {
-    "wendy": "laughing",
-    "trent": "angry"
-   },
-   "poses": {},
-   "impact": true,
-   "insert": null
-  },
-  {
-   "speaker": "trent",
-   "text": "My forearm hypertrophy requires continuous tension until failure, Wendy!",
-   "scene": "restaurant",
-   "time": "day",
-   "on_screen": [
-    "wendy",
-    "trent"
-   ],
-   "emotions": {
-    "wendy": "laughing",
-    "trent": "nervous"
+    "me": "angry"
    },
    "poses": {},
    "impact": false,
@@ -248,58 +128,190 @@
   },
   {
    "speaker": "narrator",
-   "text": "Wendy and I finished our meals and walked out past the broken town clock.",
+   "text": "On Saturday, I found him running the drink station at the tournament.",
    "scene": "street",
    "time": "day",
    "on_screen": [
     "me",
-    "wendy"
+    "diego"
    ],
    "emotions": {
-    "me": "happy",
-    "wendy": "happy"
+    "me": "shocked",
+    "diego": "happy"
    },
    "poses": {},
    "impact": false,
    "insert": null
   },
   {
-   "speaker": "wendy",
-   "text": "Should we tell him child-proof caps open when you push down?",
+   "speaker": "diego",
+   "text": "Marcus! Grab a bottle, man. We iced down fifty sports drinks!",
    "scene": "street",
    "time": "day",
    "on_screen": [
     "me",
-    "wendy"
+    "diego"
    ],
    "emotions": {
-    "me": "smug",
-    "wendy": "laughing"
+    "me": "angry",
+    "diego": "happy"
    },
    "poses": {},
    "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "me",
+   "text": "That is my cooler, Diego. You were supposed to return it.",
+   "scene": "street",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "diego"
+   ],
+   "emotions": {
+    "me": "angry",
+    "diego": "nervous"
+   },
+   "poses": {},
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "diego",
+   "text": "The guys are baking out here! Don't ruin their championship game.",
+   "scene": "street",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "diego"
+   ],
+   "emotions": {
+    "me": "neutral",
+    "diego": "nervous"
+   },
+   "poses": {},
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "Ever since Hank smoked brisket into my bedroom vent, I don't argue.",
+   "scene": "store",
+   "time": "day",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "smug"
+   },
+   "poses": {},
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "I bought a heavy combination padlock and walked right back outside.",
+   "scene": "store",
+   "time": "day",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "smug"
+   },
+   "poses": {},
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "I snapped the lock through my cooler's lid holes and taped a note.",
+   "scene": "street",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "diego"
+   ],
+   "emotions": {
+    "me": "smug",
+    "diego": "shocked"
+   },
+   "poses": {},
+   "impact": true,
    "insert": {
-    "kind": "phone",
-    "from": "Trent",
-    "heading": "",
+    "kind": "note",
+    "from": "",
+    "heading": "LOCKED",
     "lines": [
-     "Grip set almost done",
-     "Bottle won't budge"
+     "Combination: Promised return date",
+     "Drink lukewarm water"
     ]
    }
   },
   {
-   "speaker": "me",
-   "text": "Never interrupt a man during his personal record.",
+   "speaker": "diego",
+   "text": "Are you insane? What is the code?",
    "scene": "street",
    "time": "day",
    "on_screen": [
     "me",
-    "wendy"
+    "diego"
    ],
    "emotions": {
     "me": "smug",
-    "wendy": "laughing"
+    "diego": "shocked"
+   },
+   "poses": {},
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "me",
+   "text": "The exact date you promised to return it.",
+   "scene": "street",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "diego"
+   ],
+   "emotions": {
+    "me": "smug",
+    "diego": "angry"
+   },
+   "poses": {},
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "I sat at Rosa's Diner with iced tea while the dugout panicked.",
+   "scene": "restaurant",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "earl"
+   ],
+   "emotions": {
+    "me": "smug",
+    "earl": "laughing"
+   },
+   "poses": {},
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "earl",
+   "text": "They are down four runs, and Diego is still guessing July dates.",
+   "scene": "restaurant",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "earl"
+   ],
+   "emotions": {
+    "me": "smug",
+    "earl": "laughing"
    },
    "poses": {},
    "impact": false,
@@ -307,14 +319,14 @@
   }
  ],
  "topics": [
-  "restaurant",
-  "food"
+  "neighbor",
+  "friends"
  ],
  "returning": {
-  "name": "Andre",
-  "title": "My roommate weaponized dish duty against me"
+  "name": "Marcus",
+  "title": "I ruined my neighbor's weekend smoker"
  },
- "clue": "That clock broke ten years ago, just when the dark took little Pip away.",
- "soon": "Chapter 1: Sunday night",
- "small": null
+ "clue": null,
+ "soon": null,
+ "small": "steps"
 }
