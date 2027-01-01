@@ -48,7 +48,7 @@ def recipe(story, seconds=None):
 
 
 def make(cfg, story_file, stills):
-    from storybot import cast, hashtags, sound, town, video, voices, writer
+    from storybot import cast, hashtags, petty, sound, town, video, voices, writer
     os.makedirs("out", exist_ok=True)
     history = load(HISTORY)
     place = town.load()
@@ -64,7 +64,11 @@ def make(cfg, story_file, stills):
                 story = writer.chapter(cfg, tonight["chapter"])
             except (writer.StoryError, OSError) as e:
                 print("Telling an ordinary story tonight instead:", str(e)[:200])
-        story = story or writer.write_story(cfg, history, comeback(cfg, history), town.returning(history, cast.PEOPLE))
+        if not story:
+            star = comeback(cfg, history)
+            score = petty.roll([v.get("petty") for v in load(VIDEOS).values()], cfg.get("petty"))
+            print(f"Tonight's Petty Meter: {score} ({petty.band(score)})")
+            story = writer.write_story(cfg, history, star, town.returning(history, cast.PEOPLE), score)
         if "hint" in tonight:
             tonight["clue"] = writer.write_hint(cfg, story, tonight["hint"], place)
             print("Tonight's hint:", tonight["clue"])
