@@ -64,6 +64,17 @@
      "reach": 111,
      "totalTimeWatched": 23.8,
      "averageTimeWatched": 18.08
+    },
+    {
+     "at": "2027-01-02T02:52Z",
+     "reactions": 4,
+     "comments": 0,
+     "engagementRate": 5.13,
+     "views": 117,
+     "shares": 2,
+     "reach": 111,
+     "totalTimeWatched": 23.8,
+     "averageTimeWatched": 18.08
     }
    ],
    "instagram": [
@@ -105,6 +116,18 @@
     },
     {
      "at": "2027-01-01T21:16Z",
+     "reactions": 47,
+     "comments": 0,
+     "engagementRate": 3.95,
+     "views": 1748,
+     "shares": 0,
+     "saves": 3,
+     "totalTimeWatched": 731.19,
+     "averageTimeWatched": 34.54,
+     "reach": 1266
+    },
+    {
+     "at": "2027-01-02T02:52Z",
      "reactions": 47,
      "comments": 0,
      "engagementRate": 3.95,
@@ -186,6 +209,17 @@
      "reach": 115,
      "totalTimeWatched": 27.58,
      "averageTimeWatched": 20.95
+    },
+    {
+     "at": "2027-01-02T02:52Z",
+     "reactions": 5,
+     "comments": 0,
+     "engagementRate": 3.91,
+     "views": 128,
+     "shares": 0,
+     "reach": 115,
+     "totalTimeWatched": 27.58,
+     "averageTimeWatched": 20.95
     }
    ],
    "instagram": [
@@ -227,6 +261,18 @@
     },
     {
      "at": "2027-01-01T21:16Z",
+     "reactions": 37,
+     "comments": 0,
+     "engagementRate": 3.5,
+     "views": 1234,
+     "shares": 0,
+     "saves": 1,
+     "totalTimeWatched": 745.34,
+     "averageTimeWatched": 41.18,
+     "reach": 1086
+    },
+    {
+     "at": "2027-01-02T02:52Z",
      "reactions": 37,
      "comments": 0,
      "engagementRate": 3.5,
@@ -312,6 +358,17 @@
      "reach": 44,
      "totalTimeWatched": 11.42,
      "averageTimeWatched": 14.27
+    },
+    {
+     "at": "2027-01-02T02:52Z",
+     "reactions": 2,
+     "comments": 0,
+     "engagementRate": 4.55,
+     "views": 44,
+     "shares": 0,
+     "reach": 44,
+     "totalTimeWatched": 11.42,
+     "averageTimeWatched": 14.27
     }
    ],
    "instagram": [
@@ -353,6 +410,18 @@
     },
     {
      "at": "2027-01-01T21:16Z",
+     "reactions": 15,
+     "comments": 0,
+     "engagementRate": 1.58,
+     "views": 1273,
+     "shares": 0,
+     "saves": 3,
+     "totalTimeWatched": 563.97,
+     "averageTimeWatched": 29.95,
+     "reach": 1136
+    },
+    {
+     "at": "2027-01-02T02:52Z",
      "reactions": 15,
      "comments": 0,
      "engagementRate": 1.58,
@@ -436,6 +505,17 @@
      "reach": 85,
      "totalTimeWatched": 36.2,
      "averageTimeWatched": 20.49
+    },
+    {
+     "at": "2027-01-02T02:52Z",
+     "reactions": 2,
+     "comments": 0,
+     "engagementRate": 1.98,
+     "views": 101,
+     "shares": 0,
+     "reach": 85,
+     "totalTimeWatched": 36.2,
+     "averageTimeWatched": 20.49
     }
    ],
    "instagram": [
@@ -477,6 +557,18 @@
     },
     {
      "at": "2027-01-01T21:16Z",
+     "reactions": 31,
+     "comments": 0,
+     "engagementRate": 3.19,
+     "views": 1133,
+     "shares": 0,
+     "saves": 1,
+     "totalTimeWatched": 532.24,
+     "averageTimeWatched": 31.22,
+     "reach": 1003
+    },
+    {
+     "at": "2027-01-02T02:52Z",
      "reactions": 31,
      "comments": 0,
      "engagementRate": 3.19,
@@ -560,6 +652,17 @@
      "reach": 0,
      "totalTimeWatched": 15.05,
      "averageTimeWatched": 14.12
+    },
+    {
+     "at": "2027-01-02T02:52Z",
+     "reactions": 0,
+     "comments": 0,
+     "engagementRate": 0,
+     "views": 58,
+     "shares": 0,
+     "reach": 0,
+     "totalTimeWatched": 15.05,
+     "averageTimeWatched": 14.12
     }
    ],
    "instagram": [
@@ -601,6 +704,18 @@
     },
     {
      "at": "2027-01-01T21:16Z",
+     "reactions": 1,
+     "comments": 0,
+     "engagementRate": 0.89,
+     "views": 126,
+     "shares": 0,
+     "saves": 0,
+     "totalTimeWatched": 41.54,
+     "averageTimeWatched": 21.67,
+     "reach": 112
+    },
+    {
+     "at": "2027-01-02T02:52Z",
      "reactions": 1,
      "comments": 0,
      "engagementRate": 0.89,
@@ -684,6 +799,17 @@
      "reach": 0,
      "totalTimeWatched": 13.5,
      "averageTimeWatched": 9.64
+    },
+    {
+     "at": "2027-01-02T02:52Z",
+     "reactions": 3,
+     "comments": 0,
+     "engagementRate": 3.7,
+     "views": 81,
+     "shares": 0,
+     "reach": 0,
+     "totalTimeWatched": 13.5,
+     "averageTimeWatched": 9.64
     }
    ],
    "instagram": [
@@ -725,6 +851,18 @@
     },
     {
      "at": "2027-01-01T21:16Z",
+     "reactions": 2,
+     "comments": 0,
+     "engagementRate": 1.71,
+     "views": 126,
+     "shares": 0,
+     "saves": 0,
+     "totalTimeWatched": 29.51,
+     "averageTimeWatched": 14.51,
+     "reach": 117
+    },
+    {
+     "at": "2027-01-02T02:52Z",
      "reactions": 2,
      "comments": 0,
      "engagementRate": 1.71,
@@ -803,6 +941,17 @@
      "reach": 0,
      "totalTimeWatched": 13.3,
      "averageTimeWatched": 8.59
+    },
+    {
+     "at": "2027-01-02T02:52Z",
+     "reactions": 2,
+     "comments": 0,
+     "engagementRate": 2.22,
+     "views": 90,
+     "shares": 0,
+     "reach": 0,
+     "totalTimeWatched": 13.3,
+     "averageTimeWatched": 8.59
     }
    ],
    "instagram": [
@@ -832,6 +981,18 @@
     },
     {
      "at": "2027-01-01T21:16Z",
+     "reactions": 1,
+     "comments": 0,
+     "engagementRate": 0.88,
+     "views": 123,
+     "shares": 0,
+     "saves": 0,
+     "totalTimeWatched": 22.4,
+     "averageTimeWatched": 12,
+     "reach": 113
+    },
+    {
+     "at": "2027-01-02T02:52Z",
      "reactions": 1,
      "comments": 0,
      "engagementRate": 0.88,
@@ -897,11 +1058,34 @@
      "reach": 0,
      "totalTimeWatched": 9.23,
      "averageTimeWatched": 5.55
+    },
+    {
+     "at": "2027-01-02T02:52Z",
+     "reactions": 0,
+     "comments": 0,
+     "engagementRate": 0,
+     "views": 91,
+     "shares": 0,
+     "reach": 0,
+     "totalTimeWatched": 9.23,
+     "averageTimeWatched": 5.55
     }
    ],
    "instagram": [
     {
      "at": "2027-01-01T21:16Z",
+     "reactions": 2,
+     "comments": 0,
+     "engagementRate": 1.98,
+     "views": 105,
+     "shares": 0,
+     "saves": 0,
+     "totalTimeWatched": 13.79,
+     "averageTimeWatched": 8.11,
+     "reach": 101
+    },
+    {
+     "at": "2027-01-02T02:52Z",
      "reactions": 2,
      "comments": 0,
      "engagementRate": 1.98,
@@ -957,6 +1141,17 @@
      "reach": 0,
      "totalTimeWatched": 4.97,
      "averageTimeWatched": 9.04
+    },
+    {
+     "at": "2027-01-02T02:52Z",
+     "reactions": 0,
+     "comments": 0,
+     "engagementRate": 0,
+     "views": 32,
+     "shares": 0,
+     "reach": 0,
+     "totalTimeWatched": 4.97,
+     "averageTimeWatched": 9.04
     }
    ],
    "instagram": [
@@ -971,6 +1166,18 @@
      "totalTimeWatched": 21.41,
      "averageTimeWatched": 11.79,
      "reach": 104
+    },
+    {
+     "at": "2027-01-02T02:52Z",
+     "reactions": 0,
+     "comments": 0,
+     "engagementRate": 0,
+     "views": 124,
+     "shares": 0,
+     "saves": 0,
+     "totalTimeWatched": 21.51,
+     "averageTimeWatched": 11.73,
+     "reach": 105
     }
    ]
   }
@@ -1006,6 +1213,67 @@
   "words": 166,
   "dialogue": 0.47,
   "last_line": "They are down four runs, and Diego is still guessing July dates.",
-  "seconds": 64
+  "seconds": 64,
+  "numbers": {
+   "tiktok": [
+    {
+     "at": "2027-01-02T02:52Z",
+     "reactions": 0,
+     "comments": 0,
+     "engagementRate": 0,
+     "views": 0,
+     "shares": 0,
+     "reach": 0,
+     "totalTimeWatched": 0,
+     "averageTimeWatched": 0
+    }
+   ],
+   "instagram": [
+    {
+     "at": "2027-01-02T02:52Z",
+     "reactions": 0,
+     "comments": 0,
+     "engagementRate": 0,
+     "views": 0,
+     "shares": 0,
+     "saves": 0,
+     "totalTimeWatched": 0,
+     "averageTimeWatched": 0,
+     "reach": 0
+    }
+   ]
+  }
+ },
+ "I evicted my neighbor from our clothesline": {
+  "slot": "2027-01-01 19:15",
+  "hook": "I evicted Barry from our shared clothesline without touching a single thread of his clothes.",
+  "premise": "When Barry hogs the apartment clothesline for forty-eight hours on an eco-loophole, Gloria uses solar power to legally evict his laundry.",
+  "question": "Was drying Barry's jeans out of line?",
+  "topics": [
+   "neighbor",
+   "landlord"
+  ],
+  "mood": "bouncy",
+  "petty": 16,
+  "case": "the solar breeze",
+  "chapter": null,
+  "hint": "clock",
+  "returning": "Gloria",
+  "voices": {
+   "Gloria": "Coco",
+   "Barry": "Omar",
+   "Mateo": "Jax"
+  },
+  "places": [
+   "backyard",
+   "hallway",
+   "kitchen",
+   "living_room"
+  ],
+  "beats": 16,
+  "words": 168,
+  "dialogue": 0.5,
+  "last_line": "Pure solar power, Barry. Mother Nature just had somewhere to be.",
+  "seconds": 73
  }
 }

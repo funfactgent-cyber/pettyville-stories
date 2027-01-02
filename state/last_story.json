@@ -1,69 +1,86 @@
 {
- "title": "I locked my neighbor out of my cooler",
- "premise": "Diego borrowed Marcus's expensive cooler and ghosted him, so Marcus locked it at the softball tournament with the promised return date as the combination.",
- "question": "Was locking the team cooler too far?",
- "caption": "Never flaunt someone else's cooler in ninety-degree heat.",
- "mood": "sneaky",
- "petty": 44,
- "case": "the championship cooler",
+ "title": "I evicted my neighbor from our clothesline",
+ "premise": "When Barry hogs the apartment clothesline for forty-eight hours on an eco-loophole, Gloria uses solar power to legally evict his laundry.",
+ "question": "Was drying Barry's jeans out of line?",
+ "caption": "Green energy solves tenant disputes faster than building management ever could.",
+ "mood": "bouncy",
+ "petty": 16,
+ "case": "the solar breeze",
  "cast": [
   {
    "id": "me",
-   "name": "Marcus",
-   "voice": "am_michael",
+   "name": "Gloria",
+   "voice": "bf_isabella",
    "pitch": 0.95,
-   "hair": "flat_top",
-   "hair_color": "black",
-   "skin": "6",
-   "outfit": "sweater",
-   "outfit_color": "yellow",
-   "accessory": "none",
-   "build": "broad",
-   "height": 1.05,
-   "age": "adult"
-  },
-  {
-   "id": "diego",
-   "name": "Diego",
-   "voice": "am_eric",
-   "pitch": 1.02,
-   "hair": "slick",
-   "hair_color": "black",
-   "skin": "3",
-   "outfit": "shirt",
-   "outfit_color": "blue",
-   "accessory": "goatee",
-   "build": "average",
-   "height": 1.0,
-   "age": "adult"
-  },
-  {
-   "id": "earl",
-   "name": "Earl",
-   "voice": "am_onyx",
-   "pitch": 1.02,
-   "hair": "bald",
+   "hair": "curly",
    "hair_color": "grey",
-   "skin": "6",
-   "outfit": "sweater",
-   "outfit_color": "navy",
-   "accessory": "glasses",
-   "build": "average",
-   "height": 0.99,
+   "skin": "4",
+   "outfit": "dress",
+   "outfit_color": "purple",
+   "accessory": "pearls",
+   "build": "broad",
+   "height": 0.94,
    "age": "older"
+  },
+  {
+   "id": "barry",
+   "name": "Barry",
+   "voice": "am_adam",
+   "pitch": 1.0,
+   "hair": "balding",
+   "hair_color": "brown",
+   "skin": "2",
+   "outfit": "shirt",
+   "outfit_color": "yellow",
+   "accessory": "glasses",
+   "build": "broad",
+   "height": 0.98,
+   "age": "adult"
+  },
+  {
+   "id": "mateo",
+   "name": "Mateo",
+   "voice": "am_puck",
+   "pitch": 0.96,
+   "hair": "curly",
+   "hair_color": "darkbrown",
+   "skin": "3",
+   "outfit": "hoodie",
+   "outfit_color": "teal",
+   "accessory": "none",
+   "build": "average",
+   "height": 0.98,
+   "age": "adult"
   }
  ],
  "beats": [
   {
    "speaker": "narrator",
-   "text": "Diego ghosted me after borrowing my gear, so I locked his whole team out.",
-   "scene": "restaurant",
+   "text": "I evicted Barry from our shared clothesline without touching a single thread of his clothes.",
+   "scene": "backyard",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "barry"
+   ],
+   "emotions": {
+    "me": "smug",
+    "barry": "angry"
+   },
+   "poses": {},
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "Barry had hung three pairs of soaking heavy denim across the entire communal line at Hector's building.",
+   "scene": "hallway",
    "time": "day",
    "on_screen": [
     "me"
    ],
    "emotions": {
-    "me": "smug"
+    "me": "neutral"
    },
    "poses": {},
    "impact": false,
@@ -71,90 +88,14 @@
   },
   {
    "speaker": "narrator",
-   "text": "Three weeks ago, Diego borrowed my bear-proof cooler for a weekend lake trip.",
+   "text": "Two full days passed. My hand-washed wool cardigan sat damp in a basin.",
    "scene": "kitchen",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "diego"
-   ],
-   "emotions": {
-    "me": "neutral",
-    "diego": "happy"
-   },
-   "poses": {},
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "diego",
-   "text": "You will have it back Tuesday at noon sharp, Marcus. Promise.",
-   "scene": "kitchen",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "diego"
-   ],
-   "emotions": {
-    "me": "neutral",
-    "diego": "happy"
-   },
-   "poses": {},
-   "impact": false,
-   "insert": {
-    "kind": "phone",
-    "from": "Diego",
-    "heading": "",
-    "lines": [
-     "Dropping cooler Tuesday noon!",
-     "You're a lifesaver Marcus"
-    ]
-   }
-  },
-  {
-   "speaker": "narrator",
-   "text": "Tuesday passed. Diego ignored every text and vanished.",
-   "scene": "living_room",
    "time": "day",
    "on_screen": [
     "me"
    ],
    "emotions": {
-    "me": "angry"
-   },
-   "poses": {},
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "narrator",
-   "text": "On Saturday, I found him running the drink station at the tournament.",
-   "scene": "street",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "diego"
-   ],
-   "emotions": {
-    "me": "shocked",
-    "diego": "happy"
-   },
-   "poses": {},
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "diego",
-   "text": "Marcus! Grab a bottle, man. We iced down fifty sports drinks!",
-   "scene": "street",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "diego"
-   ],
-   "emotions": {
-    "me": "angry",
-    "diego": "happy"
+    "me": "sad"
    },
    "poses": {},
    "impact": false,
@@ -162,122 +103,73 @@
   },
   {
    "speaker": "me",
-   "text": "That is my cooler, Diego. You were supposed to return it.",
-   "scene": "street",
+   "text": "Barry, the dryer is fifty cents. Other tenants have laundry.",
+   "scene": "hallway",
    "time": "day",
    "on_screen": [
     "me",
-    "diego"
-   ],
-   "emotions": {
-    "me": "angry",
-    "diego": "nervous"
-   },
-   "poses": {},
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "diego",
-   "text": "The guys are baking out here! Don't ruin their championship game.",
-   "scene": "street",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "diego"
+    "barry"
    ],
    "emotions": {
     "me": "neutral",
-    "diego": "nervous"
+    "barry": "smug"
    },
    "poses": {},
    "impact": false,
    "insert": null
   },
   {
-   "speaker": "narrator",
-   "text": "Ever since Hank smoked brisket into my bedroom vent, I don't argue.",
-   "scene": "store",
-   "time": "day",
-   "on_screen": [
-    "me"
-   ],
-   "emotions": {
-    "me": "smug"
-   },
-   "poses": {},
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "narrator",
-   "text": "I bought a heavy combination padlock and walked right back outside.",
-   "scene": "store",
-   "time": "day",
-   "on_screen": [
-    "me"
-   ],
-   "emotions": {
-    "me": "smug"
-   },
-   "poses": {},
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "narrator",
-   "text": "I snapped the lock through my cooler's lid holes and taped a note.",
-   "scene": "street",
+   "speaker": "barry",
+   "text": "The eco-bylaw protects clothes until naturally dry. Town code section four.",
+   "scene": "hallway",
    "time": "day",
    "on_screen": [
     "me",
-    "diego"
+    "barry"
    ],
    "emotions": {
-    "me": "smug",
-    "diego": "shocked"
+    "me": "suspicious",
+    "barry": "smug"
    },
    "poses": {},
-   "impact": true,
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "He even taped a laminated printout to Hector's fence.",
+   "scene": "backyard",
+   "time": "day",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "neutral"
+   },
+   "poses": {},
+   "impact": false,
    "insert": {
     "kind": "note",
     "from": "",
-    "heading": "LOCKED",
+    "heading": "TOWN ECO-CODE",
     "lines": [
-     "Combination: Promised return date",
-     "Drink lukewarm water"
+     "Protected until naturally dry.",
+     "Do not touch. -Barry"
     ]
    }
   },
   {
-   "speaker": "diego",
-   "text": "Are you insane? What is the code?",
-   "scene": "street",
+   "speaker": "barry",
+   "text": "Drying machines waste energy, Gloria. I have rights.",
+   "scene": "backyard",
    "time": "day",
    "on_screen": [
     "me",
-    "diego"
+    "barry"
    ],
    "emotions": {
-    "me": "smug",
-    "diego": "shocked"
-   },
-   "poses": {},
-   "impact": false,
-   "insert": null
-  },
-  {
-   "speaker": "me",
-   "text": "The exact date you promised to return it.",
-   "scene": "street",
-   "time": "day",
-   "on_screen": [
-    "me",
-    "diego"
-   ],
-   "emotions": {
-    "me": "smug",
-    "diego": "angry"
+    "me": "neutral",
+    "barry": "smug"
    },
    "poses": {},
    "impact": false,
@@ -285,33 +177,148 @@
   },
   {
    "speaker": "narrator",
-   "text": "I sat at Rosa's Diner with iced tea while the dugout panicked.",
-   "scene": "restaurant",
+   "text": "I marched straight down to Mateo's apartment.",
+   "scene": "living_room",
    "time": "day",
    "on_screen": [
     "me",
-    "earl"
+    "mateo"
    ],
    "emotions": {
-    "me": "smug",
-    "earl": "laughing"
+    "me": "neutral",
+    "mateo": "happy"
    },
    "poses": {},
    "impact": false,
    "insert": null
   },
   {
-   "speaker": "earl",
-   "text": "They are down four runs, and Diego is still guessing July dates.",
-   "scene": "restaurant",
+   "speaker": "me",
+   "text": "Mateo, do you still have that solar fan from your greenhouse?",
+   "scene": "living_room",
    "time": "day",
    "on_screen": [
     "me",
-    "earl"
+    "mateo"
+   ],
+   "emotions": {
+    "me": "happy",
+    "mateo": "happy"
+   },
+   "poses": {},
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "mateo",
+   "text": "Runs purely on zero-emission sunlight! Take it!",
+   "scene": "living_room",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "mateo"
    ],
    "emotions": {
     "me": "smug",
-    "earl": "laughing"
+    "mateo": "happy"
+   },
+   "poses": {},
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "I set Mateo's fan on my kitchen windowsill, angled straight at Barry's jeans.",
+   "scene": "kitchen",
+   "time": "day",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "smug"
+   },
+   "poses": {},
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "A focused, eco-friendly breeze blasted his stiff denim in direct midday sun.",
+   "scene": "backyard",
+   "time": "day",
+   "on_screen": [
+    "me"
+   ],
+   "emotions": {
+    "me": "happy"
+   },
+   "poses": {},
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "Twenty-eight minutes later, Barry's work pants were crisp as toast.",
+   "scene": "backyard",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "barry"
+   ],
+   "emotions": {
+    "me": "smug",
+    "barry": "shocked"
+   },
+   "poses": {},
+   "impact": true,
+   "insert": null
+  },
+  {
+   "speaker": "me",
+   "text": "Barry, per subsection B, dry items must be cleared immediately.",
+   "scene": "backyard",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "barry"
+   ],
+   "emotions": {
+    "me": "neutral",
+    "barry": "angry"
+   },
+   "poses": {},
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "barry",
+   "text": "You sped up nature!",
+   "scene": "backyard",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "barry"
+   ],
+   "emotions": {
+    "me": "smug",
+    "barry": "angry"
+   },
+   "poses": {},
+   "impact": false,
+   "insert": null
+  },
+  {
+   "speaker": "me",
+   "text": "Pure solar power, Barry. Mother Nature just had somewhere to be.",
+   "scene": "backyard",
+   "time": "day",
+   "on_screen": [
+    "me",
+    "barry"
+   ],
+   "emotions": {
+    "me": "laughing",
+    "barry": "angry"
    },
    "poses": {},
    "impact": false,
@@ -320,13 +327,13 @@
  ],
  "topics": [
   "neighbor",
-  "friends"
+  "landlord"
  ],
  "returning": {
-  "name": "Marcus",
-  "title": "I ruined my neighbor's weekend smoker"
+  "name": "Gloria",
+  "title": "I Made My Neighbor's Lawn Talk"
  },
  "clue": null,
  "soon": null,
- "small": "steps"
+ "small": "clock"
 }
